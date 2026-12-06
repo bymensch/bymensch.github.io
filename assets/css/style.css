@@ -70,6 +70,27 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .bel p{border-radius:22px;background:var(--dk3);border:1px solid var(--dline);padding:22px 24px;color:var(--dmute);font-size:16px}
 .bel b{display:block;margin-bottom:6px;color:#fff;font:600 clamp(22px,2vw,28px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em}
 @media(max-width:800px){.bel{grid-template-columns:minmax(0,1fr)}}
+/* recommendations */
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:24px}
+.vhead h2{max-width:14em}
+.vnav{display:flex;gap:8px}
+.vnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--dline);background:var(--dk3);color:#fff;font:600 20px Inter,sans-serif;cursor:pointer}
+.vnav button:hover{border-color:rgba(255,255,255,.4)}
+.vrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.vrow:focus-visible{outline:3px solid var(--blue2);outline-offset:4px;border-radius:28px}
+.vc{flex:0 0 min(400px,86%);scroll-snap-align:start;border-radius:28px;background:var(--dk3);border:1px solid var(--dline);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:18px}
+.vc q{font:600 clamp(21px,1.9vw,25px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.025em;quotes:"“" "”"}
+.vc details{font-size:15px;color:var(--dmute)}
+.vc summary{cursor:pointer;color:var(--blue2);font-weight:600;font-size:14px;list-style:none}
+.vc summary::-webkit-details-marker{display:none}
+.vc details[open] summary{margin-bottom:10px}
+.vc details p+p{margin-top:10px}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--dline)}
+.who i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 15px "Inter Tight",sans-serif;font-style:normal;color:#fff}
+.who b{display:block;font-weight:600;font-size:16px}
+.who span{display:block;font-size:14px;color:var(--dmute);line-height:1.35}
+.who a{color:#fff;text-decoration:none;border-bottom:1px solid var(--blue2)}
+.vall{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--blue2);text-decoration:none}
 /* steps */
 .steps{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:16px 28px;align-items:start}
 .steps h2{font-size:clamp(28px,3vw,40px);padding-right:24px}
