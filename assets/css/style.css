@@ -30,6 +30,10 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 /* hero */
 .hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(24px,3vw,40px)}
 .hero .lead{margin-top:20px}
+.hi{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:clamp(17px,1.5vw,20px);color:var(--dmute)}
+.hi img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--dline)}
+.hi b{color:#fff;font-weight:600}
+.more{display:inline-block;margin-top:18px;font-weight:600;font-size:15px;color:var(--blue2);text-decoration:none}
 /* switch */
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:16px}
 .bar>span{font:600 clamp(19px,1.7vw,24px) "Inter Tight",sans-serif;letter-spacing:-.02em}
@@ -71,8 +75,7 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .bel b{display:block;margin-bottom:6px;color:#fff;font:600 clamp(22px,2vw,28px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em}
 @media(max-width:800px){.bel{grid-template-columns:minmax(0,1fr)}}
 /* about + recommendations */
-.me{display:grid;grid-template-columns:160px minmax(0,46em);gap:clamp(20px,3vw,44px);margin-bottom:clamp(48px,6vw,88px)}
-.me img{width:160px;height:160px;border-radius:32px;object-fit:cover;border:1px solid var(--dline)}
+.me{max-width:46em;margin-bottom:clamp(48px,6vw,88px)}
 .me h2{margin-bottom:18px}
 .me p{color:var(--dmute);font-size:17px;line-height:1.55;margin-top:12px}
 .me .me-lead{color:#fff;font:500 clamp(20px,1.9vw,25px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:0}
@@ -81,7 +84,7 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .stats b{display:block;font:600 clamp(28px,3vw,40px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
 .stats span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--dmute)}
 .vh{font:600 clamp(24px,2.4vw,34px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em}
-@media(max-width:720px){.me{grid-template-columns:1fr}.me img{width:96px;height:96px;border-radius:24px}.stats{grid-template-columns:1fr}}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
 .vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:24px}
 .vhead h2{max-width:14em}
 .vnav{display:flex;gap:8px}
