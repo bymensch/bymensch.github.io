@@ -22,7 +22,7 @@ const P=[
 ];
 let A='all';
 $('seg').innerHTML=aud.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
-$('map').innerHTML=P.map((p,pi)=>`<article class="col ${p.c}"><span class="k">${p.k}</span><p class="pr" id="pr${pi}">${p.pr.all}</p>${p.s.map((s,si)=>`<div class="item" data-a="${s.a}"><button type="button" aria-expanded="false" aria-controls="d${pi}${si}"><span class="nm"><b>${s.n}${s.nw?'<span class="badge">Flagship</span>':''}</b><small>${s.l}</small></span><i aria-hidden="true">+</i></button><div class="det" id="d${pi}${si}"><p>${s.d}</p><p class="wa">You walk away with</p><ul>${s.g.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${s.t}</b> · <a href="#contact" data-t="${s.n}">Ask about this</a></p></div></div>`).join('')}</article>`).join('');
+$('map').innerHTML=P.map((p,pi)=>`<article class="col ${p.c}"><span class="k">${p.k}</span><p class="pr" id="pr${pi}">${p.pr.all}</p>${p.s.map((s,si)=>`<div class="item" id="svc-${pi}-${si}" data-a="${s.a}"><button type="button" aria-expanded="false" aria-controls="d${pi}${si}"><span class="nm"><b>${s.n}${s.nw?'<span class="badge">Flagship</span>':''}</b><small>${s.l}</small></span><i aria-hidden="true">+</i></button><div class="det" id="d${pi}${si}"><p>${s.d}</p><p class="wa">You walk away with</p><ul>${s.g.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${s.t}</b> · <a href="#contact" data-t="${s.n}">Ask about this</a></p></div></div>`).join('')}</article>`).join('');
 const setA=a=>{
   A=a;
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===a)));
@@ -30,6 +30,14 @@ const setA=a=>{
   P.forEach((p,i)=>{const e=$('pr'+i);e.textContent=p.pr[a];e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
 };
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setA(b.dataset.a)});
+// Open a service from a menu link (/#svc-pillar-service)
+const openSvc=()=>{
+  const m=location.hash.match(/^#svc-(\d)-(\d)$/);if(!m)return;
+  const it=$(`svc-${m[1]}-${m[2]}`);if(!it)return;
+  setA('all');it.classList.add('open');it.querySelector('button').setAttribute('aria-expanded','true');
+  requestAnimationFrame(()=>it.scrollIntoView({block:'center'}));
+};
+addEventListener('hashchange',openSvc);openSvc();
 $('map').addEventListener('click',e=>{
   const b=e.target.closest('.item>button');if(!b)return;
   const it=b.parentElement,open=!it.classList.contains('open');
