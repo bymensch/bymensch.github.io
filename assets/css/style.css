@@ -127,9 +127,8 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .st p{color:var(--dmute);font-size:15px}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
-.mail{display:inline-block;margin-top:24px;font:600 clamp(20px,2vw,26px) "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid var(--blue2)}
 .founder{display:flex;align-items:center;gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid var(--dline);font-size:15px;color:var(--dmute)}
-.founder i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font:600 17px "Inter Tight",sans-serif;font-style:normal}
+.founder img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}
 .founder strong{display:block;color:#fff;font-weight:600}
 .founder strong a{text-decoration:none;border-bottom:1px solid var(--blue2)}
 .links{display:grid;gap:8px;margin-top:24px}
@@ -140,25 +139,24 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .links a::after{content:"↗";flex:none;color:var(--blue2);font-weight:600}
 .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:600px){.links a{flex-wrap:wrap}.links span{text-align:left}}
-form{background:var(--dk3);border:1px solid var(--dline);border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.full{grid-column:1/-1}
+.reach{background:var(--dk3);border:1px solid var(--dline);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.lbl em{font-style:normal;color:rgba(255,255,255,.4);margin-left:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.p-ghost{background:transparent;color:#fff;border-color:var(--dline)}
+.p-ghost:hover{border-color:rgba(255,255,255,.5)}
+.addr{margin-top:20px;font:600 clamp(20px,2vw,26px) "Inter Tight",sans-serif;letter-spacing:-.02em;user-select:all}
+.hint{margin-top:6px;font-size:14px;color:var(--dmute)}
 label,.lbl{display:block;font-size:14px;font-weight:500;color:var(--dmute);margin-bottom:6px}
-input[type=text],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;color:#fff;background:#0c0d0f;border:1px solid var(--dline);border-radius:12px;padding:14px 16px;min-height:52px}
-textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(128,148,255,.3)}
-.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .topics input{position:absolute;opacity:0;width:1px;height:1px}
 .topics label{margin:0;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:99px;border:1px solid var(--dline);color:#fff;font-size:14px;cursor:pointer}
 .topics input:checked+label{background:#fff;color:#000;border-color:#fff}
 .topics input:focus-visible+label{outline:3px solid var(--blue2);outline-offset:2px}
-.err{color:#ff7875;font-size:14px;min-height:1.3em}
-.ok{display:none;border-radius:14px;background:rgba(128,148,255,.16);padding:14px 16px;font-size:15px}
-.ok.on{display:block}
 footer{border-top:1px solid var(--dline)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px;color:var(--dmute)}
 .foot a{text-decoration:none}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps h2{grid-column:1/-1}}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.col .pr{min-height:0}.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.nav nav{display:none}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.seg{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:26px}.seg button{padding:8px 12px}.seg button:first-child{grid-column:1/-1}}
+@media(max-width:600px){.seg{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:26px}.seg button{padding:8px 12px}.seg button:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pr.swap,.item.open .det{animation:none}}

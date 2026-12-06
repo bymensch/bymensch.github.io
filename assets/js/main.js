@@ -61,32 +61,21 @@ vrow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 const topics=['Frontier AI systems','AI prototype','Product & design','AI value scan','Ventures & business models','Future scenarios','Bootcamps & training','Hackathons & incubators','Pitch lab'];
 const tmap={'Frontier AI systems':0,'10-day AI prototype':1,'Zero-to-one product':2,'Product & experience design':2,'AI value scan':3,'Venture building':4,'Business model design':4,'Future scenarios':5,'AI fluency bootcamp':6,'Hackathons with a pilot promise':7,'Incubators & accelerators':7,'Pitch lab':8};
 $('topics').innerHTML=topics.map((t,i)=>`<input type="checkbox" id="t${i}" value="${t}"><label for="t${i}">${t}</label>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;const i=tmap[a.dataset.t];if(i!=null)$('t'+i).checked=true;$('f-msg').placeholder=`About ${a.dataset.t}: the goal, timing and your organization`});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;const i=tmap[a.dataset.t];if(i!=null){$('t'+i).checked=true;mailto()}});
 $('yr').textContent=new Date().getFullYear();
 
-const form=$('form');
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const v=id=>$(id).value.trim();
-  const name=v('f-name'),email=v('f-email'),msg=v('f-msg');
-  if(!name||!msg||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('err').textContent='Please add your name, a valid email and a few words.';return}
-  $('err').textContent='';
-  const picks=[...document.querySelectorAll('#topics input:checked')].map(x=>x.value).join(', ')||'Not sure yet';
-  const endpoint=form.dataset.endpoint;
-  const ok=$('ok'),btn=form.querySelector('button[type=submit]');
-  if(endpoint){
-    btn.disabled=true;btn.textContent='Sending…';
-    try{
-      const r=await fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name,email,message:msg,interested_in:picks,_subject:'Website enquiry from '+name})});
-      if(!r.ok)throw new Error(r.status);
-      form.reset();ok.textContent=`Thanks, ${name}. Your message is on its way, and you’ll hear back within two working days.`;
-    }catch(_){ok.textContent=`Sorry, something went wrong. Please email ${EMAIL} directly.`}
-    ok.classList.add('on');btn.disabled=false;btn.textContent='Send';
-    return;
-  }
-  const body=`${msg}\n\nName: ${name}\nEmail: ${email}\nInterested in: ${picks}`;
-  ok.textContent=`Your email app should open with the message ready. If it doesn't, write to ${EMAIL}.`;
-  ok.classList.add('on');
-  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Hello from '+name)}&body=${encodeURIComponent(body)}`;
+// Contact: no form, no third-party service. "Email us" opens the visitor's email app with a template.
+function mailto(){
+  const picks=[...document.querySelectorAll('#topics input:checked')].map(x=>x.value);
+  const subject='Hello bymensch'+(picks.length?': '+picks.join(', '):'');
+  const body=`Hi Bohdan,\n\n${picks.length?'I’m interested in: '+picks.join(', ')+'\n\n':''}What we want to move:\n\n\nOrganization:\nTiming:\n\nThanks,\n`;
+  $('mailbtn').href=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+$('topics').addEventListener('change',mailto);mailto();
+$('copybtn').addEventListener('click',async()=>{
+  const b=$('copybtn');
+  try{await navigator.clipboard.writeText(EMAIL);b.textContent='Copied ✓';$('hint').textContent=`${EMAIL} is on your clipboard.`}
+  catch(_){const r=document.createRange();r.selectNodeContents(document.querySelector('.addr'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('hint').textContent='Press Ctrl+C or ⌘C to copy.'}
+  setTimeout(()=>{b.textContent='Copy email'},2500);
 });
 })();

@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. No build step: every change pushed to `main` is 
 - **Headline or intro:** `index.html`, inside `<section class="band hero">`.
 - **A service:** in `assets/js/main.js`, find it in `const P=[...]`. Fields: `n` name, `l` one-line promise, `d` description, `g` what you walk away with, `t` typical length, `a` audiences (`s` startups, `g` growing companies, `c` enterprises, `p` public & impact).
 - **Audience promises per pillar:** the `pr:{...}` object of each pillar in `main.js`.
-- **Contact form:** set `data-endpoint` on `<form id="form">` in `index.html` to a Formspree URL (for example `https://formspree.io/f/abcdwxyz`) to receive messages by email directly. While it's empty, the form opens the visitor's email app instead.
+- **Contact:** there's no form and no third-party service. "Email us" opens the visitor's email app with a short template (subject and body are built in `assets/js/main.js`, function `mailto`), and "Copy email" copies the address. The topic chips come from `topics` in the same file.
 
 ## Domain (GoDaddy DNS)
 
