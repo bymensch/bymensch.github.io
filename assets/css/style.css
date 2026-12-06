@@ -140,6 +140,12 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .st span{font-size:14px;font-weight:600;color:var(--blue2)}
 .st strong{font:600 22px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
 .st p{color:var(--dmute);font-size:15px}
+/* free tool teaser */
+.tool{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;border-radius:28px;background:linear-gradient(120deg,var(--blue),#2a3fd0);padding:clamp(24px,3.4vw,44px);text-decoration:none;transition:transform .2s}
+.tool:hover{transform:translateY(-2px)}
+.tool .eyebrow2{color:rgba(255,255,255,.75);margin-bottom:10px}
+.tool h3{font:600 clamp(26px,3vw,40px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em}
+.tool p{margin-top:10px;color:rgba(255,255,255,.82);max-width:36em}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
 .founder{display:flex;align-items:center;gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid var(--dline);font-size:15px;color:var(--dmute)}

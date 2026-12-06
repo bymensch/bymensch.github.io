@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI time-savings calculator | bymensch studio</title>
+<meta name="description" content="Free calculator: see how many hours and how much money one repetitive process costs your team each year, and what AI could give back.">
+<link rel="canonical" href="https://bymensch.xyz/ai-time-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bymensch studio">
+<meta property="og:url" content="https://bymensch.xyz/ai-time-calculator/">
+<meta property="og:title" content="AI time-savings calculator | bymensch studio">
+<meta property="og:description" content="See how many hours one repetitive process costs your team each year, and what AI could give back.">
+<meta property="og:image" content="https://bymensch.xyz/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(32px,4vw,56px)}
+.inputs,.out{border-radius:28px;border:1px solid var(--dline);padding:clamp(22px,3vw,36px)}
+.inputs{background:var(--dk3);display:grid;gap:26px;align-content:start}
+.f label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--dmute);margin-bottom:10px}
+.f label output{font:600 22px "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.f small{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.45)}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
+.cur{display:flex;gap:6px}
+.cur button{min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--dline);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.cur button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.out{background:var(--blue);border-color:transparent;display:flex;flex-direction:column}
+.out .eyebrow2{color:rgba(255,255,255,.75)}
+.big{font:600 clamp(52px,7vw,96px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.big+p{margin-top:8px;color:rgba(255,255,255,.8)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.kpis div{border-radius:18px;background:rgba(0,0,0,.18);padding:16px 18px}
+.kpis b{display:block;font:600 clamp(24px,2.4vw,32px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.kpis span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.8)}
+.out .ctas{margin-top:auto;padding-top:28px}
+.out .p-ghost{border-color:rgba(255,255,255,.45)}
+.note{margin-top:16px;font-size:14px;color:var(--dmute);max-width:60em}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.ideas div{border-radius:20px;background:var(--dk3);border:1px solid var(--dline);padding:20px 22px}
+.ideas b{font:600 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.ideas p{margin-top:6px;font-size:15px;color:var(--dmute)}
+@media(max-width:900px){.calc,.ideas{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="/" aria-label="bymensch studio home"><i aria-hidden="true">b</i>bymensch<span>studio</span></a>
+    <nav aria-label="Main"><a href="/#services">Services</a><a href="/#voices">About</a><a href="/ai-time-calculator/" aria-current="page" style="color:#fff">Calculator</a><a href="/#contact">Contact</a></nav>
+    <a class="pill p-white p-sm" href="/#contact">Start a project</a>
+  </div>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="wrap">
+    <span class="eyebrow2">Free tool · AI time-savings calculator</span>
+    <h1>What does that repetitive work <span>really cost you?</span></h1>
+    <p class="lead" style="margin-top:20px">Pick one process your team repeats every week: reporting, answering the same questions, moving data between tools, checking documents. Move the sliders and see what AI could give back in a year.</p>
+
+    <div class="calc">
+      <form class="inputs" id="calc" onsubmit="return false">
+        <div class="f"><label for="ppl">People doing this task <output id="o-ppl"></output></label><input type="range" id="ppl" min="1" max="200" step="1" value="10"></div>
+        <div class="f"><label for="hrs">Hours each spends on it per week <output id="o-hrs"></output></label><input type="range" id="hrs" min="0.5" max="30" step="0.5" value="5"></div>
+        <div class="f"><label for="share">Share AI could take over <output id="o-share"></output></label><input type="range" id="share" min="10" max="90" step="5" value="50"><small>Most well-scoped processes land between 30% and 70%. People stay in the loop for the rest.</small></div>
+        <div class="f">
+          <label for="rate">Hourly cost per person, incl. overhead <output id="o-rate"></output></label>
+          <input type="range" id="rate" min="15" max="200" step="5" value="60">
+          <div class="cur" role="group" aria-label="Currency" style="margin-top:12px"><button type="button" data-c="€" aria-pressed="true">€</button><button type="button" data-c="$" aria-pressed="false">$</button><button type="button" data-c="£" aria-pressed="false">£</button></div>
+        </div>
+      </form>
+
+      <div class="out" aria-live="polite">
+        <span class="eyebrow2">Every year, AI could give back</span>
+        <div class="big" id="r-hours"></div>
+        <p>hours of your team’s time</p>
+        <div class="kpis">
+          <div><b id="r-money"></b><span>in work time, per year</span></div>
+          <div><b id="r-fte"></b><span>full-time people freed up for better work</span></div>
+          <div><b id="r-week"></b><span>hours back, every week</span></div>
+          <div><b id="r-month"></b><span>value, every month</span></div>
+        </div>
+        <div class="ctas"><a class="pill p-white" id="send" href="mailto:bymensch@proton.me">Test it on your real process</a><button class="pill p-ghost" type="button" id="share-link">Copy link to these numbers</button></div>
+      </div>
+    </div>
+    <p class="note">An estimate, not a promise. Based on 46 working weeks and 1,650 working hours per full-time person per year. The real number depends on your data and how the process works today, which is exactly what an <a href="/#services" style="color:#fff">AI value scan</a> finds out.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow2">Where teams usually find the hours</span>
+    <div class="ideas">
+      <div><b>Documents in, data out</b><p>Invoices, contracts, forms and reports read, checked and entered by hand.</p></div>
+      <div><b>The same questions, every day</b><p>Internal help desks, policies and product questions answered from scattered files.</p></div>
+      <div><b>Copy, paste, repeat</b><p>Moving information between tools, spreadsheets and emails to keep everyone updated.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap foot"><span>© <span id="yr">2026</span> bymensch studio. Product, innovation and AI. For people, with people. Working worldwide.</span><span class="fl"><a href="https://www.linkedin.com/in/bthink/" target="_blank" rel="noopener">LinkedIn</a><a href="https://adplist.org/mentors/bohdan-yeromenko-ZMyX" target="_blank" rel="noopener">ADPList</a><a href="mailto:bymensch@proton.me">bymensch@proton.me</a></span></div>
+</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const WEEKS=46,FTE=1650,EMAIL='bymensch@proton.me';
+let cur='€';
+const q=new URLSearchParams(location.search);
+for(const k of ['ppl','hrs','share','rate'])if(q.has(k)){const v=+q.get(k),el=$(k);if(v>=+el.min&&v<=+el.max)el.value=v}
+if(['€','$','£'].includes(q.get('cur')))cur=q.get('cur');
+const n=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=x=>cur+(x>=1e6?n(x/1e6,1)+'M':x>=1e4?n(Math.round(x/1e3))+'k':n(Math.round(x)));
+function calc(){
+  const ppl=+$('ppl').value,hrs=+$('hrs').value,share=+$('share').value/100,rate=+$('rate').value;
+  $('o-ppl').textContent=n(ppl);$('o-hrs').textContent=n(hrs,hrs%1?1:0)+' h';$('o-share').textContent=Math.round(share*100)+'%';$('o-rate').textContent=cur+n(rate);
+  const week=ppl*hrs*share,year=week*WEEKS,val=year*rate;
+  $('r-hours').textContent=n(Math.round(year));
+  $('r-money').textContent=money(val);
+  $('r-fte').textContent=n(year/FTE,1);
+  $('r-week').textContent=n(week,week<10&&week%1?1:0);
+  $('r-month').textContent=money(val/12);
+  document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+  const body=`Hi Bohdan,\n\nI used the AI time-savings calculator on your site. Our numbers:\n\n- ${n(ppl)} people do this task\n- about ${n(hrs,hrs%1?1:0)} hours each per week\n- AI could take over about ${Math.round(share*100)}%\n- hourly cost about ${cur}${n(rate)}\n\nThat comes to roughly ${n(Math.round(year))} hours and ${money(val)} a year.\n\nThe process is:\n\n\nOrganization:\n\nThanks,\n`;
+  $('send').href=`mailto:${EMAIL}?subject=${encodeURIComponent('AI time-savings: '+n(Math.round(year))+' hours a year')}&body=${encodeURIComponent(body)}`;
+  return {ppl,hrs,share:Math.round(share*100),rate};
+}
+document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',calc));
+document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;calc()}));
+$('share-link').addEventListener('click',async()=>{
+  const v=calc(),u=new URL(location.href.split('?')[0]);
+  Object.entries(v).forEach(([k,x])=>u.searchParams.set(k,x));u.searchParams.set('cur',cur);
+  const b=$('share-link');
+  try{await navigator.clipboard.writeText(u.toString());b.textContent='Link copied ✓'}catch(_){history.replaceState(null,'',u);b.textContent='Link is in the address bar'}
+  setTimeout(()=>{b.textContent='Copy link to these numbers'},2500);
+});
+$('yr').textContent=new Date().getFullYear();
+calc();
+})();
+</script>
+</body>
+</html>
