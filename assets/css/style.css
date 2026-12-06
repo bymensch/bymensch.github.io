@@ -29,7 +29,17 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 :focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
 /* hero */
 .hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(24px,3vw,40px)}
-.hero .lead{margin-top:20px}
+.hero .lead{margin-top:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end}
+.hgrid h1{max-width:none}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.logo span{margin-left:6px;font-weight:500;color:rgba(255,255,255,.45)}
+.eyebrow2{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dmute);margin-bottom:18px}
+.xp{padding-block:clamp(28px,4vw,56px);border-block:1px solid var(--dline)}
+.xp .eyebrow2{text-align:center}
+.xrow{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(28px,5vw,72px)}
+.xrow span{font:600 clamp(20px,2.2vw,30px) "Inter Tight",sans-serif;letter-spacing:-.03em;color:rgba(255,255,255,.42)}
 .hi{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:clamp(17px,1.5vw,20px);color:var(--dmute)}
 .hi img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--dline)}
 .hi b{color:#fff;font-weight:600}
