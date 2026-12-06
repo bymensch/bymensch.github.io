@@ -105,14 +105,19 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .who span{display:block;font-size:14px;color:var(--dmute);line-height:1.35}
 .who a{color:#fff;text-decoration:none;border-bottom:1px solid var(--blue2)}
 .vall{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--blue2);text-decoration:none}
-.mentor{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:1fr minmax(0,380px);gap:24px 40px;align-items:center;border-radius:28px;background:var(--dk3);border:1px solid var(--dline);padding:clamp(22px,3vw,40px)}
+.mentor{margin-top:clamp(36px,4vw,56px);border-radius:28px;background:var(--dk3);border:1px solid var(--dline);padding:clamp(22px,3vw,40px)}
+.mtext{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:28px}
+.mcards{display:flex;flex-wrap:wrap;gap:16px}
 .mentor .eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dmute);margin-bottom:10px}
 .mentor h3{font:600 clamp(24px,2.4vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em}
-.mentor p{color:var(--dmute);margin:10px 0 20px;max-width:30em}
+.mentor p{color:var(--dmute);margin-top:10px;max-width:30em}
 .mentor .btn{display:inline-block;padding:12px 20px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:15px;text-decoration:none}
-.mw{height:350px;border-radius:16px;overflow:hidden;background:#fff}
-.mw iframe{width:100%;height:100%;border:0;display:block}
-@media(max-width:820px){.mentor{grid-template-columns:1fr}}
+.mw,.mswag{flex:1 1 300px;max-width:380px;height:350px;border-radius:14px;overflow:hidden}
+.mswag{border:1px solid var(--dline)}
+.mw{background:#fff;box-shadow:rgba(142,151,158,.15) 0 4px 19px 0}
+.mw iframe{display:block;width:100%;height:100%;border:0}
+.mswag a{display:block;height:100%}
+.mswag img{display:block;width:100%;height:100%;object-fit:contain;background:#000;border-radius:14px}
 /* steps */
 .steps{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:16px 28px;align-items:start}
 .steps h2{font-size:clamp(28px,3vw,40px);padding-right:24px}
