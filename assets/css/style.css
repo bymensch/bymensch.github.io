@@ -105,8 +105,15 @@ header{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.8);backdrop-filter
 .who span{display:block;font-size:14px;color:var(--dmute);line-height:1.35}
 .who a{color:#fff;text-decoration:none;border-bottom:1px solid var(--blue2)}
 .vall{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--blue2);text-decoration:none}
-.mentor{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,650px);gap:28px clamp(24px,4vw,56px);align-items:center;border-radius:28px;background:var(--dk3);border:1px solid var(--dline);padding:clamp(22px,3vw,40px)}
-.mtext{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.mentor{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:28px clamp(24px,4vw,56px);align-items:start;border-radius:28px;background:var(--dk3);border:1px solid var(--dline);padding:clamp(22px,3vw,40px)}
+.mtext{display:flex;flex-direction:column;align-items:flex-start}
+.mtext .eyebrow{margin-bottom:10px}
+.mblock{margin-top:24px;padding-top:20px;border-top:1px solid var(--dline);width:100%}
+.mblock>b{font:600 17px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.mentor .mblock p{margin:6px 0 0;max-width:none;font-size:15px;line-height:1.55}
+.mblock blockquote{margin:14px 0 0;padding-left:14px;border-left:2px solid var(--orange);font:500 16px/1.45 "Inter Tight",sans-serif;color:#fff}
+.mlink{display:inline-block;margin-top:12px;font-weight:600;font-size:15px;color:var(--blue2);text-decoration:none}
+.mblock .btn{margin-top:16px}
 @media(max-width:960px){.mentor{grid-template-columns:minmax(0,1fr)}}
 .mentor .eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dmute);margin-bottom:10px}
 .mentor h3{font:600 clamp(24px,2.4vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em}
