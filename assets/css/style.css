@@ -192,6 +192,55 @@ header{position:sticky;top:0;z-index:20;padding:12px max(2vw,10px) 0;pointer-eve
 .tool .eyebrow2{color:rgba(255,255,255,.75);margin-bottom:10px}
 .tool h3{font:600 clamp(26px,3vw,40px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em}
 .tool p{margin-top:10px;color:rgba(255,255,255,.82);max-width:36em}
+/* pillar and service pages */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--dmute);margin-bottom:28px}
+.crumbs a{color:var(--dmute);text-decoration:none}
+.crumbs a:hover{color:#fff}
+.crumbs span{opacity:.5}
+.pk{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.pk::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc)}
+.slead{margin-top:20px;font:500 clamp(22px,2.2vw,30px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.025em;max-width:30em}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.meta span{display:inline-flex;gap:10px;align-items:baseline;padding:10px 16px;border-radius:99px;border:1px solid var(--dline);font-size:15px;color:#fff}
+.meta b{font-weight:500;color:var(--dmute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px);align-items:start}
+.why{font:500 clamp(20px,1.9vw,26px)/1.4 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.get{border-radius:28px;padding:clamp(22px,3vw,34px);background:var(--blue)}
+.get.o{background:var(--orange)}
+.get.w{background:#fff;color:#000}
+.get.w .eyebrow2{color:rgba(0,0,0,.55)}
+.get .eyebrow2{color:rgba(255,255,255,.8)}
+.get ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.get li{display:flex;gap:12px;font:500 19px/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.get li::before{content:"✓";flex:none;font-weight:600}
+.runs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.runs li{border-radius:22px;background:var(--dk3);border:1px solid var(--dline);padding:22px}
+.runs li span{display:block;font:600 14px Inter,sans-serif;color:var(--blue2);margin-bottom:22px}
+.runs b{display:block;font:600 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.runs p{margin-top:8px;font-size:15px;color:var(--dmute)}
+.fit{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fit li{display:flex;gap:12px;padding:14px 18px;border-radius:16px;border:1px solid var(--dline);font-size:16px}
+.fit li::before{content:"→";color:var(--blue2);font-weight:600}
+.who2,.paud{display:grid;gap:10px}
+.paud{grid-template-columns:repeat(4,minmax(0,1fr))}
+.who2 div,.paud div{border-radius:16px;background:var(--dk3);border:1px solid var(--dline);padding:14px 18px}
+.who2 b,.paud b{font:600 16px "Inter Tight",sans-serif}
+.who2 p,.paud p{margin-top:4px;font-size:15px;color:var(--dmute)}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pcards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border-radius:24px;background:var(--dk3);border:1px solid var(--dline);padding:22px;text-decoration:none;transition:border-color .2s,transform .2s;min-height:220px}
+.pcard:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.pcard b{font:600 21px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.pcard span:not(.badge){color:var(--dmute);font-size:15px}
+.pcard small{font-size:13px;color:rgba(255,255,255,.45)}
+.pcard em{margin-top:auto;font-style:normal;font-weight:600;font-size:14px;color:var(--blue2)}
+.pcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px;border-radius:28px;background:var(--dk3);border:1px solid var(--dline);padding:clamp(24px,3.4vw,44px)}
+.pcta h2{font-size:clamp(28px,3.2vw,44px)}
+.pcta p{margin-top:10px;color:var(--dmute);max-width:34em}
+.pcta .ctas{margin-top:0}
+@media(max-width:1000px){.runs,.pcards,.paud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.pcards.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.runs,.pcards,.paud{grid-template-columns:minmax(0,1fr)}.pcard{min-height:0}}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
 .founder{display:flex;align-items:center;gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid var(--dline);font-size:15px;color:var(--dmute)}

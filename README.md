@@ -41,3 +41,10 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000
+
+## Service and pillar pages
+
+`/build/`, `/innovate/`, `/collaborate/` and the 12 service pages under them are generated. Don't edit them by hand:
+
+1. Change service names, one-liners, descriptions, deliverables or timing in `assets/js/main.js` (the `P` data), or the "why it matters", steps and "good fit" copy in `tools/build-pages.js`.
+2. Run `node tools/build-pages.js` from the repository root. It rebuilds those pages and `sitemap.xml`, reusing the header and footer from `index.html`.
