@@ -36,6 +36,22 @@ $('map').addEventListener('click',e=>{
 });
 
 const vrow=$('vrow');
+// All cards share the height of the tallest closed card; an opened card grows on its own.
+const sizeCards=()=>{vrow.style.removeProperty('--vc-h');const open=[...vrow.querySelectorAll('details[open]')];open.forEach(d=>d.open=false);
+  const h=Math.max(...[...vrow.querySelectorAll('.vc')].map(c=>c.offsetHeight));open.forEach(d=>d.open=true);vrow.style.setProperty('--vc-h',h+'px')};
+sizeCards();addEventListener('resize',sizeCards);document.fonts&&document.fonts.ready.then(sizeCards);
+// "Read the full recommendation" opens and closes smoothly.
+vrow.addEventListener('click',e=>{
+  const sm=e.target.closest('.vc summary');if(!sm)return;
+  const d=sm.parentElement,body=d.querySelector('.vfull');
+  if(RM){return}
+  e.preventDefault();if(d._a)d._a.cancel();
+  const opening=!d.open;
+  if(opening)d.open=true;
+  const full=body.scrollHeight;
+  d._a=body.animate([{height:(opening?0:full)+'px',opacity:opening?0:1},{height:(opening?full:0)+'px',opacity:opening?1:0}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});
+  d._a.onfinish=()=>{if(!opening)d.open=false;d._a=null};
+});
 const vstep=d=>{const c=vrow.querySelector('.vc');vrow.scrollBy({left:d*((c?c.offsetWidth:400)+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('vprev').addEventListener('click',()=>vstep(-1));
 $('vnext').addEventListener('click',()=>vstep(1));
