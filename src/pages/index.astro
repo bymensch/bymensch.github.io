@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import { P, tmap, segHTML, mapHTML, recsHTML, topicsHTML } from '../data/site.js';
+const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"bymensch studio\",\"url\":\"https://bymensch.xyz/\",\"description\":\"Product & innovation studio: AI products, new ventures, hackathons, incubators and training.\",\"email\":\"bymensch@proton.me\",\"areaServed\":\"Worldwide\",\"founder\":{\"@type\":\"Person\",\"name\":\"Bohdan Yeromenko\",\"sameAs\":[\"https://www.linkedin.com/in/bthink/\"]},\"sameAs\":[\"https://www.linkedin.com/in/bthink/\"]}";
+const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
+---
+<Base
+  title="bymensch studio | Product, innovation &amp; AI"
+  description="bymensch studio turns ideas into AI products, new ventures and teams that keep innovating. Built for people, with people, for startups, growing companies, enterprises and public and impact organizations."
+  ogTitle="bymensch studio | Good ideas die in slide decks. Let’s ship yours."
+  canonical="/"
+  mainId="top"
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonld}></script>
+<section class="band hero">
+  <div class="wrap">
+    <div class="hi"><img src="/assets/img/bohdan.jpg" alt="Bohdan Yeromenko" width="56" height="56"><span>Hey there, I'm <b>Bohdan</b>, founder of bymensch studio.</span></div>
+    <div class="hgrid">
+      <h1>Good ideas die in slide decks. <span>Let’s ship yours.</span></h1>
+      <div class="hside">
+        <p class="lead">bymensch studio turns ideas into AI products, new ventures and teams that keep innovating. Built for people, with people. Three ways to work with us: Build, Innovate and Collaborate.</p>
+        <div class="ctas"><a class="pill p-white" href="#contact">Start a project</a><a class="pill p-ghost" href="#services">See what we do</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band xp" aria-label="Where the experience comes from">
+  <div class="wrap">
+    <span class="eyebrow2">Where the experience comes from</span>
+    <div class="xrow"><div class="xtrack"><ul class="xset"><li>Super</li><li>Bridgestone</li><li>Etex</li><li>Start it @KBC</li><li>ADPList</li><li>HEC Paris</li><li>Solvay Business School</li></ul><ul class="xset" aria-hidden="true"><li>Super</li><li>Bridgestone</li><li>Etex</li><li>Start it @KBC</li><li>ADPList</li><li>HEC Paris</li><li>Solvay Business School</li></ul></div></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <span class="eyebrow2">For people. With people.</span>
+    <div class="bar">
+      <span>What fits you?</span>
+      <div class="seg" role="group" aria-label="Show services for" id="seg" set:html={segHTML}></div>
+    </div>
+    <div class="map" id="map" set:html={mapHTML}></div>
+  </div>
+</section>
+
+<section class="band py-fluid">
+  <div class="wrap bel">
+    <p><b>If it doesn’t ship, it didn’t happen.</b> Every project ends with something real in people’s hands.</p>
+    <p><b>You own everything.</b> Code, data, models and know-how stay with you when we leave.</p>
+    <p><b>Mensch first.</b> We design for the people who will use it every day, and train them while we build.</p>
+  </div>
+</section>
+
+<section class="band pt-fluid" id="voices">
+  <div class="wrap">
+    <div class="me">
+      <div>
+        <h2>About me</h2>
+        <p class="me-lead">I help turn ideas into products people actually use, and I enjoy working with the teams that build them.</p>
+        <p>Over the last 9+ years I've worked across startups and large companies. At Bridgestone and Etex, we built innovation programs, internal incubators and AI &amp; automation portfolios. Along the way I co-founded startups of my own, which taught me what it really takes to go from zero to one. I mentor founders at Start it @KBC and ADPList, and I'm completing an Executive Master at HEC Paris.</p>
+        <p>What I enjoy most is the messy part: turning business problems into simple solutions, getting people aligned, and helping teams build the skills to keep innovating on their own.</p>
+        <div class="stats">
+          <div><b>9+</b><span>years in product &amp; innovation</span></div>
+          <div><b>100+</b><span>digital products and AI &amp; automation solutions delivered</span></div>
+          <div><b>50,000+</b><span>hours saved (estimated)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vhead">
+      <div>
+        <h3 class="vh">What former colleagues say</h3>
+        <p class="lead mt-10">Recommendations from people who worked closely with me on all kinds of projects, from launching an intrapreneurship program to building a product hands-on overnight.</p>
+      </div>
+      <div class="vnav"><button type="button" id="vprev" aria-label="Previous recommendation"><i class="ic ic-l" aria-hidden="true"></i></button><button type="button" id="vnext" aria-label="Next recommendation"><i class="ic ic-r" aria-hidden="true"></i></button></div>
+    </div>
+    <div class="vrow" id="vrow" tabindex="0" aria-label="Recommendations" set:html={recsHTML}></div>
+    <a class="vall" href="https://www.linkedin.com/in/bthink/details/recommendations/" target="_blank" rel="noopener">All recommendations on LinkedIn <i class="ic ic-ur" aria-hidden="true"></i></a>
+      <div class="mentor">
+        <div class="mtext">
+          <span class="eyebrow">Mentoring</span>
+          <h3>I also mentor founders.</h3>
+          <div class="mblock">
+            <b>Start it @KBC</b>
+            <p>A few years ago I went through Start it as a founder. Now I’m on the other side, helping founders through 1:1 sparring, pitch reviews and workshops on storytelling and product, so they can validate their ideas, sharpen their business model and grow in Belgium and beyond.</p>
+            <blockquote>What I’m learning: a good question often helps a founder more than a ready-made answer.</blockquote>
+            <a class="mlink" href="https://startit-x.com/en/accelerate/start-it-kbc" target="_blank" rel="noopener">About Start it @KBC <i class="ic ic-ur" aria-hidden="true"></i></a>
+          </div>
+          <div class="mblock">
+            <b>ADPList</b>
+            <p>Free one-on-one sessions on product, innovation and careers. Here’s what mentees say.</p>
+            <a class="pill p-white" href="https://adplist.org/mentors/bohdan-yeromenko-ZMyX" target="_blank" rel="noopener">Book a free session <i class="ic ic-ur" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <section class="mrev"><iframe src="https://adplist.org/widgets/reviews?src=bohdan-yeromenko-ZMyX" title="All Reviews" width="100%" height="100%" loading="lazy"></iframe></section>
+      </div>
+  </div>
+</section>
+
+<section class="band pt-0" id="tools">
+  <div class="wrap">
+    <div class="tool">
+      <div>
+        <span class="eyebrow2">Free tool</span>
+        <h3>AI time-savings calculator</h3>
+        <p>Pick one process your team repeats every week and see how many hours and how much money AI could give back in a year. Takes 30 seconds.</p>
+      </div>
+      <a class="pill p-white" href="/ai-time-calculator/">Try the calculator <i class="ic ic-r" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="band bt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell us what you want to move.</h2>
+      <p class="lead mt-18">An AI system to build, a market to rethink, a team to train or a hackathon to run. We’ll tell you the fastest way to get it into people’s hands, within two working days.</p>
+      <div class="founder"><img src="/assets/img/bohdan.jpg" alt="" width="48" height="48" loading="lazy"><div><strong><a href="https://www.linkedin.com/in/bthink/" target="_blank" rel="noopener">Bohdan Yeromenko</a>, founder</strong>Every project starts with a conversation with me.</div></div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/bthink/" target="_blank" rel="noopener"><b>Connect on LinkedIn</b><span>Follow the work and say hi</span></a>
+        <a href="https://adplist.org/mentors/bohdan-yeromenko-ZMyX" target="_blank" rel="noopener"><b>Mentorship on ADPList</b><span>Book a free mentoring session</span></a>
+        <a href="https://startit-x.com/en/accelerate/start-it-kbc" target="_blank" rel="noopener"><b>Start it @KBC</b><span>Mentorship through the accelerator</span></a>
+      </div>
+    </div>
+    <div class="reach">
+      <div class="way">
+        <h3><span class="n">1</span>Pick a topic and email us</h3>
+        <p class="wtxt">Choose what it’s about (optional, pick any). “Email us” opens your email app with the topics in the subject and a short template to fill in.</p>
+        <div class="topics" id="topics" set:html={topicsHTML}></div>
+        <div class="acts"><a class="pill p-blue" id="mailbtn" href="mailto:bymensch@proton.me">Email us <i class="ic ic-r" aria-hidden="true"></i></a></div>
+      </div>
+      <div class="or" aria-hidden="true"><span>or</span></div>
+      <div class="way">
+        <h3><span class="n">2</span>Just copy our email</h3>
+        <button class="addr" type="button" id="copybtn" aria-describedby="hint"><span>bymensch@proton.me</span><i class="ic ic-copy" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></button>
+        <p class="hint" id="hint" aria-live="polite">Click the address to copy it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  <script type="application/json" id="home-data" is:inline set:html={homeData}></script>
+  <script src="../scripts/home.js"></script>
+</Base>

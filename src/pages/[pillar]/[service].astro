@@ -1,0 +1,66 @@
+---
+// One page per service, e.g. /innovate/ai-value-scan/
+import Base from '../../layouts/Base.astro';
+import PCard from '../../components/PCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { P, PILLAR, AUD, X, mailFor } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return P.flatMap(p => p.s.map(s => {
+    if (!X[s.n]) throw new Error('No extra copy for ' + s.n);
+    return { params: { pillar: PILLAR[p.c].slug, service: X[s.n].slug }, props: { p, s } };
+  }));
+}
+const { p, s } = Astro.props;
+const x = X[s.n];
+const slug = PILLAR[p.c].slug;
+const others = p.s.filter(o => o !== s);
+const auds = [...s.a];
+---
+<Base theme={p.c} title={`${s.n} | bymensch studio`} description={`${s.l} ${s.d}`} canonical={`/${slug}/${x.slug}/`}>
+<section class="band hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/#services">Services</a><span>/</span><a href={`/${slug}/`}>{p.k}</a><span>/</span>{s.n}</nav>
+    <span class="pk">{p.k}{s.nw ? ' · Flagship' : ''}</span>
+    <h1>{s.n}</h1>
+    <p class="slead">{s.l}</p>
+    <p class="lead mt-14">{s.d}</p>
+    <div class="meta"><span><b>Timing</b>{s.t}</span><span><b>For</b>{auds.map(k => AUD[k]).join(' · ')}</span></div>
+    <div class="ctas"><a class="pill p-white" href={mailFor(s.n)}>Talk about this</a><a class="pill p-ghost" href="#how-it-runs">How it runs <i class="ic ic-d" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap two">
+    <div><span class="eyebrow2">Why it matters</span><p class="why">{x.why}</p></div>
+    <div class={`get ${p.c}`}><span class="eyebrow2">You walk away with</span><ul>{s.g.map(g => <li>{g}</li>)}</ul></div>
+  </div>
+</section>
+
+<section class="band pt-0" id="how-it-runs">
+  <div class="wrap">
+    <span class="eyebrow2">How it runs · {s.t}</span>
+    <ol class="runs">
+      {x.steps.map(([h, t], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><b>{h}</b><p>{t}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap two">
+    <div><span class="eyebrow2">A good fit when</span><ul class="fit">{x.fit.map(f => <li>{f}</li>)}</ul></div>
+    <div><span class="eyebrow2">Who it’s for</span><div class="who2">{auds.map(k => <div><b>{AUD[k]}</b><p>{p.pr[k]}</p></div>)}</div></div>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap">
+    <div class="vhead mb-18"><span class="eyebrow2 m-0">More in {p.k}</span><a class="mlink" href={`/${slug}/`}>All {p.k.toLowerCase()} services <i class="ic ic-r" aria-hidden="true"></i></a></div>
+    <div class="pcards three">
+      {others.map(o => <PCard pillar={p} service={o} />)}
+    </div>
+  </div>
+</section>
+
+<CtaBand heading={`Let’s talk about ${s.n}.`} name={s.n} />
+</Base>

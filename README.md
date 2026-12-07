@@ -2,25 +2,55 @@
 
 Website of **bymensch**, a product & innovation studio. Live at https://bymensch.xyz
 
-Plain HTML, CSS and JavaScript. No build step: every change pushed to `main` is published by GitHub Pages within a minute or two.
+Built with [Astro](https://astro.build), which turns the files in `src/` into plain, fast HTML pages. Every push to `main` builds the site and publishes it to GitHub Pages automatically (about 1–2 minutes). There are no paid services involved.
 
 ## Files
 
-| File | What it holds |
+| Path | What it holds |
 |---|---|
-| `index.html` | Page structure and fixed text: headline, beliefs, "How it works", contact, footer, search and sharing tags |
-| `assets/js/main.js` | Services, audiences and form topics (the data at the top of the file) |
-| `assets/css/style.css` | All styling. Brand colours are at the top: `--blue` (Build), `--orange` (Innovate) |
-| `assets/img/` | Favicon, phone icon and the LinkedIn/social preview image (`og-image.png`, 1200×630) |
-| `CNAME` | Custom domain: `bymensch.xyz` |
-| `404.html` | "Page not found" page |
+| `src/data/site.js` | **All content:** services, audiences, recommendations, contact topics, and the extra copy for service pages |
+| `src/pages/` | One file per page. `index.astro` is the homepage, `[pillar]/` builds the pillar and service pages from the data |
+| `src/layouts/Base.astro` | Shared page frame: head and meta tags, header, footer, styles, scripts |
+| `src/components/` | Reusable pieces: header, footer, service card, "Let’s talk" band |
+| `src/styles/style.css` | The one stylesheet. Design tokens (colours, fonts, radii, shadows, timings) are at the top in `:root` |
+| `src/scripts/` | Browser behaviour only: menus (`nav.js`), homepage interactions (`home.js`), calculator (`calculator.js`) |
+| `public/` | Files copied as they are: images, `CNAME` (custom domain), `robots.txt` |
+| `.github/workflows/deploy.yml` | Builds and publishes the site on every push to `main` |
+
+`sitemap.xml` and the 404 page are generated too.
 
 ## Common edits
 
-- **Headline or intro:** `index.html`, inside `<section class="band hero">`.
-- **A service:** in `assets/js/main.js`, find it in `const P=[...]`. Fields: `n` name, `l` one-line promise, `d` description, `g` what you walk away with, `t` typical length, `a` audiences (`s` startups, `g` growing companies, `c` enterprises, `p` public & impact).
-- **Audience promises per pillar:** the `pr:{...}` object of each pillar in `main.js`.
-- **Contact:** there's no form and no third-party service. "Email us" opens the visitor's email app with a short template (subject and body are built in `assets/js/main.js`, function `mailto`), and "Copy email" copies the address. The topic chips come from `topics` in the same file.
+- **A service:** in `src/data/site.js`, find it in `P`. Fields: `n` name, `l` one-line promise, `d` description, `g` what you walk away with, `t` typical length, `a` audiences (`s` startups, `g` growing companies, `c` enterprises, `p` public & impact). Its page copy ("why it matters", steps, good fit) is in `X` in the same file.
+- **Audience promises per pillar:** the `pr` object of each pillar in `P`.
+- **A recommendation:** `recs` in `src/data/site.js`.
+- **Homepage text:** `src/pages/index.astro`.
+- **Colours, fonts, spacing:** the tokens at the top of `src/styles/style.css`.
+- **Quick text fixes** can be made directly on github.com: edit the file and commit, and the site rebuilds itself.
+
+## Work on it locally
+
+Needs [Node.js](https://nodejs.org) 22.23 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Opens a live preview at http://localhost:4321 that refreshes as you edit. `npm run build` makes the production version in `dist/`, and `npm run preview` serves it.
+
+## Styles
+
+- **Tokens:** change a value in `:root` and it changes on every page.
+- **Pillar themes:** pillar and service pages set `t-b`, `t-o` or `t-w` on `<body>`, which sets `--pc` (the pillar colour) and the accent for icons and links.
+- **Utilities** (`pt-0`, `mt-20`, `bt` and so on) are at the bottom of the stylesheet. Pages use no inline styles.
+
+## Logging
+
+The site’s own code doesn’t log anything to the browser console. Console lines from Amplitude come from the embedded ADPList reviews widget, which is ADPList’s code running in its own frame.
 
 ## Domain (GoDaddy DNS)
 
@@ -34,26 +64,4 @@ Plain HTML, CSS and JavaScript. No build step: every change pushed to `main` is 
 
 Then in GitHub: **Settings → Pages**, check the custom domain is `bymensch.xyz` and tick **Enforce HTTPS**.
 
-## Preview locally
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000
-
-## Service and pillar pages
-
-`/build/`, `/innovate/`, `/collaborate/` and the 12 service pages under them are generated. Don't edit them by hand:
-
-1. Change service names, one-liners, descriptions, deliverables or timing in `assets/js/main.js` (the `P` data), or the "why it matters", steps and "good fit" copy in `tools/build-pages.js`.
-2. Run `node tools/build-pages.js` from the repository root. It rebuilds those pages and `sitemap.xml`, reusing the header and footer from `index.html`.
-
-## Styles and design tokens
-
-Every page uses one stylesheet: `assets/css/style.css`. There are no `<style>` blocks or inline `style=""` attributes.
-
-- **Tokens** live at the top of the file in `:root`: colours, fonts, radii and timings. Change a token there and it changes on every page.
-- **Pillar themes:** pillar and service pages set `t-b`, `t-o` or `t-w` on `<body>`. That sets `--pc` (the pillar colour) and the accent used for icons and links.
-- **Spacing utilities** (`pt-0`, `mt-20`, `bt` and so on) sit at the bottom of the file and replace the old inline styles.
-- **Logging:** the site's own code doesn't log anything to the browser console. Console lines from Amplitude come from the embedded ADPList reviews widget, which is ADPList's code running in its own frame.
+GitHub **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.

@@ -1,0 +1,6 @@
+---
+// A clickable service card used on pillar pages and in "More in …".
+import { serviceUrl } from '../data/site.js';
+const { pillar, service: s } = Astro.props;
+---
+<a class="pcard" href={serviceUrl(pillar, s)}>{s.nw && <span class="badge">Flagship</span>}<b>{s.n}</b><span>{s.l}</span><small>{s.t}</small><em>Learn more <i class="ic ic-r" aria-hidden="true"></i></em></a>

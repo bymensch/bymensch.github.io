@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="AI time-savings calculator | bymensch studio"
+  description="Free calculator: see how many hours and how much money one repetitive process costs your team each year, and what AI could give back."
+  ogDescription="See how many hours one repetitive process costs your team each year, and what AI could give back."
+  canonical="/ai-time-calculator/"
+>
+<section class="band hero">
+  <div class="wrap">
+    <span class="eyebrow2">Free tool · AI time-savings calculator</span>
+    <h1>What does that repetitive work <span>really cost you?</span></h1>
+    <p class="lead mt-20">Pick one process your team repeats every week: reporting, answering the same questions, moving data between tools, checking documents. Move the sliders and see what AI could give back in a year.</p>
+
+    <div class="calc">
+      <form class="inputs" id="calc" onsubmit="return false">
+        <div class="f"><label for="ppl">People doing this task <output id="o-ppl"></output></label><input type="range" id="ppl" min="1" max="200" step="1" value="10"></div>
+        <div class="f"><label for="hrs">Hours each spends on it per week <output id="o-hrs"></output></label><input type="range" id="hrs" min="0.5" max="30" step="0.5" value="5"></div>
+        <div class="f"><label for="share">Share AI could take over <output id="o-share"></output></label><input type="range" id="share" min="10" max="90" step="5" value="50"><small>Most well-scoped processes land between 30% and 70%. People stay in the loop for the rest.</small></div>
+        <div class="f">
+          <label for="rate">Hourly cost per person, incl. overhead <output id="o-rate"></output></label>
+          <input type="range" id="rate" min="15" max="200" step="1" value="60">
+          <div class="cur mt-12" role="group" aria-label="Currency"><button type="button" data-c="€" aria-pressed="true">€</button><button type="button" data-c="$" aria-pressed="false">$</button><button type="button" data-c="£" aria-pressed="false">£</button></div>
+          <p class="fxnote" id="fx" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <span class="eyebrow2">Every year, AI could give back</span>
+        <div class="big" id="r-hours"></div>
+        <p>hours of your team’s time</p>
+        <div class="kpis">
+          <div><b id="r-money"></b><span>in work time, per year</span></div>
+          <div><b id="r-fte"></b><span>full-time people freed up for better work</span></div>
+          <div><b id="r-week"></b><span>hours back, every week</span></div>
+          <div><b id="r-month"></b><span>value, every month</span></div>
+        </div>
+        <div class="ctas"><a class="pill p-white" id="send" href="mailto:bymensch@proton.me">Test it on your real process</a><button class="pill p-ghost" type="button" id="share-link">Copy link to these numbers</button></div>
+      </div>
+    </div>
+    <p class="note">An estimate, not a promise. Based on 46 working weeks and 1,650 working hours per full-time person per year. The real number depends on your data and how the process works today, which is exactly what an <a href="/#services" class="text-white">AI value scan</a> finds out.</p>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap">
+    <span class="eyebrow2">Where teams usually find the hours</span>
+    <div class="ideas">
+      <div><b>Documents in, data out</b><p>Invoices, contracts, forms and reports read, checked and entered by hand.</p></div>
+      <div><b>The same questions, every day</b><p>Internal help desks, policies and product questions answered from scattered files.</p></div>
+      <div><b>Copy, paste, repeat</b><p>Moving information between tools, spreadsheets and emails to keep everyone updated.</p></div>
+    </div>
+  </div>
+</section>
+  <script src="../scripts/calculator.js"></script>
+</Base>
