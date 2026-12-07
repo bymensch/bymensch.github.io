@@ -140,7 +140,7 @@ ${FOOTER}
 `;
 }
 
-const ctaBand = (h, name) => `<section class="band" style="padding-top:0">
+const ctaBand = (h, name) => `<section class="band pt-0">
   <div class="wrap">
     <div class="pcta">
       <div><h2>${h}</h2><p>Free 30-minute call. You tell us where things are stuck, we tell you honestly what we’d do.</p></div>
@@ -168,13 +168,13 @@ for (const p of P) {
     body: `<section class="band hero ${p.c}">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/#services">Services</a><span>/</span>${p.k}</nav>
-    <span class="pk" style="--pc:${PILLAR[p.c].color}">${p.k}</span>
+    <span class="pk">${p.k}</span>
     <h1>${esc(p.pr.all)}</h1>
-    <p class="lead" style="margin-top:20px">${PILLAR_INTRO[p.c]}</p>
+    <p class="lead mt-20">${PILLAR_INTRO[p.c]}</p>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band pt-0">
   <div class="wrap">
     <div class="pcards">
 ${p.s.map(s => `      <a class="pcard" href="${url(p, s)}">${s.nw ? '<span class="badge">Flagship</span>' : ''}<b>${esc(s.n)}</b><span>${esc(s.l)}</span><small>${esc(s.t)}</small><em>Learn more <i class="ic ic-r" aria-hidden="true"></i></em></a>`).join('\n')}
@@ -182,7 +182,7 @@ ${p.s.map(s => `      <a class="pcard" href="${url(p, s)}">${s.nw ? '<span class
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band pt-0">
   <div class="wrap">
     <span class="eyebrow2">What it means for you</span>
     <div class="paud">
@@ -207,23 +207,23 @@ ${ctaBand(`Not sure which ${p.k.toLowerCase()} service fits?`, p.k)}`
       body: `<section class="band hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/#services">Services</a><span>/</span><a href="/${ps}/">${p.k}</a><span>/</span>${esc(s.n)}</nav>
-    <span class="pk" style="--pc:${PILLAR[p.c].color}">${p.k}${s.nw ? ' · Flagship' : ''}</span>
+    <span class="pk">${p.k}${s.nw ? ' · Flagship' : ''}</span>
     <h1>${esc(s.n)}</h1>
     <p class="slead">${esc(s.l)}</p>
-    <p class="lead" style="margin-top:14px">${esc(s.d)}</p>
+    <p class="lead mt-14">${esc(s.d)}</p>
     <div class="meta"><span><b>Timing</b>${esc(s.t)}</span><span><b>For</b>${[...s.a].map(k => AUD[k]).join(' · ')}</span></div>
     <div class="ctas"><a class="pill p-white" href="${esc(mail(s.n))}">Talk about this</a><a class="pill p-ghost" href="#how-it-runs">How it runs <i class="ic ic-d" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band pt-0">
   <div class="wrap two">
     <div><span class="eyebrow2">Why it matters</span><p class="why">${esc(x.why)}</p></div>
     <div class="get ${p.c}"><span class="eyebrow2">You walk away with</span><ul>${s.g.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>
   </div>
 </section>
 
-<section class="band" id="how-it-runs" style="padding-top:0">
+<section class="band pt-0" id="how-it-runs">
   <div class="wrap">
     <span class="eyebrow2">How it runs · ${esc(s.t)}</span>
     <ol class="runs">
@@ -232,16 +232,16 @@ ${x.steps.map(([h, t], i) => `      <li><span>${String(i + 1).padStart(2, '0')}<
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band pt-0">
   <div class="wrap two">
     <div><span class="eyebrow2">A good fit when</span><ul class="fit">${x.fit.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
     <div><span class="eyebrow2">Who it’s for</span><div class="who2">${[...s.a].map(k => `<div><b>${AUD[k]}</b><p>${esc(p.pr[k])}</p></div>`).join('')}</div></div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band pt-0">
   <div class="wrap">
-    <div class="vhead" style="margin-bottom:18px"><span class="eyebrow2" style="margin:0">More in ${p.k}</span><a class="mlink" href="/${ps}/">All ${p.k.toLowerCase()} services <i class="ic ic-r" aria-hidden="true"></i></a></div>
+    <div class="vhead mb-18"><span class="eyebrow2 m-0">More in ${p.k}</span><a class="mlink" href="/${ps}/">All ${p.k.toLowerCase()} services <i class="ic ic-r" aria-hidden="true"></i></a></div>
     <div class="pcards three">
 ${others.map(o => `      <a class="pcard" href="${url(p, o)}">${o.nw ? '<span class="badge">Flagship</span>' : ''}<b>${esc(o.n)}</b><span>${esc(o.l)}</span><small>${esc(o.t)}</small><em>Learn more <i class="ic ic-r" aria-hidden="true"></i></em></a>`).join('\n')}
     </div>

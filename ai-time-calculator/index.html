@@ -18,36 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=13">
-<style>
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(32px,4vw,56px)}
-.inputs,.out{border-radius:28px;border:1px solid var(--dline);padding:clamp(22px,3vw,36px)}
-.inputs{background:var(--dk3);display:grid;gap:26px;align-content:start}
-.f label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--dmute);margin-bottom:10px}
-.f label output{font:600 22px "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
-.f small{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.45)}
-input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
-.cur{display:flex;gap:6px}
-.cur button{min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--dline);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
-.cur button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-.fxnote{margin-top:8px;font-size:13px;color:var(--dmute)}
-.out{background:var(--blue);border-color:transparent;display:flex;flex-direction:column}
-.out .eyebrow2{color:rgba(255,255,255,.75)}
-.big{font:600 clamp(52px,7vw,96px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em}
-.big+p{margin-top:8px;color:rgba(255,255,255,.8)}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
-.kpis div{border-radius:18px;background:rgba(0,0,0,.18);padding:16px 18px}
-.kpis b{display:block;font:600 clamp(24px,2.4vw,32px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
-.kpis span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.8)}
-.out .ctas{margin-top:auto;padding-top:28px}
-.out .p-ghost{border-color:rgba(255,255,255,.45)}
-.note{margin-top:16px;font-size:14px;color:var(--dmute);max-width:60em}
-.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.ideas div{border-radius:20px;background:var(--dk3);border:1px solid var(--dline);padding:20px 22px}
-.ideas b{font:600 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
-.ideas p{margin-top:6px;font-size:15px;color:var(--dmute)}
-@media(max-width:900px){.calc,.ideas{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=14">
 </head>
 <body>
 <header>
@@ -86,7 +57,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
   <div class="wrap">
     <span class="eyebrow2">Free tool · AI time-savings calculator</span>
     <h1>What does that repetitive work <span>really cost you?</span></h1>
-    <p class="lead" style="margin-top:20px">Pick one process your team repeats every week: reporting, answering the same questions, moving data between tools, checking documents. Move the sliders and see what AI could give back in a year.</p>
+    <p class="lead mt-20">Pick one process your team repeats every week: reporting, answering the same questions, moving data between tools, checking documents. Move the sliders and see what AI could give back in a year.</p>
 
     <div class="calc">
       <form class="inputs" id="calc" onsubmit="return false">
@@ -96,12 +67,12 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
         <div class="f">
           <label for="rate">Hourly cost per person, incl. overhead <output id="o-rate"></output></label>
           <input type="range" id="rate" min="15" max="200" step="1" value="60">
-          <div class="cur" role="group" aria-label="Currency" style="margin-top:12px"><button type="button" data-c="€" aria-pressed="true">€</button><button type="button" data-c="$" aria-pressed="false">$</button><button type="button" data-c="£" aria-pressed="false">£</button></div>
+          <div class="cur mt-12" role="group" aria-label="Currency"><button type="button" data-c="€" aria-pressed="true">€</button><button type="button" data-c="$" aria-pressed="false">$</button><button type="button" data-c="£" aria-pressed="false">£</button></div>
           <p class="fxnote" id="fx" aria-live="polite"></p>
         </div>
       </form>
 
-      <div class="out" aria-live="polite">
+      <div class="result" aria-live="polite">
         <span class="eyebrow2">Every year, AI could give back</span>
         <div class="big" id="r-hours"></div>
         <p>hours of your team’s time</p>
@@ -114,11 +85,11 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
         <div class="ctas"><a class="pill p-white" id="send" href="mailto:bymensch@proton.me">Test it on your real process</a><button class="pill p-ghost" type="button" id="share-link">Copy link to these numbers</button></div>
       </div>
     </div>
-    <p class="note">An estimate, not a promise. Based on 46 working weeks and 1,650 working hours per full-time person per year. The real number depends on your data and how the process works today, which is exactly what an <a href="/#services" style="color:#fff">AI value scan</a> finds out.</p>
+    <p class="note">An estimate, not a promise. Based on 46 working weeks and 1,650 working hours per full-time person per year. The real number depends on your data and how the process works today, which is exactly what an <a href="/#services" class="text-white">AI value scan</a> finds out.</p>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band pt-0">
   <div class="wrap">
     <span class="eyebrow2">Where teams usually find the hours</span>
     <div class="ideas">
@@ -130,7 +101,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
 </section>
 </main>
 
-<footer class="band" style="padding-block:28px">
+<footer class="band py-28">
   <div class="wrap foot"><span>© <span id="yr">2026</span> bymensch studio. Product, innovation and AI. For people, with people. Working worldwide.</span><span class="fl"><a href="https://www.linkedin.com/in/bthink/" target="_blank" rel="noopener">LinkedIn</a><a href="https://adplist.org/mentors/bohdan-yeromenko-ZMyX" target="_blank" rel="noopener">ADPList</a><a href="mailto:bymensch@proton.me">bymensch@proton.me</a></span></div>
 </footer>
 
@@ -185,6 +156,6 @@ $('yr').textContent=new Date().getFullYear();
 calc();
 })();
 </script>
-<script src="/assets/js/nav.js?v=13" defer></script>
+<script src="/assets/js/nav.js?v=14" defer></script>
 </body>
 </html>

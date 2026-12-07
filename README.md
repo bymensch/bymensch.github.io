@@ -48,3 +48,12 @@ Then open http://localhost:8000
 
 1. Change service names, one-liners, descriptions, deliverables or timing in `assets/js/main.js` (the `P` data), or the "why it matters", steps and "good fit" copy in `tools/build-pages.js`.
 2. Run `node tools/build-pages.js` from the repository root. It rebuilds those pages and `sitemap.xml`, reusing the header and footer from `index.html`.
+
+## Styles and design tokens
+
+Every page uses one stylesheet: `assets/css/style.css`. There are no `<style>` blocks or inline `style=""` attributes.
+
+- **Tokens** live at the top of the file in `:root`: colours, fonts, radii and timings. Change a token there and it changes on every page.
+- **Pillar themes:** pillar and service pages set `t-b`, `t-o` or `t-w` on `<body>`. That sets `--pc` (the pillar colour) and the accent used for icons and links.
+- **Spacing utilities** (`pt-0`, `mt-20`, `bt` and so on) sit at the bottom of the file and replace the old inline styles.
+- **Logging:** the site's own code doesn't log anything to the browser console. Console lines from Amplitude come from the embedded ADPList reviews widget, which is ADPList's code running in its own frame.
