@@ -176,7 +176,7 @@ for (const p of P) {
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <div class="pcards">
-${p.s.map(s => `      <a class="pcard" href="${url(p, s)}">${s.nw ? '<span class="badge">Flagship</span>' : ''}<b>${esc(s.n)}</b><span>${esc(s.l)}</span><small>${esc(s.t)}</small><em>Learn more →</em></a>`).join('\n')}
+${p.s.map(s => `      <a class="pcard" href="${url(p, s)}">${s.nw ? '<span class="badge">Flagship</span>' : ''}<b>${esc(s.n)}</b><span>${esc(s.l)}</span><small>${esc(s.t)}</small><em>Learn more <i class="ic ic-r" aria-hidden="true"></i></em></a>`).join('\n')}
     </div>
   </div>
 </section>
@@ -210,7 +210,7 @@ ${ctaBand(`Not sure which ${p.k.toLowerCase()} service fits?`, p.k)}`
     <p class="slead">${esc(s.l)}</p>
     <p class="lead" style="margin-top:14px">${esc(s.d)}</p>
     <div class="meta"><span><b>Timing</b>${esc(s.t)}</span><span><b>For</b>${[...s.a].map(k => AUD[k]).join(' · ')}</span></div>
-    <div class="ctas"><a class="pill p-white" href="${esc(mail(s.n))}">Talk about this</a><a class="pill p-ghost" href="#how-it-runs">How it runs ↓</a></div>
+    <div class="ctas"><a class="pill p-white" href="${esc(mail(s.n))}">Talk about this</a><a class="pill p-ghost" href="#how-it-runs">How it runs <i class="ic ic-d" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
@@ -239,9 +239,9 @@ ${x.steps.map(([h, t], i) => `      <li><span>${String(i + 1).padStart(2, '0')}<
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="vhead" style="margin-bottom:18px"><span class="eyebrow2" style="margin:0">More in ${p.k}</span><a class="mlink" href="/${ps}/">All ${p.k.toLowerCase()} services →</a></div>
+    <div class="vhead" style="margin-bottom:18px"><span class="eyebrow2" style="margin:0">More in ${p.k}</span><a class="mlink" href="/${ps}/">All ${p.k.toLowerCase()} services <i class="ic ic-r" aria-hidden="true"></i></a></div>
     <div class="pcards three">
-${others.map(o => `      <a class="pcard" href="${url(p, o)}">${o.nw ? '<span class="badge">Flagship</span>' : ''}<b>${esc(o.n)}</b><span>${esc(o.l)}</span><small>${esc(o.t)}</small><em>Learn more →</em></a>`).join('\n')}
+${others.map(o => `      <a class="pcard" href="${url(p, o)}">${o.nw ? '<span class="badge">Flagship</span>' : ''}<b>${esc(o.n)}</b><span>${esc(o.l)}</span><small>${esc(o.t)}</small><em>Learn more <i class="ic ic-r" aria-hidden="true"></i></em></a>`).join('\n')}
     </div>
   </div>
 </section>
