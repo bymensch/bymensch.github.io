@@ -107,8 +107,16 @@ a:hover .ic-chev{transform:translateX(2px)}
 .eyebrow2{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dmute);margin-bottom:18px}
 .xp{padding-block:clamp(28px,4vw,56px);border-block:1px solid var(--dline)}
 .xp .eyebrow2{text-align:center}
-.xrow{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(28px,5vw,72px)}
-.xrow span{font:600 clamp(20px,2.2vw,30px) "Inter Tight",sans-serif;letter-spacing:-.03em;color:rgba(255,255,255,.42)}
+/* endless logo row: two identical sets slide left by one set's width, edges fade out */
+.xrow{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.xtrack{display:flex;width:max-content;animation:xscroll 32s linear infinite}
+.xrow:hover .xtrack{animation-play-state:paused}
+.xset{display:flex;align-items:center;flex:none;list-style:none;margin:0;padding:0}
+.xset li{display:flex;align-items:center;white-space:nowrap;font:600 clamp(20px,2.2vw,30px) "Inter Tight",sans-serif;letter-spacing:-.03em;color:rgba(255,255,255,.42);transition:color .2s}
+.xset li:hover{color:#fff}
+.xset li::after{content:"";width:6px;height:6px;margin-inline:clamp(24px,3.5vw,48px);border-radius:50%;background:rgba(255,255,255,.2)}
+@keyframes xscroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.xrow{-webkit-mask:none;mask:none}.xtrack{width:auto}.xset{flex-wrap:wrap;justify-content:center;gap:10px 0}.xset[aria-hidden]{display:none}}
 .hi{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:clamp(17px,1.5vw,20px);color:var(--dmute)}
 .hi img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--dline)}
 .hi b{color:#fff;font-weight:600}
