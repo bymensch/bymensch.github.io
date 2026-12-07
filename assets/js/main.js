@@ -21,15 +21,22 @@ const P=[
     {n:'Pitch lab',l:'Three minutes that get a yes.',a:'sgcp',d:'Founders, intrapreneurs and public teams learn to tell a story investors, boards and juries remember, then rehearse it until it’s effortless.',g:['Story and deck','Rehearsals with direct feedback','Pitch day with an outside jury'],t:'1 day to 4 weeks'}]}
 ];
 let A='all';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('seg').innerHTML=aud.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
 const PS={b:'build',o:'innovate',w:'collaborate'},SL={"Frontier AI systems": "frontier-ai-systems", "10-day AI prototype": "10-day-ai-prototype", "Zero-to-one product": "zero-to-one-product", "Product & experience design": "product-experience-design", "AI value scan": "ai-value-scan", "Venture building": "venture-building", "Business model design": "business-model-design", "Future scenarios": "future-scenarios", "AI fluency bootcamp": "ai-fluency-bootcamp", "Hackathons with a pilot promise": "hackathons", "Incubators & accelerators": "incubators-accelerators", "Pitch lab": "pitch-lab"};
 P.forEach(p=>p.s.forEach(s=>s.u=`/${PS[p.c]}/${SL[s.n]}/`));
-$('map').innerHTML=P.map((p,pi)=>`<article class="col ${p.c}"><span class="k">${p.k}</span><p class="pr" id="pr${pi}">${p.pr.all}</p>${p.s.map((s,si)=>`<div class="item" id="svc-${pi}-${si}" data-a="${s.a}"><button type="button" aria-expanded="false" aria-controls="d${pi}${si}"><span class="nm"><b>${s.n}${s.nw?'<span class="badge">Flagship</span>':''}</b><small>${s.l}</small></span><i aria-hidden="true">+</i></button><div class="det" id="d${pi}${si}"><p>${s.d}</p><p class="wa">You walk away with</p><ul>${s.g.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${s.t}</b> · <a href="${s.u}">Learn more</a> · <a href="#contact" data-t="${s.n}">Ask about this</a></p></div></div>`).join('')}</article>`).join('');
+$('map').innerHTML=P.map((p,pi)=>`<article class="col ${p.c}"><span class="k">${p.k}</span><p class="pr" id="pr${pi}">${p.pr.all}</p>${p.s.map((s,si)=>`<div class="item" id="svc-${pi}-${si}" data-a="${s.a}"><button type="button" aria-expanded="false" aria-controls="d${pi}${si}"><span class="nm"><b>${s.n}${s.nw?'<span class="badge">Flagship</span>':''}</b><small>${s.l}</small></span><i aria-hidden="true">+</i></button><div class="det" id="d${pi}${si}"><div class="din"><p>${s.d}</p><p class="wa">You walk away with</p><ul>${s.g.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${s.t}</b> · <a href="${s.u}">Learn more</a> · <a href="#contact" data-t="${s.n}">Ask about this</a></p></div></div></div>`).join('')}</article>`).join('');
 const setA=a=>{
   A=a;
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===a)));
-  document.querySelectorAll('.item').forEach(it=>it.classList.toggle('dim',a!=='all'&&!it.dataset.a.includes(a)));
-  P.forEach((p,i)=>{const e=$('pr'+i);e.textContent=p.pr[a];e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
+  // Services that don't fit this audience are dimmed, closed and locked.
+  document.querySelectorAll('.item').forEach(it=>{
+    const off=a!=='all'&&!it.dataset.a.includes(a),b=it.querySelector('button');
+    it.classList.toggle('dim',off);b.disabled=off;
+    if(off){it.classList.remove('open');b.setAttribute('aria-expanded','false')}
+  });
+  // Old line fades out, new line fades in.
+  P.forEach((p,i)=>{const e=$('pr'+i);clearTimeout(e._t);if(e.textContent===p.pr[a]){e.classList.remove('out');return}e.classList.add('out');e._t=setTimeout(()=>{e.textContent=p.pr[a];e.classList.remove('out')},RM?0:180)});
 };
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setA(b.dataset.a)});
 // Open a service from a menu link (/#svc-pillar-service)
@@ -41,7 +48,7 @@ const openSvc=()=>{
 };
 addEventListener('hashchange',openSvc);openSvc();
 $('map').addEventListener('click',e=>{
-  const b=e.target.closest('.item>button');if(!b)return;
+  const b=e.target.closest('.item>button');if(!b||b.disabled)return;
   const it=b.parentElement,open=!it.classList.contains('open');
   it.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));
 });
@@ -83,9 +90,9 @@ function mailto(){
 }
 $('topics').addEventListener('change',mailto);mailto();
 $('copybtn').addEventListener('click',async()=>{
-  const b=$('copybtn');
-  try{await navigator.clipboard.writeText(EMAIL);b.textContent='Copied ✓';$('hint').textContent=`${EMAIL} is on your clipboard.`}
-  catch(_){const r=document.createRange();r.selectNodeContents(document.querySelector('.addr'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('hint').textContent='Press Ctrl+C or ⌘C to copy.'}
-  setTimeout(()=>{b.textContent='Copy email'},2500);
+  const b=$('copybtn'),h=$('hint');
+  try{await navigator.clipboard.writeText(EMAIL);b.classList.add('done');h.textContent='Copied. Paste it into any email app.'}
+  catch(_){const r=document.createRange();r.selectNodeContents(b.querySelector('span'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);h.textContent='Press Ctrl+C or ⌘C to copy.'}
+  clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('done');h.textContent='Click the address to copy it.'},2500);
 });
 })();

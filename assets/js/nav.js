@@ -3,10 +3,15 @@
 const nav=document.getElementById('nav');if(!nav)return;
 const burger=nav.querySelector('.burger'),tabs=[...nav.querySelectorAll('.mt')];
 const hover=matchMedia('(hover:hover) and (min-width:861px)');
-let timer,hovered=0;
+let timer,hovered=0,cur=null,fade;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+// Open menu id (or none). The open menu fades out first, then the next one fades in.
 const show=id=>{
-  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-expanded',String(on));document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on',on)});
-  nav.classList.toggle('open',!!id);
+  tabs.forEach(t=>t.setAttribute('aria-expanded',String(t.getAttribute('aria-controls')===id)));
+  if(id===cur)return;
+  const prev=cur&&document.getElementById(cur);cur=id;clearTimeout(fade);
+  const swap=()=>{nav.querySelectorAll('.mega').forEach(m=>m.classList.remove('on','off'));if(id)document.getElementById(id).classList.add('on');nav.classList.toggle('open',!!id)};
+  if(prev&&prev.classList.contains('on')&&!RM.matches){prev.classList.add('off');fade=setTimeout(swap,140)}else swap();
 };
 const closeAll=()=>{show(null);nav.classList.remove('mopen');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu')};
 tabs.forEach(t=>{
