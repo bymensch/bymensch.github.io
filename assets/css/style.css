@@ -12,7 +12,7 @@ a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto}
 .band{padding-block:clamp(48px,6vw,96px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--dmute);max-width:40em}
-header{position:sticky;top:0;z-index:20;padding:12px max(2vw,10px) 0;pointer-events:none}
+header{position:sticky;top:0;z-index:20;height:74px;padding:12px max(2vw,10px) 0;pointer-events:none}
 .nav{pointer-events:auto;position:relative;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:8px 8px 8px 20px;border-radius:30px;background:rgba(23,25,28,.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--dline);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .logo{display:flex;align-items:center;gap:10px;font:600 21px "Inter Tight",sans-serif;letter-spacing:-.04em;text-decoration:none;margin-right:auto;min-height:44px}
 .logo i{width:26px;height:26px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font:600 15px "Inter Tight",sans-serif;font-style:normal}
@@ -213,7 +213,9 @@ a:hover .ic-chev{transform:translateX(2px)}
 .tool .eyebrow2{color:rgba(255,255,255,.75);margin-bottom:10px}
 .tool h3{font:600 clamp(26px,3vw,40px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em}
 .tool p{margin-top:10px;color:rgba(255,255,255,.82);max-width:36em}
-/* pillar and service pages */
+/* pillar and service pages: accents follow the pillar colour */
+.t-o main{--blue2:#ff7a45}
+.t-w main{--blue2:#fff}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--dmute);margin-bottom:28px}
 .crumbs a{color:var(--dmute);text-decoration:none}
 .crumbs a:hover{color:#fff}
@@ -306,3 +308,4 @@ footer{border-top:1px solid var(--dline)}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.col .pr{min-height:0}.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.seg{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:26px}.seg button{padding:8px 12px}.seg button:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.nav.open,.nav.mopen{background:rgba(23,25,28,.97)}

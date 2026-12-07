@@ -102,7 +102,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const url = (p, s) => `/${PILLAR[p.c].slug}/${s ? X[s.n].slug + '/' : ''}`;
 const mail = name => `mailto:${EMAIL}?subject=${encodeURIComponent('Hello bymensch: ' + name)}&body=${encodeURIComponent(`Hi Bohdan,\n\nI'd like to talk about ${name}.\n\nWhat we want to move:\n\n\nOrganization:\nTiming:\n\nThanks,\n`)}`;
 
-function page({ title, desc, canonical, body }) {
+function page({ title, desc, canonical, body, theme }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,7 +125,7 @@ function page({ title, desc, canonical, body }) {
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
 </head>
-<body>
+<body class="t-${theme}">
 ${HEADER}
 
 <main>
@@ -161,6 +161,7 @@ for (const p of P) {
   const ps = PILLAR[p.c].slug;
   // Pillar page
   write(ps, page({
+    theme: p.c,
     title: `${p.k} | bymensch studio`,
     desc: `${p.pr.all} ${PILLAR_INTRO[p.c]}`,
     canonical: `/${ps}/`,
@@ -199,6 +200,7 @@ ${ctaBand(`Not sure which ${p.k.toLowerCase()} service fits?`, p.k)}`
     if (!x) throw new Error('No extra copy for ' + s.n);
     const others = p.s.filter(o => o !== s);
     write(`${ps}/${x.slug}`, page({
+      theme: p.c,
       title: `${s.n} | bymensch studio`,
       desc: `${s.l} ${s.d}`,
       canonical: url(p, s),

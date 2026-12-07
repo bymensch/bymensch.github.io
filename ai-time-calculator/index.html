@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=11">
+<link rel="stylesheet" href="/assets/css/style.css?v=12">
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(32px,4vw,56px)}
 .inputs,.out{border-radius:28px;border:1px solid var(--dline);padding:clamp(22px,3vw,36px)}
@@ -30,6 +30,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
 .cur{display:flex;gap:6px}
 .cur button{min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--dline);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
 .cur button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.fxnote{margin-top:8px;font-size:13px;color:var(--dmute)}
 .out{background:var(--blue);border-color:transparent;display:flex;flex-direction:column}
 .out .eyebrow2{color:rgba(255,255,255,.75)}
 .big{font:600 clamp(52px,7vw,96px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em}
@@ -94,8 +95,9 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
         <div class="f"><label for="share">Share AI could take over <output id="o-share"></output></label><input type="range" id="share" min="10" max="90" step="5" value="50"><small>Most well-scoped processes land between 30% and 70%. People stay in the loop for the rest.</small></div>
         <div class="f">
           <label for="rate">Hourly cost per person, incl. overhead <output id="o-rate"></output></label>
-          <input type="range" id="rate" min="15" max="200" step="5" value="60">
+          <input type="range" id="rate" min="15" max="200" step="1" value="60">
           <div class="cur" role="group" aria-label="Currency" style="margin-top:12px"><button type="button" data-c="€" aria-pressed="true">€</button><button type="button" data-c="$" aria-pressed="false">$</button><button type="button" data-c="£" aria-pressed="false">£</button></div>
+          <p class="fxnote" id="fx" aria-live="polite"></p>
         </div>
       </form>
 
@@ -137,6 +139,8 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
 const $=id=>document.getElementById(id);
 const WEEKS=46,FTE=1650,EMAIL='bymensch@proton.me';
 let cur='€';
+// Rates per 1 EUR. Fallback values, replaced by today's European Central Bank rates when available.
+const FX={'€':1,'$':1.16,'£':0.87};let fxDate='';
 const q=new URLSearchParams(location.search);
 for(const k of ['ppl','hrs','share','rate'])if(q.has(k)){const v=+q.get(k),el=$(k);if(v>=+el.min&&v<=+el.max)el.value=v}
 if(['€','$','£'].includes(q.get('cur')))cur=q.get('cur');
@@ -157,7 +161,19 @@ function calc(){
   return {ppl,hrs,share:Math.round(share*100),rate};
 }
 document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',calc));
-document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;calc()}));
+let eur=+$('rate').value/FX[cur];
+$('rate').addEventListener('input',()=>{eur=+$('rate').value/FX[cur]});
+const fxNote=()=>{$('fx').textContent=cur==='€'?'':`€1 = ${cur}${FX[cur].toFixed(2)} (${fxDate?'today’s ECB rate':'approximate rate'})`};
+document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.c===cur)return;cur=b.dataset.c;
+  $('rate').value=Math.round(eur*FX[cur]);fxNote();calc();
+}));
+fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  if(!(d.rates&&d.rates.USD&&d.rates.GBP))return;
+  FX['$']=d.rates.USD;FX['£']=d.rates.GBP;fxDate=d.date;
+  eur=+$('rate').value/FX[cur];fxNote();
+}).catch(()=>{});
+fxNote();
 $('share-link').addEventListener('click',async()=>{
   const v=calc(),u=new URL(location.href.split('?')[0]);
   Object.entries(v).forEach(([k,x])=>u.searchParams.set(k,x));u.searchParams.set('cur',cur);
@@ -169,6 +185,6 @@ $('yr').textContent=new Date().getFullYear();
 calc();
 })();
 </script>
-<script src="/assets/js/nav.js?v=11" defer></script>
+<script src="/assets/js/nav.js?v=12" defer></script>
 </body>
 </html>
