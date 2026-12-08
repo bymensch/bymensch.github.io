@@ -35,5 +35,7 @@ nav.addEventListener('mouseenter',()=>clearTimeout(timer));
 burger.addEventListener('click',()=>{const o=!nav.classList.contains('mopen');closeAll();if(o){nav.classList.add('mopen');burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','Close menu')}});
 nav.addEventListener('click',e=>{if(e.target.closest('.mega a,.menu a'))closeAll()});
 document.addEventListener('click',e=>{if(!nav.contains(e.target))closeAll()});
+// After a page change the header stays, so close any open menu.
+document.addEventListener('astro:after-swap',closeAll);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const t=tabs.find(x=>x.getAttribute('aria-expanded')==='true');closeAll();t&&t.focus()}});
 })();

@@ -16,17 +16,16 @@ const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: 
 </nav>
 <script is:inline>
 (()=>{
-const bar=document.getElementById('wbar');if(!bar)return;
+// The header (and this bar) stays between pages, so the listeners are set once and
+// the tabs are redrawn after every page change (astro:page-load).
+const bar=document.getElementById('wbar');if(!bar||bar.dataset.on)return;bar.dataset.on='1';
 const P=JSON.parse(bar.dataset.pages),K='bm-tabs',MAX=6;
 const by=Object.fromEntries(P.map(p=>[p.u,p]));
-const here=location.pathname.replace(/index\.html$/,'');
 const list=document.getElementById('wlist'),add=document.getElementById('wadd'),menu=document.getElementById('wmenu');
-let t=[];try{t=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
-t=t.filter((u,i)=>by[u]&&u!=='/'&&t.indexOf(u)===i);
-if(by[here]&&here!=='/'&&!t.includes(here))t.push(here);
-while(t.length>MAX)t.splice(t.findIndex(u=>u!==here),1);
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let t=[],here='/';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}};
+const go=u=>{const a=document.createElement('a');a.href=u;document.body.append(a);a.click();a.remove()};
 const draw=()=>{
   list.innerHTML=['/',...t].map(u=>{
     const on=u===here,n=esc(by[u].n);
@@ -37,21 +36,31 @@ const draw=()=>{
   menu.innerHTML=rest.map(p=>'<a href="'+p.u+'">'+esc(p.n)+'</a>').join('');
   add.disabled=!rest.length;
   const cur=list.querySelector('.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  // The homepage contact form starts with the open services ticked.
+  window.bmOpenTabs=t.map(u=>by[u].n);
 };
-save();draw();
+const sync=()=>{
+  here=location.pathname.replace(/index\.html$/,'');
+  try{t=JSON.parse(localStorage.getItem(K))||[]}catch(e){t=[]}
+  t=t.filter((u,i)=>by[u]&&u!=='/'&&t.indexOf(u)===i);
+  if(by[here]&&here!=='/'&&!t.includes(here))t.push(here);
+  while(t.length>MAX)t.splice(t.findIndex(u=>u!==here),1);
+  save();draw();open(false);away();
+};
 const open=o=>{menu.hidden=!o;add.setAttribute('aria-expanded',String(o))};
 list.addEventListener('click',e=>{
   const x=e.target.closest('.wx');if(!x)return;
   const u=x.dataset.u,i=t.indexOf(u);t.splice(i,1);save();
-  if(u===here){location.href=t[i-1]||t[i]||'/';return}
+  if(u===here){go(t[i-1]||t[i]||'/');return}
   draw();
 });
 add.addEventListener('click',()=>open(menu.hidden));
 document.addEventListener('click',e=>{if(!e.target.closest('.wplus'))open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);add.focus()}});
-// The homepage contact form starts with the open services ticked.
-window.bmOpenTabs=t.map(u=>by[u].n);
 // Only near the top of the page, so the bar never sits on top of content.
-const away=()=>bar.classList.toggle('away',scrollY>60&&!bar.contains(document.activeElement));away();addEventListener('scroll',away,{passive:true});
+const away=()=>bar.classList.toggle('away',scrollY>60&&!bar.contains(document.activeElement));addEventListener('scroll',away,{passive:true});
+// Lets the homepage intro know this is a page change inside the site, not a fresh open.
+document.addEventListener('astro:before-swap',()=>{window.bmSwapped=true});
+sync();document.addEventListener('astro:page-load',sync);
 })();
 </script>

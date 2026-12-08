@@ -1,15 +1,16 @@
 // Homepage behaviour: recommendations carousel and contact.
 // Content is rendered at build time from src/data/site.js; this script only adds interaction.
-(()=>{
+// Pages change without a reload, so it runs on the first load and every time the homepage is shown.
 const EMAIL='bymensch@proton.me';
 const $=id=>document.getElementById(id);
+const boot=()=>{
+const vrow=$('vrow');if(!vrow||vrow.dataset.on)return;vrow.dataset.on='1';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const vrow=$('vrow');
 // All cards share the height of the tallest closed card; an opened card grows on its own.
 const sizeCards=()=>{vrow.style.removeProperty('--vc-h');const open=[...vrow.querySelectorAll('details[open]')];open.forEach(d=>d.open=false);
   const h=Math.max(...[...vrow.querySelectorAll('.vc')].map(c=>c.offsetHeight));open.forEach(d=>d.open=true);vrow.style.setProperty('--vc-h',h+'px')};
-sizeCards();addEventListener('resize',sizeCards);document.fonts&&document.fonts.ready.then(sizeCards);
+sizeCards();addEventListener('resize',sizeCards);document.addEventListener('astro:before-swap',()=>removeEventListener('resize',sizeCards),{once:true});document.fonts&&document.fonts.ready.then(sizeCards);
 // "Read the full recommendation" opens and closes smoothly.
 vrow.addEventListener('click',e=>{
   const sm=e.target.closest('.vc summary');if(!sm)return;
@@ -43,4 +44,5 @@ $('copybtn').addEventListener('click',async()=>{
   catch(_){const r=document.createRange();r.selectNodeContents(b.querySelector('span'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);h.textContent='Press Ctrl+C or ⌘C to copy.'}
   clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('done');h.textContent=''},2500);
 });
-})();
+};
+boot();document.addEventListener('astro:page-load',boot);

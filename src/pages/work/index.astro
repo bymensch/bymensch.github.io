@@ -52,7 +52,7 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
 <CtaBand heading="Let's talk about it." />
 </Base>
 {used.length > 1 && (
-<script is:inline>
+<script is:inline data-astro-rerun>
 (()=>{
   const bs=[...document.querySelectorAll('.wfilter button')],cs=[...document.querySelectorAll('.wcards .pcard')];
   bs.forEach(b=>b.addEventListener('click',()=>{
