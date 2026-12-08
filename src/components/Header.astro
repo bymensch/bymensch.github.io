@@ -15,6 +15,7 @@ import Tabs from './Tabs.astro';
     </nav>
     <a class="pill p-white p-sm cta" href="/#contact">Start a project</a>
     <button type="button" class="burger" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    <div class="megas">
     <div class="mega" id="m-svc" data-title="Services">
       <div class="mres moff">
         {O.map(o => <a href={o.u}><b>{o.n}</b><span>{o.l}</span></a>)}
@@ -27,6 +28,8 @@ import Tabs from './Tabs.astro';
         <a href="https://adplist.org/mentors/bohdan-yeromenko-ZMyX" target="_blank" rel="noopener"><b>Free mentoring <i class="ic ic-ur" aria-hidden="true"></i></b><span>1:1 sessions on product, innovation and careers</span></a>
         <a href="https://startit-x.com/en/accelerate/start-it-kbc" target="_blank" rel="noopener"><b>Start it @KBC <i class="ic ic-ur" aria-hidden="true"></i></b><span>Founder sparring, pitch reviews and workshops</span></a>
       </div>
+      <div class="mfoot"><a href="/#voices">About me</a><a href="/#contact">Get in touch</a></div>
+    </div>
     </div>
   </div>
   <Tabs />

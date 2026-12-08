@@ -58,9 +58,12 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .burger span{display:block;width:16px;height:1.5px;background:var(--white);transition:transform var(--t-base)}
 .mopen .burger span:first-child{transform:translateY(3.25px) rotate(45deg)}
 .mopen .burger span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-.mega{display:none;flex:0 0 100%;margin-top:8px;padding:22px 12px 8px 0;border-top:1px solid var(--dline)}
-.mega.on{display:block;animation:sw .18s ease-out}
-.mega.off{display:block;animation:swo .14s ease-in forwards}
+/* Both menus share one grid cell, so the panel keeps the height of the taller one
+   and switching between Services and Resources is a crossfade, not a resize. */
+.megas{display:none;flex:0 0 100%;margin-top:8px;border-top:1px solid var(--dline)}
+.open .megas{display:grid}
+.mega{grid-area:1/1;padding:22px 12px 8px 0;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .2s ease,visibility 0s .15s}
+.mega.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease .05s,transform .28s cubic-bezier(.2,.7,.2,1) .05s,visibility 0s}
 .mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:18px;padding:14px 0 6px;border-top:1px solid var(--dline)}
 .mfoot a{font-weight:600;font-size:15px;text-decoration:none}
 
@@ -77,11 +80,13 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
   .cta{margin-left:auto}
   .mopen .menu{display:flex;flex-direction:column;align-items:flex-start;flex:0 0 100%;order:10;gap:0;padding:6px 0 10px;border-top:1px solid var(--dline);margin-top:8px}
   .mopen .menu a{font-size:17px;color:var(--white);padding:10px 0}
-  .mopen .mega{display:block;order:5}
+  .megas{margin:0;border:0}
+  .mopen .megas{display:block;order:5}
+  .mega{opacity:1;visibility:visible;transform:none;transition:none;margin-top:8px;border-top:1px solid var(--dline)}
   .mega::before{content:attr(data-title);display:block;font-size:15px;font-weight:600;color:var(--dmute);margin-bottom:12px}
   .mega{padding-top:16px}
 .mres{grid-template-columns:minmax(0,1fr)}
-.mfoot a:first-child{display:none}
+.mfoot a:first-child,#m-res .mfoot{display:none}
   .mfoot{margin-top:6px;border:0;padding-top:0}
 }
 .menu .mcta{display:none}
@@ -136,7 +141,8 @@ h1 .w{color:inherit}
 .intro.reveal .hi{transition-delay:.15s}
 .intro.reveal .hside{transition-delay:.3s}
 .intro.reveal .hero~*,.intro.reveal footer{transition-delay:.45s}
-.intro .hgrid h1{position:relative;z-index:30}
+.intro:not(.reveal) .hgrid h1{position:relative;z-index:30}
+.intro .hgrid h1{position:relative}
 .intro .w{display:inline-block;opacity:0;transform:translateY(.22em);filter:blur(8px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .6s ease}
 .intro .w.in{opacity:1;transform:none;filter:none}
 .intro .ulw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.6,.1,.2,1)}
@@ -161,10 +167,6 @@ h1 .w{color:inherit}
 .hi img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--dline)}
 .hi b{color:var(--white);font-weight:600}
 .more{display:inline-block;margin-top:18px;font-weight:600;font-size:15px;color:var(--white)}
-/* switch */
-/* map */
-@keyframes sw{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes swo{to{opacity:0;transform:translateY(-4px)}}
 /* coloured surfaces: secondary text stays near-white so it keeps enough contrast */
 .get:not(.w),.result,.tool{--text-soft:#fff}
 .bel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

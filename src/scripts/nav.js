@@ -4,26 +4,26 @@ const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYe
 const nav=document.getElementById('nav');if(!nav)return;
 const burger=nav.querySelector('.burger'),tabs=[...nav.querySelectorAll('.mt')];
 const hover=matchMedia('(hover:hover) and (min-width:861px)');
-let timer,hovered=0,cur=null,fade,anim;
+let timer,hovered=0,cur=null,anim;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const DUR=220;
-// Show menu `id` (or none). The panel height animates the same way opening and closing,
-// while the menu content fades out before the next one fades in.
+// Show menu `id` (or none). Opening and closing animate the panel height; switching
+// between menus only crossfades them (CSS), because the panel height stays the same.
 const show=id=>{
   tabs.forEach(t=>t.setAttribute('aria-expanded',String(t.getAttribute('aria-controls')===id)));
   if(id===cur)return;
-  const prev=cur&&document.getElementById(cur);cur=id;clearTimeout(fade);
+  const was=cur;cur=id;
+  nav.querySelectorAll('.mega').forEach(m=>m.classList.toggle('on',m.id===id));
+  if(id&&was)return;
   const from=nav.offsetHeight;
-  const settle=()=>{nav.querySelectorAll('.mega').forEach(m=>m.classList.remove('on','off'));if(id)document.getElementById(id).classList.add('on');nav.classList.toggle('open',!!id)};
-  settle();const to=nav.offsetHeight;
-  if(RM.matches||from===to)return;
-  // Keep the old menu visible (fading out) while the panel shrinks or grows.
-  if(prev&&!id){prev.classList.add('on','off');nav.classList.add('open')}
   if(anim)anim.cancel();
+  nav.classList.toggle('open',!!id);const to=nav.offsetHeight;
+  if(RM.matches||from===to)return;
+  // While closing, keep the panel open (its content fading out) until the height reaches `to`.
+  if(!id)nav.classList.add('open');
   nav.style.overflow='hidden';
-  anim=nav.animate([{height:from+'px'},{height:to+'px'}],{duration:DUR,easing:'cubic-bezier(.2,.7,.2,1)'});
-  anim.onfinish=anim.oncancel=()=>{nav.style.overflow='';anim=null};
-  if(prev&&!id)fade=setTimeout(settle,DUR);
+  const a=anim=nav.animate([{height:from+'px'},{height:to+'px'}],{duration:DUR,easing:'cubic-bezier(.2,.7,.2,1)'});
+  a.onfinish=a.oncancel=()=>{nav.style.overflow='';if(anim===a)anim=null;if(!cur)nav.classList.remove('open')};
 };
 const closeAll=()=>{show(null);nav.classList.remove('mopen');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu')};
 tabs.forEach(t=>{
