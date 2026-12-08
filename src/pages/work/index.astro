@@ -55,6 +55,22 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
   </div>
 </section>
 
+<dialog class="lockdlg" aria-labelledby="lockt">
+  <form class="lockbox" method="dialog">
+    <button type="button" class="lockx" aria-label="Close">×</button>
+    <i class="ic ic-lock" aria-hidden="true"></i>
+    <h2 id="lockt">This case is private for now</h2>
+    <p class="lockcase"></p>
+    <div class="lockrow">
+      <label class="sr" for="dlgpw">Password</label>
+      <input id="dlgpw" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button class="pill p-white" type="submit">View case study</button>
+    </div>
+    <p class="lockerr" role="alert" hidden>That password doesn't work. Try again.</p>
+    <p class="lockask">Don't have the password? Send me a message on <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a> and I'll share it with you.</p>
+  </form>
+</dialog>
+
 <CtaBand heading="Let's talk about it." />
 </Base>
 {used.length > 1 && (
@@ -70,3 +86,33 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
 })();
 </script>
 )}
+<script is:inline data-astro-rerun>
+(()=>{
+  // Private cases: ask for the password here first, then open the case.
+  // Same format as scripts/seal.mjs. The password is remembered, so the case page opens right away.
+  const dlg=document.querySelector('.lockdlg');if(!dlg)return;
+  const form=dlg.querySelector('form'),inp=dlg.querySelector('input'),err=dlg.querySelector('.lockerr'),K='bm-case-key';
+  let card=null;
+  const check=async(pw,b64)=>{
+    const raw=Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0));
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28));
+  };
+  const saved=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
+  document.querySelectorAll('.pcard[data-sealed]').forEach(c=>c.addEventListener('click',e=>{
+    if(c.dataset.ok||saved())return;
+    e.preventDefault();card=c;
+    dlg.querySelector('.lockcase').textContent=c.dataset.t;
+    err.hidden=true;inp.value='';dlg.showModal();inp.focus();
+  }));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();err.hidden=true;form.classList.add('busy');
+    try{await check(inp.value,card.dataset.sealed);try{localStorage.setItem(K,inp.value)}catch(x){}dlg.close();card.dataset.ok='1';card.click()}
+    catch(x){err.hidden=false;inp.select()}
+    form.classList.remove('busy');
+  });
+  dlg.querySelector('.lockx').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
+</script>

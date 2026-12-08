@@ -348,6 +348,16 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .lockrow input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--dline);background:transparent;color:var(--white);font:16px var(--font-body)}
 .lockrow input:focus{outline:2px solid var(--blue2);outline-offset:2px}
 .lockbox.busy button{opacity:.6;pointer-events:none}
+.lockask{margin-top:4px;color:var(--dmute);font-size:15px;line-height:1.5}
+.lockask a{color:var(--white)}
+.lockdlg{padding:0;border:0;background:transparent;max-width:min(560px,calc(100vw - 32px));width:100%;margin:auto;color:var(--white)}
+.lockdlg::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.lockdlg[open]{animation:dlg-in .25s cubic-bezier(.2,.7,.2,1)}
+@keyframes dlg-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.lockdlg .lockbox{position:relative;max-width:none;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lockcase{margin-top:8px;color:var(--dmute)}
+.lockx{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--dline);background:transparent;color:var(--white);font-size:22px;line-height:1;cursor:pointer}
+.lockx:hover{border-color:var(--line-strong)}
 .lockerr{color:#ff8a80;margin:-4px 0 12px;font-size:15px}
 .ic-lock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
 .prose strong{color:var(--white);font-weight:600}
@@ -489,3 +499,4 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 6px var(--foc
 .m-0{margin:0!important}.mt-10{margin-top:10px!important}.mt-12{margin-top:12px!important}.mt-14{margin-top:14px!important}.mt-18{margin-top:18px!important}.mt-20{margin-top:20px!important}.mt-28{margin-top:28px!important}.mb-18{margin-bottom:18px!important}
 .text-white{color:var(--white)!important}.bt{border-top:1px solid var(--dline)!important}.fill-center{min-height:80vh!important;display:grid!important;align-content:center!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:480px){.lockrow{flex-direction:column}.lockrow .pill{justify-content:center;height:48px}}

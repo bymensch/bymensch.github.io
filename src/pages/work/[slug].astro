@@ -3,7 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { KINDS, O } from '../../data/site.js';
+import { KINDS, O, LINKEDIN } from '../../data/site.js';
 
 export async function getStaticPaths() {
   const cases = await getCollection('work', c => !c.data.draft);
@@ -35,14 +35,14 @@ const facts = [['Organization', d.org], ['Role', d.role], ['Year', d.year], ['Du
         <form class="lockbox">
           <i class="ic ic-lock" aria-hidden="true"></i>
           <h2>This case is private for now</h2>
-          <p>It has details I only share directly. Enter the password to read it, or ask me for it.</p>
+          <p>It has details I only share directly. Enter the password to read it.</p>
           <div class="lockrow">
             <label class="sr" for="casepw">Password</label>
             <input id="casepw" type="password" autocomplete="current-password" placeholder="Password" required>
-            <button class="pill p-white" type="submit">Open</button>
+            <button class="pill p-white" type="submit">View case study</button>
           </div>
           <p class="lockerr" role="alert" hidden>That password doesn't work. Try again.</p>
-          <a class="more" href="/#contact">Ask me for the password <i class="ic ic-ur" aria-hidden="true"></i></a>
+          <p class="lockask">Don't have the password? Send me a message on <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a> and I'll share it with you.</p>
         </form>
         <div class="prose" hidden></div>
       </div>
