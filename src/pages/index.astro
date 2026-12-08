@@ -10,7 +10,7 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
   canonical="/"
   mainId="top"
 >
-  <script slot="head" is:inline>try{if(!sessionStorage.getItem('bm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('bm-intro','1')}}catch(e){}</script>
+  <script slot="head" is:inline>try{if(!sessionStorage.getItem('bm-intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('intro');sessionStorage.setItem('bm-intro','1');setTimeout(()=>d.classList.remove('intro','reveal'),8000)}}catch(e){}</script>
   <script slot="head" type="application/ld+json" is:inline set:html={jsonld}></script>
 <section class="band hero">
   <div class="wrap">
@@ -24,6 +24,49 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
     </div>
   </div>
 </section>
+<script is:inline>
+(()=>{
+  // The intro (see "First homepage visit" in style.css). Any click, key or scroll skips it.
+  const d=document.documentElement,h=document.querySelector('.hgrid h1');
+  if(!d.classList.contains('intro')||!h)return;
+  scrollTo(0,0);
+  const words=[];
+  const split=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p=>{
+        if(!p)return;
+        if(/^\s+$/.test(p)){f.append(p);return}
+        const w=document.createElement('span');w.className='w';w.textContent=p;words.push(w);f.append(w);
+      });
+      c.replaceWith(f);
+    }else if(c.nodeType===1&&c.tagName!=='svg')split(c);
+  });
+  split(h);
+  const ul=h.querySelector('.ulw'),T=[];let done=false;
+  const later=(f,ms)=>T.push(setTimeout(f,ms));
+  const center=()=>{
+    const r=document.createRange();r.selectNodeContents(h);const b=r.getBoundingClientRect();
+    h.style.transform='translate('+Math.round((innerWidth-b.width)/2-b.left)+'px,'+Math.round((innerHeight-b.height)/2-b.top)+'px)';
+  };
+  const settle=fast=>{
+    h.style.transition='transform '+(fast?'.4s':'1.1s')+' cubic-bezier(.7,0,.2,1)';h.style.transform='';
+    d.classList.add('reveal');
+    later(()=>{d.classList.remove('intro','reveal');h.style.transition='';removeEventListener('wheel',skip);removeEventListener('touchstart',skip);removeEventListener('keydown',skip);removeEventListener('pointerdown',skip)},fast?1300:1900);
+  };
+  const skip=()=>{if(done)return;done=true;T.forEach(clearTimeout);words.forEach(w=>w.classList.add('in'));if(ul)ul.classList.add('drawn');settle(true)};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,skip,{passive:true}));
+  const run=()=>{
+    if(done)return;center();
+    words.forEach((w,i)=>later(()=>w.classList.add('in'),200+i*110));
+    const end=200+words.length*110+350;
+    later(()=>ul&&ul.classList.add('drawn'),end);
+    later(()=>{done=true;settle(false)},end+900);
+  };
+  // Wait for the fonts so the headline is measured at its real size (at most 600ms).
+  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,600))]).then(run);
+})();
+</script>
 
 <section class="band xp" aria-label="Where the experience comes from">
   <div class="wrap">
