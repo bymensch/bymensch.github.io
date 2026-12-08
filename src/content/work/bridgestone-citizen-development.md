@@ -3,7 +3,7 @@ title: "Bridgestone Citizen Development Program"
 howto: "How to build decentralized, hands-on digital innovation"
 summary: "A global capability-building program that trained 600+ employees to build digital solutions from the bottom up."
 org: "Bridgestone EMIA"
-kinds: [enterprise, programs]
+kinds: [enterprise]
 lens: [intrapreneurs]
 year: 2024
 order: 20

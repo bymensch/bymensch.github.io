@@ -3,7 +3,7 @@ title: "Komorebi for Roche"
 howto: "How to engage employees in sustainability, built in 36 hours"
 summary: "A working prototype at Hackfestival Mannheim that helps Roche employees cut CO2, alone and together."
 org: "Roche, Hackfestival Mannheim"
-kinds: [programs]
+kinds: [hackathons]
 lens: [hackathons]
 year: 2024
 duration: "36 hours"

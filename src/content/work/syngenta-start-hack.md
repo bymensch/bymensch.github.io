@@ -3,7 +3,7 @@ title: "Syngenta challenge at START Hack"
 howto: "How to help farmers grow crops in a challenging environment"
 summary: "Working on Syngenta's challenge at START Hack: helping farmers in India grow crops in difficult conditions."
 org: "Syngenta, START Hack"
-kinds: [programs]
+kinds: [hackathons]
 lens: [hackathons]
 order: 250
 locked: true

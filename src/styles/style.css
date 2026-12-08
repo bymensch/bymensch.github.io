@@ -128,9 +128,11 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 /* hero */
 .hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(24px,3vw,40px)}
 .hero .lead{margin-top:0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(32px,4vw,64px);align-items:end}
+.hgrid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:28px clamp(32px,4vw,64px);align-items:end}
 /* two sentences: the grey one starts on its own line */
-.hgrid h1{max-width:none;font-size:clamp(40px,5.2vw,76px);line-height:1}
+.hgrid h1{max-width:none;font-size:clamp(36px,4.6vw,70px);line-height:1.02}
+.hgrid h1>span.hl{color:inherit}
+.hside .lead{font-size:clamp(15px,1.15vw,17px);line-height:1.5}
 .hgrid h1>span{display:block}
 .ulw{position:relative;display:inline-block}
 .gmark{margin:0 .16em 0 .2em}

@@ -3,7 +3,7 @@ title: "InnovateX, Etex's innovation day"
 howto: "How to boost innovation thinking with an innovation event"
 summary: "A company-wide innovation and AI community event with Microsoft, Databricks, SAP, Cognizant and more, reaching 900+ employees in 40 countries."
 org: "Etex"
-kinds: [enterprise, programs]
+kinds: [enterprise]
 lens: [intrapreneurs]
 year: 2025
 order: 40

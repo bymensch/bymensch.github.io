@@ -3,7 +3,7 @@ title: "HANABI Innovation Program"
 howto: "How to build an intrapreneurship incubator"
 summary: "A digital intrapreneurship incubator that helped Bridgestone EMIA employees turn ideas into business solutions."
 org: "Bridgestone EMIA"
-kinds: [enterprise, programs]
+kinds: [enterprise]
 lens: [intrapreneurs]
 year: 2022
 order: 10

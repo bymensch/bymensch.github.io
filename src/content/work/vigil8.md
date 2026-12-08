@@ -3,7 +3,7 @@ title: "Vigil8"
 howto: "How to turn open data into market intelligence"
 summary: "An OSINT and market analysis platform that tracks blockchain activity and web intelligence."
 org: "Hackathon project"
-kinds: [programs]
+kinds: [hackathons]
 lens: [hackathons]
 order: 260
 locked: true

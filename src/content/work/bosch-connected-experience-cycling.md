@@ -3,7 +3,7 @@ title: "Incentivizing cycling with HERE APIs"
 howto: "How to use location data to change how people move"
 summary: "A hackathon project at Bosch Connected Experience 2020, built with HERE APIs to encourage cycling."
 org: "Bosch Connected Experience"
-kinds: [programs]
+kinds: [hackathons]
 lens: [hackathons]
 year: 2020
 order: 220

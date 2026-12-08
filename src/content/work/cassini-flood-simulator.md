@@ -3,7 +3,7 @@ title: "CASSINI Hackathon: a flood crisis simulator"
 howto: "How to use satellite data for emergency response"
 summary: "A simulator for crisis response during floods, built on satellite information."
 org: "CASSINI Hackathon"
-kinds: [programs]
+kinds: [hackathons]
 lens: [hackathons]
 order: 230
 locked: true

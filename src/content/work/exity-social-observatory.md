@@ -3,7 +3,7 @@ title: "eXity Social Observatory"
 howto: "How to turn a venture idea into a hackathon prototype"
 summary: "A hackathon project from the eXity team."
 org: "eXity"
-kinds: [programs, startups]
+kinds: [hackathons]
 lens: [hackathons]
 order: 210
 locked: true
