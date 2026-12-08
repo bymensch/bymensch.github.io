@@ -5,7 +5,8 @@ import { defineConfig } from 'astro/config';
 // now forward to the offer that contains them, so shared links keep working.
 const moved = {
   '/build/frontier-ai-systems': '/build/',
-  '/build/10-day-ai-prototype': '/ai-prototype/',
+  '/build/10-day-ai-prototype': '/ai-product-sprint/',
+  '/ai-prototype': '/ai-product-sprint/',
   '/build/zero-to-one-product': '/build/',
   '/build/product-experience-design': '/build/',
   '/innovate': '/ai-value-scan/',
