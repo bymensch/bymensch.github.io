@@ -231,12 +231,12 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .me h2{margin-bottom:18px}
 .me p{color:var(--dmute);font-size:17px;line-height:1.55;margin-top:12px}
 .me .me-lead{color:var(--white);font:500 clamp(20px,1.9vw,25px)/1.35 var(--font-display);letter-spacing:-.02em;margin-top:0}
-.stats{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:20px 28px;margin-top:32px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:32px;align-items:start}
 .stats div{border-top:1px solid var(--dline);padding-top:16px}
 .stats b{display:block;font:600 clamp(24px,2.4vw,30px)/1 var(--font-display);letter-spacing:-.03em}
 /* the one number the section leads with */
 .stats .top b{font-size:clamp(56px,6vw,88px);letter-spacing:-.05em}
-.stats .top{border-top-color:var(--line-strong)}
+.stats .top{border-top-color:var(--line-strong);grid-column:1/-1}
 .stats span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--dmute)}
 .vh{font:600 clamp(24px,2.4vw,34px)/1.1 var(--font-display);letter-spacing:-.03em}
 @media(max-width:720px){.stats{grid-template-columns:1fr}}
