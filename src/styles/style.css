@@ -128,7 +128,7 @@ h1 .w{color:inherit}
 .ulw{position:relative;display:inline-block}
 .ulw svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.24em;overflow:visible}
 .ulw path{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-/* First homepage visit of a session: a black screen, the headline comes in word by word in the
+/* Opening the site on the homepage (not arriving from another page of the site): a black screen, the headline comes in word by word in the
    middle, "matter" gets underlined, then the headline slides into place and the page appears. */
 .intro{overflow:hidden}
 .intro header,.intro .hi,.intro .hside,.intro .hero~*,.intro footer{opacity:0}
