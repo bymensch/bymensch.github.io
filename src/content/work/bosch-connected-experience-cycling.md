@@ -1,0 +1,15 @@
+---
+title: "Incentivizing cycling with HERE APIs"
+howto: "How to use location data to change how people move"
+summary: "A hackathon project at Bosch Connected Experience 2020, built with HERE APIs to encourage cycling."
+org: "Bosch Connected Experience"
+kinds: [programs]
+lens: [hackathons]
+year: 2020
+order: 220
+locked: true
+link:
+  text: "HERE developer blog on the project"
+  url: "https://www.here.com/developer/blog/incentivize-cycling-with-here-apis-bosch-connected-experience-2020"
+sealed: "Ky2Pt4V3O+TDwJpY2xfxOs3W21j3n5N7M7R2goSmHNsn0SifSLeeVdnBZC8isE9axmTaI92iQo8WKMQRQM1t4cIxPoZuUnvIzuUWWRqEcp/txnOQxryKUZz6blwV+zYg+QWfMbDLD4bbmkf4qEIibYgOIROnht3IWiA8wl0HRmloYOtdCP8yElFFilAIMl7yXU0IWGWJKHzbMnh9rEN93DrHhA3ffuXUijJqsnaNq16opjXNzFmjYNzfSNOJDDm/lF0UeXA6Jg+gdd1bey6Q4/He9keS+LHPzX59hmbAPRgj+v/U9dxixO+ATHEa8XjQ3MmIgqGhBwv1fHMsdBvAwkUlcNNW3s1V7iPZx/W+5aynCvgfRNcpVN0dtmEatVXE8R+O3GGomScmnMgg6FuzFDLIud7lPl9F9+v9zuf5xor7tyC84FHNUP9XpZmj7S60w9wxYA0PjLFmQiZkGVvrzbTJTvPHMFJuYdDO2q/NNcuMgoM5mcepLb+mqbATjfSwqJQyD0eP7Y+KfSvydEMxH5KWHfyqejdonESD65DhBgMTNFZBkaf31YkFRAHQmq2KeMN9KpuT4xcz510d8tyOpHLKeTfK49boN6NPD1MtFeeq3jWqsnzpjsrqaURZ4nsTfOLvyRMtFnmhViEHl4oqat+si1Bdec1faNnbjfm8qXKRX/g8yTZ9mNtkhWXuckZUkZIy+gwTRPs7ZX/n359ijN+wxjzbthjVyrVjFCAclwPIpDenJ3Z+jOcgJVJGunQj6hxFzaQpI6zbkB7gq8qE5wzJX7E98llfQsAmIszwOZa9DZdYta9AfHS2ZvhZcQBrb4OncwyKiJzGA5Gpwbre6PMQz4WvIa/6hgKyb4Yw2kTjR5g0r+JejMB9tRkFO1JLnsMu+e7+QGL8ey+CcjuEt04EGBAaVkAFISgHHUY1I/LxgvrGv2y2A3ABX4HQWDZUlFm/n6iERuBsFMjDaj02TdosyTS//kywLiClMJ0IvG7SLiG+RVhBPnDS8YxOa5U7xE/Xbk+k2Bf6Cu5Awq16x8qhL5SwUIOXPVvugGvThcTr5/l7q75ksynOZVstcgZnq1E91H2F7uGBZX4BaHyHKMuhozuVYd8vKulc36jkcgf7Dl4SDYAaEdrgRPDl7qH/O7pQrwe0ROw1v2NIEqg58PB4I4Gecd6hNhkM7Ra3DXDQDc/a0wSYaEs+d3aQhTLVR18MH5MZwKvy+JOu7dv4w7wPUoaaWTU1GN8AEzbG7J85d6sX5K6F1Rt7DMRAsTfRQUwZa9uUkgvUfgfG3GpCjiRvKtfT7e8N1kc="
+---
