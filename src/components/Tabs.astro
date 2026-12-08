@@ -1,9 +1,9 @@
 ---
-// Workspace tabs under the header. Every service page (and the calculator) a visitor opens
+// Workspace tabs under the header. Every service page a visitor opens
 // becomes a tab that stays while they browse, kept in this browser only (localStorage).
 // The script is inline so the tabs are drawn before the page first paints.
 import { O } from '../data/site.js';
-const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: '/ai-time-calculator/', n: 'AI time-savings calculator' }];
+const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n }))];
 ---
 <nav class="wbar" id="wbar" aria-label="Your open pages" data-pages={JSON.stringify(pages)}>
   <div class="wlist" id="wlist"></div>
@@ -15,7 +15,7 @@ const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: 
 <script is:inline>
 (()=>{
 const bar=document.getElementById('wbar');if(!bar)return;
-const P=JSON.parse(bar.dataset.pages),K='bm-tabs',MAX=6,CALC='/ai-time-calculator/';
+const P=JSON.parse(bar.dataset.pages),K='bm-tabs',MAX=6;
 const by=Object.fromEntries(P.map(p=>[p.u,p]));
 const here=location.pathname.replace(/index\.html$/,'');
 const list=document.getElementById('wlist'),add=document.getElementById('wadd'),menu=document.getElementById('wmenu');
@@ -48,7 +48,7 @@ add.addEventListener('click',()=>open(menu.hidden));
 document.addEventListener('click',e=>{if(!e.target.closest('.wplus'))open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);add.focus()}});
 // The homepage contact form starts with the open services ticked.
-window.bmOpenTabs=t.filter(u=>u!==CALC).map(u=>by[u].n);
+window.bmOpenTabs=t.map(u=>by[u].n);
 // Only near the top of the page, so the bar never sits on top of content.
 const away=()=>bar.classList.toggle('away',scrollY>60&&!bar.contains(document.activeElement));away();addEventListener('scroll',away,{passive:true});
 })();

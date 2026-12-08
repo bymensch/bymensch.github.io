@@ -18,6 +18,9 @@ const moved = {
   '/collaborate/hackathons': '/team-programs/',
   '/collaborate/incubators-accelerators': '/ventures/',
   '/collaborate/pitch-lab': '/ventures/',
+  // The AI time-savings calculator is hidden for now. Its page is kept as
+  // src/pages/_ai-time-calculator.astro (the _ stops Astro from building it).
+  '/ai-time-calculator': '/',
 };
 
 export default defineConfig({

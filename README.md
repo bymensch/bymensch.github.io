@@ -13,7 +13,7 @@ Built with [Astro](https://astro.build), which turns the files in `src/` into pl
 | `src/layouts/Base.astro` | Shared page frame: head and meta tags, header, footer, styles, scripts |
 | `src/components/` | Reusable pieces: header, footer, "Let’s talk" band |
 | `src/styles/style.css` | The one stylesheet. Design tokens (colours, fonts, radii, shadows, timings) are at the top in `:root` |
-| `src/scripts/` | Browser behaviour only: menus (`nav.js`), homepage interactions (`home.js`), calculator (`calculator.js`) |
+| `src/scripts/` | Browser behaviour only: menus (`nav.js`), homepage interactions (`home.js`), calculator (`calculator.js`, page hidden for now as `_ai-time-calculator.astro`) |
 | `public/` | Files copied as they are: images, `CNAME` (custom domain), `robots.txt` |
 | `.github/workflows/deploy.yml` | Builds and publishes the site on every push to `main` |
 
