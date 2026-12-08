@@ -69,3 +69,14 @@ GitHub **Settings → Pages → Build and deployment → Source** must be set to
 1. Copy `src/content/work/_template.md` to a new file in the same folder, e.g. `etex-ai-hackathon.md` (no `_` at the start). The file name becomes the address: `/work/etex-ai-hackathon/`.
 2. Fill in the facts at the top and write the story below them.
 3. Set `draft: false` and push. The case appears on `/work/`, in the tabs menu and in the sitemap. A filter appears on the Work page once two or more kinds have cases.
+
+## Private (locked) cases
+
+The repository is public, so a locked case never has its text committed in plain form.
+
+1. In `src/content/work/<slug>.md`, set `locked: true` and write only the front matter (title, howto, summary and so on). These stay public on the Work page.
+2. Write the case text in `private/work/<slug>.md`. The `private/` folder is ignored by git.
+3. Encrypt it: `BM_PASS='your password' npm run seal`. This writes the encrypted text into the `sealed:` line. Commit and push.
+4. To edit later, get the text back with `BM_PASS='your password' npm run unseal`, edit it in `private/work/`, then seal again.
+
+Visitors enter the password on the case page, and their browser decrypts the text. It is remembered on that device, so the other cases open too. To change the password, unseal with the old one and seal with the new one. Use the same password for all cases.

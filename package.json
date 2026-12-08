@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "seal": "node scripts/seal.mjs seal",
+    "unseal": "node scripts/seal.mjs unseal"
   },
   "engines": {
     "node": ">=22.23.4"

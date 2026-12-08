@@ -2,7 +2,9 @@
 # Copy this file, rename it (e.g. etex-ai-hackathon.md, no _ at the start) and fill it in.
 # The file name becomes the address: /work/etex-ai-hackathon/
 title: "What changed, in one line"
-summary: "What was delivered, in one line. Shown on the Work page card."
+summary: "What was delivered, in one line."
+howto: "Optional: the lesson as a How to line. Shown on the Work page card."
+lens: [intrapreneurs]        # Optional: who it is written for, see LENSES in src/data/site.js
 org: "Organization name, or e.g. 'A European industrial group' if under NDA"
 kinds: [enterprise]          # Any of: enterprise, startups, programs, mentoring, side
 year: 2025
@@ -15,6 +17,7 @@ quote:                       # Optional: remove these 3 lines if there is no quo
   by: "Name, Role, Organization"
 order: 100                   # Lower comes first on the Work page
 draft: true                  # Set to false to publish
+locked: false                # true = private, readers need the password (see the README)
 ---
 
 ## The situation

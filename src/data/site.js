@@ -72,6 +72,10 @@ export const KINDS=[
  {id:'mentoring',n:'Mentoring'},
  {id:'side',n:'Side projects'}
 ];
+// Who a case is written for. Cases list these in `lens:`; the Work page groups them.
+export const LENSES=[
+ {id:'intrapreneurs',n:'For intrapreneurs',h:'How to drive innovation inside a company',p:'You work inside a company and you want more. You see where things could work differently, you look for new ways of working, and you want to change how your company works and your place in it. These cases show how I did that, step by step.'}
+];
 export const LINKEDIN='https://www.linkedin.com/in/bthink/';
 
 /* Contact topics: one per offer. */

@@ -1,0 +1,13 @@
+---
+// One case on the Work page. Locked cases show a small "Private" mark.
+import { KINDS } from '../data/site.js';
+const { c } = Astro.props;
+const d = c.data;
+const name = Object.fromEntries(KINDS.map(k => [k.id, k.n]));
+---
+<a class="pcard" href={`/work/${c.id}/`} data-k={d.kinds.join(' ')}>
+  <small class="wkind">{d.kinds.map(k => name[k]).join(' · ')}{d.locked && <span class="wlock"><i class="ic ic-lock" aria-hidden="true"></i>Private</span>}</small>
+  <b>{d.title}</b>
+  <span>{d.howto || d.summary}</span>
+  <small>{d.year ? `${d.org} · ${d.year}` : d.org}</small>
+</a>

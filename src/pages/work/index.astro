@@ -4,10 +4,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { KINDS, LINKEDIN } from '../../data/site.js';
+import Card from '../../components/WorkCard.astro';
+import { KINDS, LENSES, LINKEDIN } from '../../data/site.js';
 
 const cases = (await getCollection('work', c => !c.data.draft)).sort((a, b) => a.data.order - b.data.order || String(b.data.year).localeCompare(String(a.data.year)));
-const name = Object.fromEntries(KINDS.map(k => [k.id, k.n]));
+const groups = LENSES.map(l => ({ ...l, cases: cases.filter(c => c.data.lens.includes(l.id)) })).filter(g => g.cases.length);
+const rest = cases.filter(c => !groups.some(g => c.data.lens.includes(g.id)));
 const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
 ---
 <Base theme="b" title="Work | bymensch studio" description="Stories from enterprise innovation, startups, hackathons and programs, mentoring and side projects: what I delivered, how, and what changed." canonical="/work/">
@@ -27,16 +29,20 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
         {used.map(k => <button type="button" aria-pressed="false" data-k={k.id}>{k.n}</button>)}
       </div>
     )}
-    {cases.length > 0 && (
-      <div class="wcards">
-        {cases.map(c => (
-          <a class="pcard" href={`/work/${c.id}/`} data-k={c.data.kinds.join(' ')}>
-            <small class="wkind">{c.data.kinds.map(k => name[k]).join(' · ')}</small>
-            <b>{c.data.title}</b>
-            <span>{c.data.summary}</span>
-            <small>{c.data.org} · {c.data.year}</small>
-          </a>
-        ))}
+    {groups.map(g => (
+      <div class="wgroup">
+        <div class="whead">
+          <h2>{g.n}</h2>
+          <p class="wsub">{g.h}</p>
+          <p class="wwho">{g.p}</p>
+        </div>
+        <div class="wcards">{g.cases.map(c => <Card c={c} />)}</div>
+      </div>
+    ))}
+    {rest.length > 0 && (
+      <div class="wgroup">
+        {groups.length > 0 && <div class="whead"><h2>More work</h2></div>}
+        <div class="wcards">{rest.map(c => <Card c={c} />)}</div>
       </div>
     )}
     <div class="wsoon">
@@ -59,6 +65,7 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
     const k=b.dataset.k;
     bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     cs.forEach(c=>{c.hidden=!!k&&!c.dataset.k.split(' ').includes(k)});
+    document.querySelectorAll('.wgroup').forEach(g=>{g.hidden=![...g.querySelectorAll('.pcard')].some(c=>!c.hidden)});
   }));
 })();
 </script>

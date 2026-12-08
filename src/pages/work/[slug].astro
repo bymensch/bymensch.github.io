@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const d = c.data;
 const { Content } = await render(c);
+const locked = d.locked && d.sealed;
 const name = Object.fromEntries(KINDS.map(k => [k.id, k.n]));
 const offer = d.offer && O.find(o => o.slug === d.offer);
 const facts = [['Organization', d.org], ['Role', d.role], ['Year', d.year], ['Duration', d.duration], ['Team', d.team]].filter(f => f[1]);
@@ -21,6 +22,7 @@ const facts = [['Organization', d.org], ['Role', d.role], ['Year', d.year], ['Du
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span>/</span>{d.kinds.map(k => name[k]).join(' · ')}</nav>
     <h1 class="wtitle">{d.title}</h1>
+    {d.howto && <p class="wsub">{d.howto}</p>}
     <p class="slead">{d.summary}</p>
     <div class="meta">{facts.map(([k, v]) => <span><b>{k}</b>{v}</span>)}</div>
   </div>
@@ -28,7 +30,28 @@ const facts = [['Organization', d.org], ['Role', d.role], ['Year', d.year], ['Du
 
 <section class="band pt-0">
   <div class="wrap">
-    <div class="prose"><Content /></div>
+    {locked ? (
+      <div class="wlocked" data-sealed={d.sealed}>
+        <form class="lockbox">
+          <i class="ic ic-lock" aria-hidden="true"></i>
+          <h2>This case is private for now</h2>
+          <p>It has details I only share directly. Enter the password to read it, or ask me for it.</p>
+          <div class="lockrow">
+            <label class="sr" for="casepw">Password</label>
+            <input id="casepw" type="password" autocomplete="current-password" placeholder="Password" required>
+            <button class="pill p-white" type="submit">Open</button>
+          </div>
+          <p class="lockerr" role="alert" hidden>That password doesn't work. Try again.</p>
+          <a class="more" href="/#contact">Ask me for the password <i class="ic ic-ur" aria-hidden="true"></i></a>
+        </form>
+        <div class="prose" hidden></div>
+      </div>
+    ) : d.locked ? (
+      <p class="lead">This case is being written up.</p>
+    ) : (
+      <div class="prose"><Content /></div>
+    )}
+    {d.link && <p class="wrel">Read more: <a class="more" href={d.link.url} target="_blank" rel="noopener">{d.link.text} <i class="ic ic-ur" aria-hidden="true"></i></a></p>}
     {d.quote && <figure class="wquote"><blockquote>{d.quote.text}</blockquote><figcaption>{d.quote.by}</figcaption></figure>}
     {offer && <p class="wrel">Related service: <a class="more" href={offer.u}>{offer.n}</a></p>}
   </div>
@@ -36,3 +59,28 @@ const facts = [['Organization', d.org], ['Role', d.role], ['Year', d.year], ['Du
 
 <CtaBand heading="Let's talk about it." />
 </Base>
+{locked && (
+<script is:inline data-astro-rerun>
+(()=>{
+  // Decrypts the case in the browser. Same format as scripts/seal.mjs:
+  // base64(salt 16 | iv 12 | AES-GCM ciphertext), key from PBKDF2-SHA256, 310000 rounds.
+  const box=document.querySelector('.wlocked');if(!box)return;
+  const form=box.querySelector('form'),inp=box.querySelector('input'),err=box.querySelector('.lockerr'),out=box.querySelector('.prose'),K='bm-case-key';
+  const raw=Uint8Array.from(atob(box.dataset.sealed),ch=>ch.charCodeAt(0));
+  const open=async pw=>{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28));
+    out.innerHTML=JSON.parse(new TextDecoder().decode(pt)).html;out.hidden=false;form.hidden=true;
+    try{localStorage.setItem(K,pw)}catch(e){}
+  };
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();err.hidden=true;form.classList.add('busy');
+    try{await open(inp.value)}catch(x){err.hidden=false;inp.select()}
+    form.classList.remove('busy');
+  });
+  let saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+  if(saved)open(saved).catch(()=>{try{localStorage.removeItem(K)}catch(e){}});
+})();
+</script>
+)}
