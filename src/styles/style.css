@@ -10,7 +10,7 @@
   /* dark surfaces */
   --dk3:#17191c;--dk4:#222428;--dk5:#333;--dk-tone:#2a2d32;--glass:rgba(23,25,28,.84);--glass-solid:rgba(23,25,28,.97);
   /* text and lines on dark */
-  --text-soft:rgba(255,255,255,.84);--dmute:rgba(255,255,255,.64);--text-faint:rgba(255,255,255,.44);
+  --text-soft:rgba(255,255,255,.84);--dmute:rgba(255,255,255,.64);--text-faint:rgba(255,255,255,.5);
   --dline:rgba(255,255,255,.12);--line-strong:rgba(255,255,255,.42);--fill:rgba(255,255,255,.2);--fill-hover:rgba(255,255,255,.06);--focus-ring:rgba(59,91,253,.35);
   /* shadows */
   --shade:rgba(0,0,0,.18);--shadow:rgba(0,0,0,.35);--shadow-strong:rgba(0,0,0,.55);--shadow-card:rgba(142,151,158,.15);--line-on-color:rgba(255,255,255,.3);
@@ -185,6 +185,9 @@ header{position:sticky;top:0;z-index:20;height:74px;padding:12px max(2vw,10px) 0
 .wa{margin-top:12px;font-weight:600;opacity:.75}
 .nm{display:grid;gap:3px}
 .nm small{font:400 15px/1.35 var(--font-body);letter-spacing:-.005em;opacity:.78}
+/* coloured surfaces: secondary text stays near-white so it keeps enough contrast */
+.col.b,.col.o,.get:not(.w),.result,.tool,.mfeat{--text-soft:#fff}
+.col.b .nm small,.col.o .nm small{opacity:.95}
 .det li{margin:3px 0}
 .det a{font-weight:600;font-size:14px}
 .badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:var(--r-pill);background:var(--white);color:var(--blue);font:600 12px var(--font-body);vertical-align:3px}
