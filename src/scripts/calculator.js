@@ -11,6 +11,7 @@ if(['€','$','£'].includes(q.get('cur')))cur=q.get('cur');
 const n=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 const money=x=>cur+(x>=1e6?n(x/1e6,1)+'M':x>=1e4?n(Math.round(x/1e3))+'k':n(Math.round(x)));
 function calc(){
+  document.querySelectorAll('input[type=range]').forEach(r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%'));
   const ppl=+$('ppl').value,hrs=+$('hrs').value,share=+$('share').value/100,rate=+$('rate').value;
   $('o-ppl').textContent=n(ppl);$('o-hrs').textContent=n(hrs,hrs%1?1:0)+' h';$('o-share').textContent=Math.round(share*100)+'%';$('o-rate').textContent=cur+n(rate);
   const week=ppl*hrs*share,year=week*WEEKS,val=year*rate;
@@ -42,7 +43,7 @@ $('share-link').addEventListener('click',async()=>{
   const v=calc(),u=new URL(location.href.split('?')[0]);
   Object.entries(v).forEach(([k,x])=>u.searchParams.set(k,x));u.searchParams.set('cur',cur);
   const b=$('share-link');
-  try{await navigator.clipboard.writeText(u.toString());b.textContent='Link copied ✓'}catch(_){history.replaceState(null,'',u);b.textContent='Link is in the address bar'}
+  try{await navigator.clipboard.writeText(u.toString());b.innerHTML='Link copied <i class="ic ic-check" aria-hidden="true"></i>'}catch(_){history.replaceState(null,'',u);b.textContent='Link is in the address bar'}
   setTimeout(()=>{b.textContent='Copy link to these numbers'},2500);
 });
 calc();
