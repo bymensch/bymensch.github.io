@@ -59,7 +59,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.wplus'))open(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);add.focus()}});
 // Only near the top of the page, so the bar never sits on top of content.
 const away=()=>bar.classList.toggle('away',scrollY>60&&!bar.contains(document.activeElement));addEventListener('scroll',away,{passive:true});
-// Lets the homepage intro know this is a page change inside the site, not a fresh open.
+// Lets the homepage welcome gate know this is a page change inside the site, not a fresh open.
 document.addEventListener('astro:before-swap',()=>{window.bmSwapped=true});
 sync();document.addEventListener('astro:page-load',sync);
 })();
