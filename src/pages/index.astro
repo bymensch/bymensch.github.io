@@ -22,18 +22,24 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
   window.bmGate=1;scrollTo(0,0);
   const t=g.querySelector('.gtext'),b=g.querySelector('button'),W='a small idea…';
   // The quote is written out letter by letter, like a hand writing it, and stays whole.
-  // Coloured as in the hero; "matter" gets the blue underline once it is written.
-  const LINES=[['Ideas are everywhere.'],['Building them is getting easier.'],["Making them matter isn't.",1]];
+  // Coloured as in the hero; "matter isn't" gets a blue hand-drawn circle once it is written.
+  // Each line is a list of pieces: [text] or [text, 1] for the circled piece.
+  const LINES=[[['Ideas are everywhere.']],[['Building them is getting easier.']],[['Making them '],["matter isn't",1],['.']]];
   const box=g.querySelector('.gword'),STEP=34,PAUSE=260;
   let n=0,ulAt=0,ulw=null;
-  LINES.forEach(([txt,dim],li)=>{
-    const ln=document.createElement('span');ln.className='gln'+(dim?' dim':'');
-    txt.split(' ').forEach((word,wi)=>{
-      if(wi)ln.append(' ');
-      const w=document.createElement('span');w.className='gwd';
-      [...word].forEach(ch=>{const c=document.createElement('span');c.className='gc';c.textContent=ch;c.style.transitionDelay=(n++*STEP)+'ms';w.append(c)});
-      if(word==='matter'){w.classList.add('gmark');w.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 13 C 45 6, 110 4, 197 9" pathLength="1"/></svg>');ulw=w;ulAt=n*STEP}
-      ln.append(w);
+  const write=(txt,into)=>txt.split(/( )/).forEach(word=>{
+    if(word===' '){into.append(' ');n++;return}
+    if(!word)return;
+    const w=document.createElement('span');w.className='gwd';
+    [...word].forEach(ch=>{const c=document.createElement('span');c.className='gc';c.textContent=ch;c.style.transitionDelay=(n++*STEP)+'ms';w.append(c)});
+    into.append(w);
+  });
+  LINES.forEach((parts,li)=>{
+    const ln=document.createElement('span');ln.className='gln'+(li===2?' dim':'');
+    parts.forEach(([txt,mark])=>{
+      if(!mark)return write(txt,ln);
+      const m=document.createElement('span');m.className='gmark';write(txt,m);
+      m.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M118 6 C 70 2, 16 8, 7 27 C -1 45, 50 57, 104 56 C 160 55, 197 45, 194 26 C 191 9, 150 2, 92 5 C 70 6, 52 9, 40 13" pathLength="1"/></svg>');ln.append(m);ulw=m;ulAt=n*STEP;
     });
     box.append(ln);n+=PAUSE/STEP;
   });
@@ -68,7 +74,7 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
   <div class="wrap">
     <div class="hi"><img src="/assets/img/bohdan.jpg" alt="Bohdan Yeromenko" width="56" height="56"><span>Hey there, I'm <b>Bohdan</b>, founder of bymensch studio.</span></div>
     <div class="hgrid">
-      <h1>Ideas are everywhere. Building them is getting easier. <span>Making them <span class="ulw">matter<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 45 6, 110 4, 197 9" pathLength="1"/></svg></span> isn’t.</span></h1>
+      <h1>Ideas are everywhere. Building them is getting easier. <span>Making them <span class="ulw">matter isn’t<svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M118 6 C 70 2, 16 8, 7 27 C -1 45, 50 57, 104 56 C 160 55, 197 45, 194 26 C 191 9, 150 2, 92 5 C 70 6, 52 9, 40 13" pathLength="1"/></svg></span>.</span></h1>
       <div class="hside">
         <p class="lead">I help organizations decide what’s worth doing, get people behind it and make it happen, from new products and ventures to teams that keep innovating.</p>
         <div class="ctas"><a class="pill p-white" href="#contact">Start a project</a><a class="pill p-ghost" href="#services">See what I do</a></div>
