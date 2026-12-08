@@ -35,16 +35,16 @@ export const O=[
    fit:['You have an opportunity outside your core business','You want your own employees to build new ventures','You run or want to launch an incubator or accelerator','You have a pitch, board meeting or demo day coming up'],
    f:[{n:'Venture building',d:'New AI-native businesses or public services, validated and built with a dedicated team.',t:'3–9 months'},
       {n:'Corporate incubators & accelerators',d:'Program design and delivery for corporates, cities, donors, investors and hubs, from selection and coaching to partners and demo day.',t:'3–6 months'},
-      {n:'Intrapreneurship programs',d:'A path for employees to take their own ideas from first pitch to tested concept and funded pilot, with coaching, tools and decision-makers in the room.',t:'3–9 months'},
+      {n:'Intrapreneurship programs',d:'A path for employees to take their own ideas from first pitch to tested concept and funded pilot, with coaching, tools and decision-makers in the room.',t:'2 weeks to 9 months'},
       {n:'Pitch lab & sparring',d:'1:1 sparring sessions, pitch reviews, story, deck and rehearsals for founders, intrapreneurs and public teams, ending with a pitch to an outside jury if you want one.',t:'1 session to 4 weeks'}]},
-  {slug:'team-programs',n:'Team programs',l:'Bootcamps, hackathons and citizen development programs where people solve real challenges and build solutions that last.',t:'1 day to 6 months',
+  {slug:'team-programs',n:'Team programs',l:'Bootcamps, hackathons and citizen development programs where people solve real challenges and build solutions that last.',t:'1 day to 3 months',
    d:'Hands-on programs for groups of 8 to 60 people. Teams take on real challenges from their work and build solutions for them, and the best ones get an owner and a budget to continue.',
    why:'Most teams have AI tools and few use them well. Training on theory doesn’t change habits. Solving a real challenge from your own work does.',
    g:['A working solution for each challenge','A team playbook and prompt library','Winning solutions matched to funded pilots'],
    steps:[['Frame','We agree on the problems worth solving and who owns them.'],['Prepare','Data, tools, mentors and a jury, ready before day one.'],['Build','Short demos, then hands-on building with coaching, on site or online.'],['Follow through','A clinic after 30 days, and winning ideas matched to a pilot.']],
    fit:['Your team has AI but uses it for little more than search','You want ideas from employees, students or startups to reach production','Corporates, cities, universities and donors'],
    f:[{n:'AI fluency bootcamp',d:'Each participant takes a real challenge from their own work and builds a working solution for it, with a follow-up clinic after 30 days.',t:'1–5 days'},
-      {n:'Citizen development programs',d:'Employees learn to build digital and AI solutions themselves, with training in product thinking, UX, pitching and building, so innovation grows from the bottom up.',t:'6 weeks to 6 months'},
+      {n:'Citizen development programs',d:'Employees learn to build digital and AI solutions themselves, with training in product thinking, UX, pitching and building, so innovation grows from the bottom up.',t:'1 week to 3 months'},
       {n:'Hackathons with a pilot promise',d:'Challenges set with problem owners who commit to a pilot, run end to end, with winning teams matched to an owner and a budget.',t:'6–10 weeks'}]}
 ];
 O.forEach(o=>o.u=`/${o.slug}/`);
