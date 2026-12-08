@@ -142,7 +142,7 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
    3. The gate fades and the page comes in. Script and markup: index.astro */
 #gate{display:none}
 .gate{overflow:hidden}
-.gate #gate{display:block;position:fixed;inset:0;z-index:100;background:#000;--cw:min(620px,88vw);--ch:clamp(120px,15vw,180px)}
+.gate #gate{display:block;position:fixed;inset:0;z-index:100;background:#000;--cw:min(940px,90vw);--ch:clamp(170px,20vw,240px)}
 .gate header,.gate main>:not(#gate),.gate footer{opacity:0}
 .gate.end header,.gate.end main>:not(#gate),.gate.end footer{opacity:1;transition:opacity .8s ease .3s}
 .gate .hero .wrap{transform:translateY(24px)}
@@ -173,12 +173,13 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .s2 .gl.h1{transform:translateY(calc(var(--ch)/-2))}.s2 .gl.h2{transform:translateY(calc(var(--ch)/2))}
 .glab{position:absolute;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;opacity:0;transition:opacity .6s ease}
 .s3 .glab{opacity:1}
-.glab.tl,.glab.bl{right:calc(50% + var(--cw)/2 + 12px)}
-.glab.tr,.glab.br{left:calc(50% + var(--cw)/2 + 12px)}
+.glab.tl,.glab.bl{left:calc(50% - var(--cw)/2)}
+.glab.tr,.glab.br{right:calc(50% - var(--cw)/2)}
 .glab.tl,.glab.tr{bottom:calc(50% + var(--ch)/2 + 10px)}
 .glab.bl,.glab.br{top:calc(50% + var(--ch)/2 + 10px)}
-.gword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:600 clamp(36px,5.4vw,72px)/1 var(--font-display);letter-spacing:-.045em;color:var(--white)}
-.gw{display:inline-block;position:relative;opacity:0;filter:blur(8px);transform:translateY(.15em);transition:opacity .35s ease,filter .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.gword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--cw) - 40px);text-align:center;font:600 clamp(26px,3.9vw,50px)/1.12 var(--font-display);letter-spacing:-.04em;color:var(--white)}
+.gln{display:block}
+.gw{display:inline-block;white-space:nowrap;position:relative;opacity:0;filter:blur(8px);transform:translateY(.15em);transition:opacity .35s ease,filter .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .gw.in{opacity:1;filter:none;transform:none}
 .gw svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.24em;overflow:visible}
 .gw path{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.6,.1,.2,1)}
