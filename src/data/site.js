@@ -1,26 +1,51 @@
-// All site content lives here: services, audiences, recommendations and contact topics.
+// All site content lives here: offers, recommendations and contact topics.
 // Pages and components import from this file, so every change is made once.
 export const EMAIL='bymensch@proton.me';
-export const aud=[['all','Everyone'],['s','Startups'],['g','Growing companies'],['c','Enterprises'],['p','Public & impact']];
-export const P=[
-  {c:'b',k:'Build',pr:{all:'Frontier AI products people use every day, not demos that die after the pitch.',s:'Get an AI-native product into users’ hands, fast.',g:'AI systems that let a lean team work like a much bigger one.',c:'AI systems that run real parts of your business, not demos.',p:'AI-powered services for citizens and communities that are safe, fair and trusted.'},s:[
-    {n:'Frontier AI systems',l:'AI that runs part of your business, not a demo.',a:'sgcp',nw:1,d:'Production-grade products built on the newest models: copilots, multi-agent systems, AI that reasons over your data. Built on your systems and data, with evaluation and guardrails from day one.',g:['A system live with real users','Quality tests, guardrails and monitoring','Your team trained to own and extend it'],t:'8–16 weeks'},
-    {n:'10-day AI prototype',l:'See it working on your data before you fund it.',a:'sgcp',d:'A fixed sprint that turns one idea into a working AI prototype on your real data, tested with real users on day ten.',g:['A working prototype, not slides','User feedback from day ten','A build-or-kill recommendation with costs'],t:'10 days'},
-    {n:'Zero-to-one product',l:'From napkin sketch to paying users.',a:'sgcp',d:'We lead the whole journey to a first version with AI at the core: scope, design, build and launch, with the few metrics that tell you what’s next.',g:['MVP live with real users','Launch metrics and learning plan','Roadmap for the next version'],t:'8–12 weeks'},
-    {n:'Product & experience design',l:'Products people understand in seconds.',a:'sgcp',d:'Research-led UX and UI for AI products, where trust, clarity and control matter more than ever.',g:['User research and flows','Clickable prototype','Design system ready for build'],t:'2–6 weeks'}]},
-  {c:'o',k:'Innovate',pr:{all:'Find the bets worth your budget, and turn the best into business.',s:'Find the model that turns your product into a business.',g:'Find your next growth engine before your competitors do.',c:'Spot what AI changes in your market, and launch ventures before others do.',p:'See where your sector is heading and which services to reinvent first.'},s:[
-    {n:'AI value scan',l:'The three AI opportunities worth your next budget.',a:'sgcp',d:'A short, sharp scan of your market, customers and operations to find where AI opens new revenue, cuts real cost or threatens your position, with a business case for each opportunity. Also run across portfolios for investors.',g:['Map of AI opportunities and threats in your sector','Top three opportunities, ranked','Business case and first experiment for each'],t:'2–3 weeks'},
-    {n:'Venture building',l:'New businesses, built like startups, inside your organization.',a:'cp',d:'From opportunity to launched venture: we validate, design and build new AI-native businesses or public services with a dedicated team and startup speed.',g:['Validated venture concept','Launched first version','Investment case for the next stage'],t:'3–9 months'},
-    {n:'Business model design',l:'Who pays, why, and how it grows.',a:'sgc',d:'Pricing, revenue model and unit economics for AI products, where costs and value behave differently from classic software.',g:['Value proposition and pricing','Revenue model and unit economics','One-page business case'],t:'2–4 weeks'},
-    {n:'Future scenarios',l:'What your sector looks like in 2030, and what to do on Monday.',a:'gcp',d:'Strategic foresight with your leadership: plausible futures shaped by AI, regulation and behaviour, turned into a short list of no-regret moves.',g:['Three to four future scenarios','Signals to watch','A 90-day action plan'],t:'3–6 weeks'}]},
-  {c:'w',k:'Collaborate',pr:{all:'Programs where people build with AI together, and keep going after we leave.',s:'Pitch, partner and grow with the right people around you.',g:'Get your whole team building with AI, fast.',c:'Hackathons and bootcamps that end in pilots, not photos.',p:'Open challenges, incubators and donor programs that turn real problems into pilots.'},s:[
-    {n:'AI fluency bootcamp',l:'Your team, building with AI by Friday.',a:'sgcp',d:'A hands-on bootcamp where every participant builds a real AI tool for their own work. No theory decks, just shipped tools and new habits.',g:['A working AI tool per participant','Team playbook and prompt library','Follow-up clinic after 30 days'],t:'1–5 days'},
-    {n:'Hackathons with a pilot promise',l:'Every winning team leaves with an owner and a budget.',a:'sgcp',d:'We design the challenge with problem owners, run the event end to end and stay on until the best ideas start as funded pilots.',g:['Challenge framed with owners and data','Event run on site or online','Winning ideas matched to pilots'],t:'6–10 weeks'},
-    {n:'Incubators & accelerators',l:'Programs with a thesis and a demo day that leads somewhere.',a:'sgcp',d:'Program design and delivery for enterprises, cities, donors, investors and innovation hubs, or a seat in one for startups: selection, coaching, partners and demo day.',g:['Program design and curriculum','Hands-on founder coaching','Demo day and partner matching'],t:'3–6 months'},
-    {n:'Pitch lab',l:'Three minutes that get a yes.',a:'sgcp',d:'Founders, intrapreneurs and public teams learn to tell a story investors, boards and juries remember, then rehearse it until it’s effortless.',g:['Story and deck','Rehearsals with direct feedback','Pitch day with an outside jury'],t:'1 day to 4 weeks'}]}
+/* The five offers. Each has one page at /<slug>/. Formats are the ways an offer can run. */
+export const O=[
+  {slug:'ai-value-scan',n:'AI value scan',l:'Find where AI makes or saves money for you, and what to do first.',t:'2–6 weeks',
+   d:'We look at your market, customers and operations to find where AI opens new revenue, cuts cost or threatens your position. You get the top three opportunities, each with a business case and a first experiment.',
+   why:'Every vendor has an AI pitch. Few organizations have a clear view of where AI changes their own economics, and where it threatens them.',
+   g:['Map of AI opportunities and threats in your sector','Top three opportunities, ranked','Business case and first experiment for each'],
+   steps:[['Listen','Interviews with leadership, customers and the teams doing the work.'],['Map','Opportunities and threats across your market, customers and operations.'],['Rank','The top three, scored on value, feasibility and risk.'],['Make it actionable','A business case and a first experiment for each.']],
+   fit:['You’re getting AI proposals and need to know which ones matter','Leadership wants a clear AI agenda','You’re an investor who wants a view across a portfolio'],
+   f:[{n:'Opportunity scan',d:'The core scan: opportunities and threats in your market, customers and operations, ranked, with a business case for the top three.',t:'2–3 weeks'},
+      {n:'Business model design',d:'Pricing, revenue model and unit economics for an AI product, where every use has a cost and the value often lands in someone else’s budget.',t:'2–4 weeks'},
+      {n:'Future scenarios',d:'Three to four futures for your sector, shaped by AI, regulation and customer behaviour, turned into no-regret moves and a 90-day plan.',t:'3–6 weeks'}]},
+  {slug:'ai-prototype',n:'10-day AI prototype',l:'See it working on your data before you fund it.',t:'10 days',
+   d:'A fixed sprint that turns one idea into a working AI prototype on your real data, tested with real users on day ten.',
+   why:'Budgets get spent debating AI ideas on slides. Ten days on your real data tells you more than ten meetings.',
+   g:['A working prototype on your data','Feedback from real users','A build-or-kill recommendation with costs'],
+   steps:[['Days 1–2: Frame','We agree on the one question the prototype must answer and get access to a sample of real data.'],['Days 3–8: Build','We build in daily cycles and show progress every afternoon.'],['Day 9: Test','Real users try it, and we watch what works and what doesn’t.'],['Day 10: Decide','Demo to decision-makers, with a build-or-kill recommendation and costs.']],
+   fit:['You have one idea and want proof before funding it','You can share a sample of real data','A decision-maker can join the day-ten demo'],f:[]},
+  {slug:'build',n:'AI products & systems',l:'From a first version to AI that runs part of your operations.',t:'2–16 weeks',
+   d:'From a first product to AI that runs part of your operations: design, build, launch and handover. Quality tests and guardrails start in week one, and you own everything we make.',
+   why:'Most AI projects stall between a promising demo and something people rely on. The gap is rarely the model. It’s data access, quality checks, security, and whether the people who use it trust it.',
+   g:['A product or system live with real users','Quality tests, guardrails and monitoring','Your team trained to own and extend it'],
+   steps:[['Pick the job','One process or product where AI can carry real work, with a clear owner and a number to move.'],['Build on your stack','We build on your systems and data, with evaluation sets and guardrails from the first week.'],['Go live with real users','A first group uses it in their daily work while we measure quality, cost and adoption.'],['Hand over','Your team gets the code, the tests and the training to run and extend it.']],
+   fit:['You have a process or product where AI could do real work','You want it running on your own systems and data','You want one partner from design through launch'],
+   f:[{n:'AI systems in production',d:'Copilots, multi-agent systems and AI that reasons over your data, with evaluation, guardrails and monitoring.',t:'8–16 weeks'},
+      {n:'New product, zero to one',d:'Scope, design, build and launch of a first version with AI at the core, plus launch metrics and a roadmap for version two.',t:'8–12 weeks'},
+      {n:'Product & experience design',d:'Research, key flows, a prototype tested with users and a design system, including what happens when the AI is unsure or wrong.',t:'2–6 weeks'}]},
+  {slug:'ventures',n:'Ventures',l:'New businesses and startup programs, from first idea to demo day.',t:'1 day to 9 months',
+   d:'We help enterprises and public organizations build new businesses, design and run incubators and accelerators, and get founders and teams ready to pitch.',
+   why:'Large organizations have the customers, data and brand a startup would envy, but new ventures get slowed by the same processes that protect the core business.',
+   g:['A validated venture concept','A launched first version','An investment case for the next stage'],
+   steps:[['Find the opportunity','Choose the space with leadership, using your assets as the advantage.'],['Validate','Customer interviews, prototypes and early commitments before big spend.'],['Build','A dedicated team ships a first version at startup speed.'],['Decide the next stage','Traction data and an investment case: scale, spin out or stop.']],
+   fit:['You have an opportunity outside your core business','You run or want to launch a startup program','You have a pitch, board meeting or demo day coming up'],
+   f:[{n:'Venture building',d:'New AI-native businesses or public services, validated and built with a dedicated team.',t:'3–9 months'},
+      {n:'Incubators & accelerators',d:'Program design and delivery for enterprises, cities, donors, investors and hubs, from selection and coaching to partners and demo day.',t:'3–6 months'},
+      {n:'Pitch lab',d:'Story, deck and rehearsals for founders, intrapreneurs and public teams, ending with a pitch to an outside jury.',t:'1 day to 4 weeks'}]},
+  {slug:'team-programs',n:'Team programs',l:'Bootcamps and hackathons where people build AI tools for their own work.',t:'1 day to 10 weeks',
+   d:'Hands-on programs for groups of 8 to 60 people. Everyone builds something for their own work, and the best ideas get an owner and a budget to continue.',
+   why:'Most teams have AI tools and few use them well. Training on theory doesn’t change habits. Building something for your own work does.',
+   g:['A working AI tool per participant','A team playbook and prompt library','Winning ideas matched to funded pilots'],
+   steps:[['Frame','We agree on the problems worth solving and who owns them.'],['Prepare','Data, tools, mentors and a jury, ready before day one.'],['Build','Short demos, then hands-on building with coaching, on site or online.'],['Follow through','A clinic after 30 days, and winning ideas matched to a pilot.']],
+   fit:['Your team has AI tools but uses them for little more than search','You want ideas from employees, students or startups to reach production','Corporates, cities, universities and donors'],
+   f:[{n:'AI fluency bootcamp',d:'Each participant builds a working AI tool for a task from their own work, with a follow-up clinic after 30 days.',t:'1–5 days'},
+      {n:'Hackathons with a pilot promise',d:'Challenges set with problem owners who commit to a pilot, run end to end, with winning teams matched to an owner and a budget.',t:'6–10 weeks'}]}
 ];
-const PS={b:'build',o:'innovate',w:'collaborate'},SL={"Frontier AI systems": "frontier-ai-systems", "10-day AI prototype": "10-day-ai-prototype", "Zero-to-one product": "zero-to-one-product", "Product & experience design": "product-experience-design", "AI value scan": "ai-value-scan", "Venture building": "venture-building", "Business model design": "business-model-design", "Future scenarios": "future-scenarios", "AI fluency bootcamp": "ai-fluency-bootcamp", "Hackathons with a pilot promise": "hackathons", "Incubators & accelerators": "incubators-accelerators", "Pitch lab": "pitch-lab"};
-P.forEach(p=>p.s.forEach(s=>s.u=`/${PS[p.c]}/${SL[s.n]}/`));
+O.forEach(o=>o.u=`/${o.slug}/`);
 
 /* Recommendations from LinkedIn, quoted word for word. q = the highlighted line (must appear in t). */
 export const recs=[
@@ -36,102 +61,13 @@ export const recs=[
  {n:'Thomas Grill',r:'Senior Product & UX Professional',c:'UXfocus',u:'https://www.uxfocus.at/',q:'As a colleague he was curious about all things.',t:['Bohdan is a goal-oriented and open minded person. He worked with me at UXfocus doing an internship in the marketing department for 3 months. During this time he took over the task to ambitiously enhance UXfocus’s social media presence where he quickly dived into the topic of user experience and came up with lots of ideas and a lot of energy to create concepts and media representing important aspects to be covered.','As a colleague he was curious about all things and grabbed himself all books and materials available to enhance his knowledge.','I was very happy with the work Bohdan did and the input he provided to UXfocus’s marketing department and I give him my full recommendation.']}
 ];
 
-/* Contact topics, and which topic each service pre-selects. */
-export const topics=['Frontier AI systems','AI prototype','Product & design','AI value scan','Ventures & business models','Future scenarios','Bootcamps & training','Hackathons & incubators','Pitch lab'];
-export const tmap={'Frontier AI systems':0,'10-day AI prototype':1,'Zero-to-one product':2,'Product & experience design':2,'AI value scan':3,'Venture building':4,'Business model design':4,'Future scenarios':5,'AI fluency bootcamp':6,'Hackathons with a pilot promise':7,'Incubators & accelerators':7,'Pitch lab':8};
+/* Contact topics: one per offer. */
+export const topics=O.map(o=>o.n);
 
 /* HTML for the interactive parts of the homepage. The browser script only adds behaviour. */
 const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
-export const segHTML=aud.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
-export const mapHTML=P.map((p,pi)=>`<article class="col ${p.c}"><span class="k">${p.k}</span><p class="pr" id="pr${pi}">${p.pr.all}</p>${p.s.map((s,si)=>`<div class="item" id="svc-${pi}-${si}" data-a="${s.a}"><button type="button" aria-expanded="false" aria-controls="d${pi}${si}"><span class="nm"><b>${s.n}${s.nw?'<span class="badge">Flagship</span>':''}</b><small>${s.l}</small></span><i aria-hidden="true">+</i></button><div class="det" id="d${pi}${si}"><div class="din"><p>${s.d}</p><p class="wa">You walk away with</p><ul>${s.g.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${s.t}</b> · <a href="${s.u}">Learn more</a> · <a href="#contact" data-t="${s.n}">Ask about this</a></p></div></div></div>`).join('')}</article>`).join('');
+export const offersHTML=O.map(o=>`<a class="offer" href="${o.u}"><b>${o.n}</b><span>${o.l}</span><small>${o.t}</small></a>`).join('');
 export const recsHTML=recs.map((x,i)=>`<article class="vc"><q>${x.q.replace(/\.$/,'')}</q><details><summary>Read the full recommendation<i class="ic ic-down" aria-hidden="true"></i></summary><div class="vfull">${x.t.map(s=>`<p>${s}</p>`).join('')}</div></details><div class="who"><i aria-hidden="true" class="tone${i%3}">${ini(x.n)}</i><div><b>${x.n}</b><span>${x.r}, <a href="${x.u}" target="_blank" rel="noopener">${x.c}</a></span></div></div></article>`).join('');
 export const topicsHTML=topics.map((t,i)=>`<input type="checkbox" id="t${i}" value="${t}"><label for="t${i}">${t}</label>`).join('');
 
-/* Pillar and service pages */
-export const PILLAR = { b: { slug: 'build', color: 'var(--blue)' }, o: { slug: 'innovate', color: 'var(--orange)' }, w: { slug: 'collaborate', color: 'var(--white)' } };
-export const AUD = { s: 'Startups', g: 'Growing companies', c: 'Enterprises', p: 'Public & impact' };
-export const PILLAR_INTRO = {
-  b: 'We design and build AI products and systems that people rely on every day, on your systems and with your data. You own everything we make.',
-  o: 'We help you see where AI changes your market, decide which bets are worth your budget, and turn the best ones into new business.',
-  w: 'Programs that bring people together to learn, build and pitch, designed so the best ideas keep going after the event ends.'
-};
-
-// Extra copy per service: why it matters, how it runs, when it's a good fit.
-export const X = {
-  'Frontier AI systems': {
-    slug: 'frontier-ai-systems',
-    why: 'Most AI projects stall between a promising demo and something people rely on. The gap is rarely the model. It’s data access, quality checks, security, and whether the people who use it trust it.',
-    steps: [['Pick the job', 'One process or product where AI can carry real work, with a clear owner and a number to move.'], ['Build on your stack', 'We build on your systems and data, with evaluation sets and guardrails from the first week.'], ['Go live with real users', 'A first group uses it in their daily work while we measure quality, cost and adoption.'], ['Hand over', 'Your team gets the code, the tests and the training to run and extend it.']],
-    fit: ['You have a process or product where AI could do real work, not just answer questions', 'You want it running on your own systems and data', 'You need someone to own quality, safety and adoption, not just the build']
-  },
-  '10-day AI prototype': {
-    slug: '10-day-ai-prototype',
-    why: 'Budgets get spent debating AI ideas on slides. Ten days on your real data tells you more than ten meetings.',
-    steps: [['Days 1–2: Frame', 'We agree on the one question the prototype must answer and get access to a sample of real data.'], ['Days 3–8: Build', 'We build in daily cycles and show progress every afternoon.'], ['Day 9: Test', 'Real users try it, and we watch what works and what doesn’t.'], ['Day 10: Decide', 'Demo to decision-makers, with a build-or-kill recommendation and costs.']],
-    fit: ['You have one idea and want proof before funding it', 'You can share a sample of real data', 'A decision-maker can join the day-ten demo']
-  },
-  'Zero-to-one product': {
-    slug: 'zero-to-one-product',
-    why: 'The first version decides whether a product ever gets a second one. Too much scope and it never ships. Too little and nobody cares.',
-    steps: [['Sharpen the bet', 'Who it’s for, the one problem it solves, and the metric that proves it.'], ['Design the smallest real thing', 'Flows and a prototype tested with users before production code.'], ['Build and launch', 'Weekly releases, a launch plan and the first users in.'], ['Learn and plan', 'A metrics review and a roadmap for version two.']],
-    fit: ['You have a validated problem and no product yet', 'You want AI at the core, not bolted on later', 'You want a partner who stays through launch']
-  },
-  'Product & experience design': {
-    slug: 'product-experience-design',
-    why: 'AI products fail quietly when people don’t understand what the system did, why it did it, or how to correct it. Good design is how trust gets built.',
-    steps: [['Research', 'Interviews and observation with the people who will use it.'], ['Flows', 'The key journeys, including what happens when the AI is unsure or wrong.'], ['Prototype', 'A clickable prototype tested with real users.'], ['Design system', 'Components and guidelines your developers can build from.']],
-    fit: ['You’re building or fixing a product with AI in it', 'Users are confused, don’t trust it, or don’t come back', 'Your developers need designs they can build without guessing']
-  },
-  'AI value scan': {
-    slug: 'ai-value-scan',
-    why: 'Every vendor has an AI pitch. Few organizations have a clear view of where AI changes their own economics, and where it threatens them.',
-    steps: [['Listen', 'Interviews with leadership, customers and the teams doing the work.'], ['Map', 'Opportunities and threats across your market, customers and operations.'], ['Rank', 'The top three, scored on value, feasibility and risk.'], ['Make it actionable', 'A business case and a first experiment for each.']],
-    fit: ['You’re getting AI proposals and need to know which ones matter', 'Leadership wants a clear AI agenda, not a hype deck', 'You’re an investor who wants a view across a portfolio']
-  },
-  'Venture building': {
-    slug: 'venture-building',
-    why: 'Large organizations have the customers, data and brand a startup would envy, but new ventures get slowed by the same processes that protect the core business.',
-    steps: [['Find the opportunity', 'Choose the space with leadership, using your assets as the unfair advantage.'], ['Validate', 'Customer interviews, prototypes and early commitments before big spend.'], ['Build', 'A dedicated team ships a first version at startup speed.'], ['Decide the next stage', 'Traction data and an investment case: scale, spin out or stop.']],
-    fit: ['You’re an enterprise or public organization with an opportunity outside the core', 'You want startup speed without losing your assets', 'You need a stage-gated case leadership can fund']
-  },
-  'Business model design': {
-    slug: 'business-model-design',
-    why: 'AI products don’t price like classic software. Every use has a cost, and the value often shows up in someone else’s budget.',
-    steps: [['Value', 'Who gains what, and how much it’s worth to them.'], ['Pricing', 'Models tested in real customer conversations.'], ['Unit economics', 'Model costs, margins and how they change as you grow.'], ['Business case', 'One page that leadership or investors can say yes to.']],
-    fit: ['You have a product or prototype but no clear way to charge for it', 'Your AI costs grow with usage and margins are unclear', 'You’re preparing for an investment or budget decision']
-  },
-  'Future scenarios': {
-    slug: 'future-scenarios',
-    why: 'Plans built on one expected future break the first time the future does something else. AI, regulation and customer behaviour are all moving at once.',
-    steps: [['Scan', 'The signals and drivers that matter for your sector.'], ['Build scenarios', 'Three to four plausible futures, developed with your leadership.'], ['Stress-test', 'How today’s strategy holds up in each of them.'], ['Act', 'No-regret moves and a 90-day plan.']],
-    fit: ['Leadership needs to plan for a sector that’s shifting', 'You’re setting a three-to-five-year strategy', 'You want foresight that ends in decisions, not a report']
-  },
-  'AI fluency bootcamp': {
-    slug: 'ai-fluency-bootcamp',
-    why: 'Most teams have AI tools and few use them well. Training on theory doesn’t change habits. Building something for your own work does.',
-    steps: [['Before', 'Each participant brings one task from their own work.'], ['Learn by building', 'Short demos, then hands-on building with coaching.'], ['Show and share', 'Everyone demos their tool, and the best become team standards.'], ['30 days later', 'A follow-up clinic to fix what broke and spread what worked.']],
-    fit: ['Your team has AI tools but uses them for little more than search', 'You want new habits, not a certificate', 'Groups of 8 to 60 people, in any function']
-  },
-  'Hackathons with a pilot promise': {
-    slug: 'hackathons',
-    why: 'Most hackathons end with a photo and a slide deck. Ideas die because nobody owned the problem, the data, or the budget to continue.',
-    steps: [['Frame', 'Challenges set with problem owners who commit to a pilot if the idea works.'], ['Prepare', 'Data, mentors and jury lined up before day one.'], ['Run', 'On site or online, end to end.'], ['Follow through', 'Winning teams matched with an owner, a budget and a pilot plan.']],
-    fit: ['You want ideas from employees, students or startups to reach production', 'You can commit owners and a pilot budget up front', 'Corporates, cities, universities and donors']
-  },
-  'Incubators & accelerators': {
-    slug: 'incubators-accelerators',
-    why: 'Programs often measure success in applications and demo-day applause. The ones that matter have a clear thesis and partners ready to act.',
-    steps: [['Thesis', 'What the program is for, and which startups or teams it fits.'], ['Selection', 'Sourcing and selecting the right cohort.'], ['Coaching', 'Hands-on founder support, workshops and expert sessions.'], ['Demo day', 'Pitches to partners and investors who came ready to decide.']],
-    fit: ['You run or want to launch a program: corporate, city, donor, investor or hub', 'You’re a startup looking for the right program and coaching', 'You want measurable outcomes, not just events']
-  },
-  'Pitch lab': {
-    slug: 'pitch-lab',
-    why: 'Good ideas lose to clearer stories every day. Investors, boards and juries decide in minutes.',
-    steps: [['Story', 'Find the one thing your audience must remember.'], ['Deck', 'Slides that support the story, not the other way round.'], ['Rehearse', 'Rounds of practice with direct, honest feedback.'], ['Pitch day', 'A full run in front of an outside jury.']],
-    fit: ['You have a pitch, board meeting or demo day coming up', 'Founders, intrapreneurs and public teams', 'One person or a whole cohort']
-  }
-};
-
-export const pillarUrl=p=>`/${PILLAR[p.c].slug}/`;
-export const serviceUrl=(p,s)=>`/${PILLAR[p.c].slug}/${X[s.n].slug}/`;
 export const mailFor=name=>`mailto:${EMAIL}?subject=${encodeURIComponent('Hello bymensch: '+name)}&body=${encodeURIComponent(`Hi Bohdan,\n\nI'd like to talk about ${name}.\n\nWhat we want to move:\n\n\nOrganization:\nTiming:\n\nThanks,\n`)}`;

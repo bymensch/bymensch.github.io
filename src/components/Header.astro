@@ -1,9 +1,10 @@
 ---
 // Floating header with the Services and Resources menus. Behaviour: src/scripts/nav.js
+import { O } from '../data/site.js';
 ---
 <header>
   <div class="nav" id="nav">
-    <a class="logo" href="/" aria-label="bymensch studio home"><i aria-hidden="true">b</i>bymensch<span>studio</span></a>
+    <a class="logo" href="/"><i aria-hidden="true">b</i>bymensch <span>studio</span></a>
     <nav class="menu" aria-label="Main">
       <button type="button" class="mt" aria-expanded="false" aria-controls="m-svc">Services <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="mt" aria-expanded="false" aria-controls="m-res">Resources <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -14,13 +15,10 @@
     <a class="pill p-white p-sm cta" href="/#contact">Start a project</a>
     <button type="button" class="burger" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     <div class="mega" id="m-svc" data-title="Services">
-      <div class="mgrid">
-        <div class="mcol b"><a class="mh" href="/build/">Build</a><a href="/build/frontier-ai-systems/">Frontier AI systems</a><a href="/build/10-day-ai-prototype/">10-day AI prototype</a><a href="/build/zero-to-one-product/">Zero-to-one product</a><a href="/build/product-experience-design/">Product &amp; experience design</a></div>
-        <div class="mcol o"><a class="mh" href="/innovate/">Innovate</a><a href="/innovate/ai-value-scan/">AI value scan</a><a href="/innovate/venture-building/">Venture building</a><a href="/innovate/business-model-design/">Business model design</a><a href="/innovate/future-scenarios/">Future scenarios</a></div>
-        <div class="mcol w"><a class="mh" href="/collaborate/">Collaborate</a><a href="/collaborate/ai-fluency-bootcamp/">AI fluency bootcamp</a><a href="/collaborate/hackathons/">Hackathons with a pilot promise</a><a href="/collaborate/incubators-accelerators/">Incubators &amp; accelerators</a><a href="/collaborate/pitch-lab/">Pitch lab</a></div>
-        <a class="mfeat" href="/build/frontier-ai-systems/"><span class="badge">Flagship</span><b>Frontier AI systems</b><span>AI that runs part of your business, not a demo.</span><em>Read more</em></a>
+      <div class="mres moff">
+        {O.map(o => <a href={o.u}><b>{o.n}</b><span>{o.l}</span></a>)}
       </div>
-      <div class="mfoot"><a href="/#services">All services, and who they’re for</a><a href="/ai-time-calculator/">Not sure where to start? Try the calculator</a></div>
+      <div class="mfoot"><a href="/#services">All services</a><a href="/ai-time-calculator/">Not sure where to start? Try the calculator</a></div>
     </div>
     <div class="mega" id="m-res" data-title="Resources">
       <div class="mres">

@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { P, tmap, segHTML, mapHTML, recsHTML, topicsHTML } from '../data/site.js';
+import { offersHTML, recsHTML, topicsHTML } from '../data/site.js';
 const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"bymensch studio\",\"url\":\"https://bymensch.xyz/\",\"description\":\"Product & innovation studio: AI products, new ventures, hackathons, incubators and training.\",\"email\":\"bymensch@proton.me\",\"areaServed\":\"Worldwide\",\"founder\":{\"@type\":\"Person\",\"name\":\"Bohdan Yeromenko\",\"sameAs\":[\"https://www.linkedin.com/in/bthink/\"]},\"sameAs\":[\"https://www.linkedin.com/in/bthink/\"]}";
-const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
 ---
 <Base
   title="bymensch studio | Product, innovation &amp; AI"
-  description="bymensch studio turns ideas into AI products, new ventures and teams that keep innovating. Built for people, with people, for startups, growing companies, enterprises and public and impact organizations."
+  description="bymensch studio turns ideas into AI products, new ventures and teams that keep innovating, for startups, growing companies, enterprises and public organizations."
   ogTitle="bymensch studio | Good ideas die in slide decks. Let’s ship yours."
   canonical="/"
   mainId="top"
@@ -18,7 +17,7 @@ const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
     <div class="hgrid">
       <h1>Good ideas die in slide decks. <span>Let’s ship yours.</span></h1>
       <div class="hside">
-        <p class="lead">bymensch studio turns ideas into AI products, new ventures and teams that keep innovating. Built for people, with people. Three ways to work with us: Build, Innovate and Collaborate.</p>
+        <p class="lead">bymensch studio turns ideas into AI products, new ventures and teams that keep innovating. We work with startups, growing companies, enterprises and public organizations.</p>
         <div class="ctas"><a class="pill p-white" href="#contact">Start a project</a><a class="pill p-ghost" href="#services">See what we do</a></div>
       </div>
     </div>
@@ -34,20 +33,17 @@ const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
 
 <section class="band" id="services">
   <div class="wrap">
-    <span class="eyebrow2">For people. With people.</span>
-    <div class="bar">
-      <span>What fits you?</span>
-      <div class="seg" role="group" aria-label="Show services for" id="seg" set:html={segHTML}></div>
-    </div>
-    <div class="map" id="map" set:html={mapHTML}></div>
+    <h2>What we do</h2>
+    <p class="lead mt-14">Start with a scan or a prototype, then build. Or bring us in for a venture or a team program.</p>
+    <div class="offers" set:html={offersHTML}></div>
   </div>
 </section>
 
 <section class="band py-fluid">
   <div class="wrap bel">
-    <p><b>If it doesn’t ship, it didn’t happen.</b> Every project ends with something real in people’s hands.</p>
+    <p><b>Every project ships something.</b> A product, a pilot or a tool that people use.</p>
     <p><b>You own everything.</b> Code, data, models and know-how stay with you when we leave.</p>
-    <p><b>Mensch first.</b> We design for the people who will use it every day, and train them while we build.</p>
+    <p><b>Built with your people.</b> We design for the people who will use it every day, and train them while we build.</p>
   </div>
 </section>
 
@@ -77,7 +73,6 @@ const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
     <a class="vall" href="https://www.linkedin.com/in/bthink/details/recommendations/" target="_blank" rel="noopener">All recommendations on LinkedIn <i class="ic ic-ur" aria-hidden="true"></i></a>
       <div class="mentor">
         <div class="mtext">
-          <span class="eyebrow">Mentoring</span>
           <h3>I also mentor founders.</h3>
           <div class="mblock">
             <b>Start it @KBC</b>
@@ -100,8 +95,7 @@ const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
   <div class="wrap">
     <div class="tool">
       <div>
-        <span class="eyebrow2">Free tool</span>
-        <h3>AI time-savings calculator</h3>
+        <h3>Free AI time-savings calculator</h3>
         <p>Pick one process your team repeats every week and see how many hours and how much money AI could give back in a year. Takes 30 seconds.</p>
       </div>
       <a class="pill p-white" href="/ai-time-calculator/">Try the calculator</a>
@@ -113,7 +107,7 @@ const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
   <div class="wrap contact">
     <div>
       <h2>Tell us what you want to move.</h2>
-      <p class="lead mt-18">An AI system to build, a market to rethink, a team to train or a hackathon to run. We’ll tell you the fastest way to get it into people’s hands, within two working days.</p>
+      <p class="lead mt-18">An AI product to build, an idea to test, a venture to launch or a team to train. We’ll tell you the fastest way to get it into people’s hands, within two working days.</p>
       <div class="founder"><img src="/assets/img/bohdan.jpg" alt="" width="48" height="48" loading="lazy"><div><strong><a href="https://www.linkedin.com/in/bthink/" target="_blank" rel="noopener">Bohdan Yeromenko</a>, founder</strong>Every project starts with a conversation with me.</div></div>
       <div class="links">
         <a href="https://www.linkedin.com/in/bthink/" target="_blank" rel="noopener"><b>Connect on LinkedIn</b><span>Follow the work and say hi</span></a>
@@ -123,20 +117,19 @@ const homeData = JSON.stringify({ pr: P.map(p => p.pr), tmap });
     </div>
     <div class="reach">
       <div class="way">
-        <h3><span class="n">1</span>Pick a topic and email us</h3>
-        <p class="wtxt">Choose what it’s about (optional, pick any). “Email us” opens your email app with the topics in the subject and a short template to fill in.</p>
+        <h3>Email us</h3>
+        <p class="wtxt">Pick any topics that apply. They go into the subject line.</p>
         <div class="topics" id="topics" set:html={topicsHTML}></div>
         <div class="acts"><a class="pill p-blue" id="mailbtn" href="mailto:bymensch@proton.me">Email us</a></div>
       </div>
       <div class="or" aria-hidden="true"><span>or</span></div>
       <div class="way">
-        <h3><span class="n">2</span>Just copy our email</h3>
+        <h3>Or copy the address</h3>
         <button class="addr" type="button" id="copybtn" aria-describedby="hint"><span>bymensch@proton.me</span><i class="ic ic-copy" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></button>
-        <p class="hint" id="hint" aria-live="polite">Click the address to copy it.</p>
+        <p class="hint" id="hint" aria-live="polite"></p>
       </div>
     </div>
   </div>
 </section>
-  <script type="application/json" id="home-data" is:inline set:html={homeData}></script>
   <script src="../scripts/home.js"></script>
 </Base>

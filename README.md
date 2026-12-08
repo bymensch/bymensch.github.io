@@ -8,10 +8,10 @@ Built with [Astro](https://astro.build), which turns the files in `src/` into pl
 
 | Path | What it holds |
 |---|---|
-| `src/data/site.js` | **All content:** services, audiences, recommendations, contact topics, and the extra copy for service pages |
-| `src/pages/` | One file per page. `index.astro` is the homepage, `[pillar]/` builds the pillar and service pages from the data |
+| `src/data/site.js` | **All content:** the five offers, recommendations and contact topics |
+| `src/pages/` | One file per page. `index.astro` is the homepage, `[offer]/` builds one page per offer from the data. Old service addresses forward to the new pages (see `redirects` in `astro.config.mjs`) |
 | `src/layouts/Base.astro` | Shared page frame: head and meta tags, header, footer, styles, scripts |
-| `src/components/` | Reusable pieces: header, footer, service card, "Let’s talk" band |
+| `src/components/` | Reusable pieces: header, footer, "Let’s talk" band |
 | `src/styles/style.css` | The one stylesheet. Design tokens (colours, fonts, radii, shadows, timings) are at the top in `:root` |
 | `src/scripts/` | Browser behaviour only: menus (`nav.js`), homepage interactions (`home.js`), calculator (`calculator.js`) |
 | `public/` | Files copied as they are: images, `CNAME` (custom domain), `robots.txt` |
@@ -21,8 +21,7 @@ Built with [Astro](https://astro.build), which turns the files in `src/` into pl
 
 ## Common edits
 
-- **A service:** in `src/data/site.js`, find it in `P`. Fields: `n` name, `l` one-line promise, `d` description, `g` what you walk away with, `t` typical length, `a` audiences (`s` startups, `g` growing companies, `c` enterprises, `p` public & impact). Its page copy ("why it matters", steps, good fit) is in `X` in the same file.
-- **Audience promises per pillar:** the `pr` object of each pillar in `P`.
+- **An offer:** in `src/data/site.js`, find it in `O`. Fields: `n` name, `l` one-line promise, `d` description, `t` timing, `why`, `g` what you walk away with, `steps` how it runs, `fit` a good fit when, `f` its formats. Adding or removing an entry adds or removes its page, menu item, homepage row and contact topic.
 - **A recommendation:** `recs` in `src/data/site.js`.
 - **Homepage text:** `src/pages/index.astro`.
 - **Colours, fonts, spacing:** the tokens at the top of `src/styles/style.css`.
@@ -45,7 +44,6 @@ Opens a live preview at http://localhost:4321 that refreshes as you edit. `npm r
 ## Styles
 
 - **Tokens:** change a value in `:root` and it changes on every page.
-- **Pillar themes:** pillar and service pages set `t-b`, `t-o` or `t-w` on `<body>`, which sets `--pc` (the pillar colour) and the accent for icons and links.
 - **Utilities** (`pt-0`, `mt-20`, `bt` and so on) are at the bottom of the stylesheet. Pages use no inline styles.
 
 ## Logging

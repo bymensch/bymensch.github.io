@@ -1,0 +1,69 @@
+---
+// One page per offer, e.g. /ai-value-scan/. Content: src/data/site.js
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { O, mailFor } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return O.map(o => ({ params: { offer: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const others = O.filter(x => x !== o);
+---
+<Base theme="b" title={`${o.n} | bymensch studio`} description={`${o.l} ${o.d}`} canonical={o.u}>
+<section class="band hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/#services">Services</a><span>/</span>{o.n}</nav>
+    <h1>{o.n}</h1>
+    <p class="slead">{o.l}</p>
+    <p class="lead mt-14">{o.d}</p>
+    <div class="meta"><span><b>Timing</b>{o.t}</span></div>
+    <div class="ctas"><a class="pill p-white" href={mailFor(o.n)}>Talk about this</a><a class="pill p-ghost" href="#how-it-runs">How it runs <i class="ic ic-d" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap two">
+    <div><h2 class="sh">Why it matters</h2><p class="why">{o.why}</p></div>
+    <div class="get"><h2 class="sh">You walk away with</h2><ul>{o.g.map(g => <li>{g}</li>)}</ul></div>
+  </div>
+</section>
+
+{o.f.length > 0 && (
+<section class="band pt-0">
+  <div class="wrap">
+    <h2 class="sh">Formats</h2>
+    <div class="fmts">
+      {o.f.map(f => <div><b>{f.n}</b><p>{f.d}</p><small>{f.t}</small></div>)}
+    </div>
+  </div>
+</section>
+)}
+
+<section class="band pt-0" id="how-it-runs">
+  <div class="wrap">
+    <h2 class="sh">How it runs</h2>
+    <ol class="runs">
+      {o.steps.map(([h, t]) => <li><b>{h}</b><p>{t}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap">
+    <h2 class="sh">A good fit when</h2>
+    <ul class="fit">{o.fit.map(f => <li>{f}</li>)}</ul>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap">
+    <div class="vhead mb-18"><h2 class="sh m-0">Other services</h2><a class="mlink" href="/#services">All services</a></div>
+    <div class="pcards">
+      {others.map(x => <a class="pcard" href={x.u}><b>{x.n}</b><span>{x.l}</span><small>{x.t}</small></a>)}
+    </div>
+  </div>
+</section>
+
+<CtaBand heading="Let’s talk about it." name={o.n} />
+</Base>
