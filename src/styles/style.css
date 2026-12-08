@@ -135,10 +135,10 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .hside .lead{font-size:clamp(15px,1.15vw,17px);line-height:1.5}
 .hgrid h1>span{display:block}
 .ulw{position:relative;display:inline-block}
-.gmark{margin:0 .1em 0 .34em}
-.ulw{margin:0 .2em 0 .3em}
+.gmark{margin:0 .26em}
+.ulw{margin:0 .26em}
 .ulw{color:var(--white)}
-.ulw svg,.gmark svg{position:absolute;left:-8%;top:-10%;width:120%;height:128%;overflow:visible;pointer-events:none}
+.ulw svg,.gmark svg{position:absolute;left:-13%;top:-12%;width:126%;height:130%;overflow:visible;pointer-events:none}
 .ulw path{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round}
 /* Welcome gate: opening the site on the homepage (not arriving from another page of the site).
    1. A sticky note types "a small idea…" above an Enter key.
