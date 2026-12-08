@@ -35,7 +35,16 @@ a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto}
 .band{padding-block:clamp(48px,6vw,96px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--dmute);max-width:40em}
-header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 0;pointer-events:none}
+header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 0;pointer-events:none;view-transition-name:site-header}
+/* Moving between pages: the header stays put, the old page fades out and the new one rises in. */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vt-out .16s ease both}
+  ::view-transition-new(root){animation:vt-in .34s cubic-bezier(.2,.7,.2,1) .06s both}
+  ::view-transition-group(site-header){animation-duration:.25s}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 .nav{pointer-events:auto;position:relative;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:8px 8px 8px 20px;border-radius:var(--r-xl);background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--dline);box-shadow:0 10px 40px var(--shadow)}
 .logo{display:flex;align-items:center;gap:10px;font:600 21px var(--font-display);letter-spacing:-.04em;text-decoration:none;margin-right:auto;min-height:44px}
 .logo i{width:26px;height:26px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font:600 15px var(--font-display);font-style:normal}

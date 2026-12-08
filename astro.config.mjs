@@ -24,4 +24,6 @@ export default defineConfig({
   site: 'https://bymensch.xyz',
   build: { format: 'directory' },
   redirects: moved,
+  // Pages load in the background when a link is hovered or tapped, so the next page is ready on click.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

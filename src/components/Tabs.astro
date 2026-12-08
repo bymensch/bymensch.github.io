@@ -14,6 +14,7 @@ const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: 
 </nav>
 <script is:inline>
 (()=>{
+try{sessionStorage.setItem('bm-intro','1')}catch(e){}
 const bar=document.getElementById('wbar');if(!bar)return;
 const P=JSON.parse(bar.dataset.pages),K='bm-tabs',MAX=6,CALC='/ai-time-calculator/';
 const by=Object.fromEntries(P.map(p=>[p.u,p]));
