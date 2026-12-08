@@ -27,7 +27,7 @@ $('vprev').addEventListener('click',()=>vstep(-1));
 $('vnext').addEventListener('click',()=>vstep(1));
 vrow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();vstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();vstep(-1)}});
 
-// Contact: no form, no third-party service. "Email us" opens the visitor's email app with a template.
+// Contact: no form, no third-party service. "Email me" opens the visitor's email app with a template.
 function mailto(){
   const picks=[...document.querySelectorAll('#topics input:checked')].map(x=>x.value);
   const subject='Hello bymensch'+(picks.length?': '+picks.join(', '):'');
