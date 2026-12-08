@@ -5,9 +5,10 @@ const { c } = Astro.props;
 const d = c.data;
 const name = Object.fromEntries(KINDS.map(k => [k.id, k.n]));
 ---
-<a class="pcard" href={`/work/${c.id}/`} data-k={d.kinds.join(' ')} data-sealed={d.locked && d.sealed ? d.sealed : undefined} data-t={d.title}>
+<a class="pcard" href={`/work/${c.id}/`} data-sealed={d.locked && d.sealed ? d.sealed : undefined} data-t={d.title}>
   <small class="wkind">{d.kinds.map(k => name[k]).join(' · ')}{d.locked && <span class="wlock"><i class="ic ic-lock" aria-hidden="true"></i>Private</span>}</small>
   <b>{d.title}</b>
-  <span>{d.howto || d.summary}</span>
+  <span>{d.summary}</span>
+  {d.howto && <em class="whow">{d.howto}</em>}
   <small>{d.year ? `${d.org} · ${d.year}` : d.org}</small>
 </a>

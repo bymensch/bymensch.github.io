@@ -327,6 +327,15 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .wfilter button[aria-pressed=true]{background:var(--white);border-color:var(--white);color:var(--black)}
 .wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .wcards .pcard[hidden]{display:none}
+.wcards .pcard .whow{font-style:normal;font-size:14px;line-height:1.4;color:var(--blue2);margin-top:4px}
+.wip{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:30px;padding:20px 24px;border-radius:var(--r-lg);border:1px dashed var(--line-strong);background:var(--dk3);max-width:62em}
+.wip>div:nth-child(2){flex:1 1 22em}
+.wip b{font:600 18px/1.3 var(--font-display);letter-spacing:-.01em}
+.wip p{margin-top:4px;color:var(--dmute);font-size:15px;line-height:1.5}
+.wipcta{display:flex;flex-wrap:wrap;gap:10px}
+.wipdot{flex:none;width:10px;height:10px;border-radius:50%;background:#ffb547;box-shadow:0 0 0 0 rgba(255,181,71,.6);animation:wip 2s ease-out infinite}
+@keyframes wip{70%{box-shadow:0 0 0 10px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
+@media (prefers-reduced-motion:reduce){.wipdot{animation:none}}
 .wcards .pcard small.wkind{margin-top:0;color:var(--dmute)}
 .wsoon{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;border-radius:var(--r-xl);border:1px solid var(--dline);background:var(--dk3);padding:var(--pad-panel)}
 .wsoon h2{font:600 clamp(26px,3vw,40px)/1.05 var(--font-display);letter-spacing:-.035em}

@@ -1,36 +1,46 @@
 ---
-// The Work page: cases from src/content/work/, with a filter per kind.
-// Until the first case is published it shows a note and points to LinkedIn.
+// The Work page: cases from src/content/work/, grouped by who they are written for (LENSES),
+// with a filter per group. A note on top says the cases are still being written.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Card from '../../components/WorkCard.astro';
-import { KINDS, LENSES, LINKEDIN } from '../../data/site.js';
+import { LENSES, LINKEDIN } from '../../data/site.js';
 
 const cases = (await getCollection('work', c => !c.data.draft)).sort((a, b) => a.data.order - b.data.order || String(b.data.year).localeCompare(String(a.data.year)));
 const groups = LENSES.map(l => ({ ...l, cases: cases.filter(c => c.data.lens.includes(l.id)) })).filter(g => g.cases.length);
 const rest = cases.filter(c => !groups.some(g => c.data.lens.includes(g.id)));
-const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
 ---
-<Base theme="b" title="Work | bymensch studio" description="Stories from enterprise innovation, startups, hackathons and side projects: what I delivered, how, and what changed." canonical="/work/">
+<Base theme="b" title="Work | bymensch studio" description="Cases for intrapreneurs, founders, hackathon teams, mentors and mentees: what I delivered, how, and what changed." canonical="/work/">
 <section class="band hero">
   <div class="wrap">
     <h1>Work</h1>
     <p class="slead">What I delivered, how, and what changed.</p>
-    <p class="lead mt-14">Stories from enterprise innovation, startups, hackathons and side projects.</p>
+    <p class="lead mt-14">Cases from inside large companies, my own startups, hackathons and mentoring, written for the people doing that work.</p>
+    <div class="wip">
+      <span class="wipdot" aria-hidden="true"></span>
+      <div>
+        <b>Work in progress. These cases are still cooking.</b>
+        <p>Until they’re ready, you’ll find more on LinkedIn. And feel free to reach out if you want to know more about any of them.</p>
+      </div>
+      <div class="wipcta">
+        <a class="pill p-white" href={LINKEDIN + 'details/experience/'} target="_blank" rel="noopener">More on LinkedIn <i class="ic ic-ur" aria-hidden="true"></i></a>
+        <a class="pill p-ghost" href="/#contact">Get in touch</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band pt-0">
   <div class="wrap">
-    {used.length > 1 && (
-      <div class="wfilter" role="group" aria-label="Show work by kind">
-        <button type="button" aria-pressed="true" data-k="">All</button>
-        {used.map(k => <button type="button" aria-pressed="false" data-k={k.id}>{k.n}</button>)}
+    {groups.length > 1 && (
+      <div class="wfilter" role="group" aria-label="Show work for">
+        <button type="button" aria-pressed="true" data-l="">All</button>
+        {groups.map(g => <button type="button" aria-pressed="false" data-l={g.id}>{g.f}</button>)}
       </div>
     )}
     {groups.map(g => (
-      <div class="wgroup">
+      <div class="wgroup" data-l={g.id}>
         <div class="whead">
           <h2>{g.n}</h2>
           <p class="wsub">{g.h}</p>
@@ -45,13 +55,6 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
         <div class="wcards">{rest.map(c => <Card c={c} />)}</div>
       </div>
     )}
-    <div class="wsoon">
-      <div>
-        <h2>{cases.length ? 'More stories are coming' : 'Stories are coming'}</h2>
-        <p>I’m writing up my cases one by one: what I delivered, how, and what changed. Until they’re all here, LinkedIn has the projects and roles behind them.</p>
-      </div>
-      <a class="pill p-white" href={LINKEDIN + 'details/experience/'} target="_blank" rel="noopener">See my work on LinkedIn <i class="ic ic-ur" aria-hidden="true"></i></a>
-    </div>
   </div>
 </section>
 
@@ -73,15 +76,14 @@ const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
 
 <CtaBand heading="Let's talk about it." />
 </Base>
-{used.length > 1 && (
+{groups.length > 1 && (
 <script is:inline data-astro-rerun>
 (()=>{
-  const bs=[...document.querySelectorAll('.wfilter button')],cs=[...document.querySelectorAll('.wcards .pcard')];
+  const bs=[...document.querySelectorAll('.wfilter button')],gs=[...document.querySelectorAll('.wgroup[data-l]')];
   bs.forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.k;
+    const l=b.dataset.l;
     bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    cs.forEach(c=>{c.hidden=!!k&&!c.dataset.k.split(' ').includes(k)});
-    document.querySelectorAll('.wgroup').forEach(g=>{g.hidden=![...g.querySelectorAll('.pcard')].some(c=>!c.hidden)});
+    gs.forEach(g=>{g.hidden=!!l&&g.dataset.l!==l});
   }));
 })();
 </script>

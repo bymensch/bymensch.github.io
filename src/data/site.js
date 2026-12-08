@@ -69,13 +69,15 @@ export const KINDS=[
  {id:'enterprise',n:'Enterprise'},
  {id:'startups',n:'Startups'},
  {id:'hackathons',n:'Hackathons'},
+ {id:'mentoring',n:'Mentoring'},
  {id:'side',n:'Side projects'}
 ];
 // Who a case is written for. Cases list these in `lens:`; the Work page groups them.
 export const LENSES=[
- {id:'intrapreneurs',n:'For intrapreneurs',h:'How to drive innovation inside a company',p:'You work inside a company and you want more. You see where things could work differently, you look for new ways of working, and you want to change how your company works and your place in it. These cases show how I did that, step by step.'},
- {id:'startups',n:'For startups',h:'How to test an idea and build a venture from zero',p:'You are starting something new. You have an idea, little time and less money, and you need to find out fast whether people want it. These cases show what I tried, what worked and what did not.'},
- {id:'hackathons',n:'For hackathon teams',h:'How to go from a challenge to a working prototype',p:'You have a challenge, a team you may have just met and a weekend. These cases show how we went from a problem to a working prototype and a pitch.'}
+ {id:'intrapreneurs',f:'Intrapreneurs',n:'For intrapreneurs',h:'How to drive innovation inside a company',p:'You work inside a company and you want more. You see where things could work differently, you look for new ways of working, and you want to change how your company works and your place in it. This is how I did it, step by step.'},
+ {id:'startups',f:'Founders',n:'For founders',h:'How to test an idea and build a venture from zero',p:'You are starting something new. You have an idea, little time and less money, and you need to find out fast whether people want it. Here is what I tried, what worked and what did not.'},
+ {id:'hackathons',f:'Hackathon teams',n:'For hackathon teams',h:'How to go from a challenge to a working prototype',p:'A challenge, a team you may have just met and a weekend on the clock. Here is how we went from a problem to a working prototype and a pitch.'},
+ {id:'mentoring',f:'Mentors & mentees',n:'For mentors and mentees',h:'How to get, and give, help that moves things forward',p:'You want someone who has been there to think with you. Or you mentor others and want to do it better. Here is how I mentor founders and professionals.'}
 ];
 export const LINKEDIN='https://www.linkedin.com/in/bthink/';
 
