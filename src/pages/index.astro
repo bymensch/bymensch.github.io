@@ -45,9 +45,14 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
   split(h);
   const ul=h.querySelector('.ulw'),T=[];let done=false;
   const later=(f,ms)=>T.push(setTimeout(f,ms));
+  // Centre the words themselves (not the headline's boxes, which are wider than the text),
+  // measured without their entrance offset.
   const center=()=>{
-    const r=document.createRange();r.selectNodeContents(h);const b=r.getBoundingClientRect();
-    h.style.transform='translate('+Math.round((innerWidth-b.width)/2-b.left)+'px,'+Math.round((innerHeight-b.height)/2-b.top)+'px)';
+    words.forEach(w=>{w.style.transition='none';w.style.transform='none'});
+    const R=words.map(w=>w.getBoundingClientRect());
+    words.forEach(w=>{w.style.transform=''});h.offsetWidth;words.forEach(w=>{w.style.transition=''});
+    const l=Math.min(...R.map(r=>r.left)),r=Math.max(...R.map(r=>r.right)),t=Math.min(...R.map(r=>r.top)),b=Math.max(...R.map(r=>r.bottom));
+    h.style.transform='translate('+Math.round(innerWidth/2-(l+r)/2)+'px,'+Math.round(innerHeight/2-(t+b)/2)+'px)';
   };
   const settle=fast=>{
     h.style.transition='transform '+(fast?'.4s':'1.1s')+' cubic-bezier(.7,0,.2,1)';h.style.transform='';
