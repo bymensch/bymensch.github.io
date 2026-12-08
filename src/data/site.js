@@ -64,6 +64,16 @@ export const recs=[
  {n:'Thomas Grill',r:'Founder',c:'UX Focus',u:'https://www.uxfocus.at/',q:'As a colleague he was curious about all things.',t:['Bohdan is a goal-oriented and open minded person. He worked with me at UXfocus doing an internship in the marketing department for 3 months. During this time he took over the task to ambitiously enhance UXfocus’s social media presence where he quickly dived into the topic of user experience and came up with lots of ideas and a lot of energy to create concepts and media representing important aspects to be covered.','As a colleague he was curious about all things and grabbed himself all books and materials available to enhance his knowledge.','I was very happy with the work Bohdan did and the input he provided to UXfocus’s marketing department and I give him my full recommendation.']}
 ];
 
+/* Work: the kinds of cases, used as filters on /work/ (see src/content/work/). */
+export const KINDS=[
+ {id:'enterprise',n:'Enterprise'},
+ {id:'startups',n:'Startups'},
+ {id:'programs',n:'Hackathons & programs'},
+ {id:'mentoring',n:'Mentoring'},
+ {id:'side',n:'Side projects'}
+];
+export const LINKEDIN='https://www.linkedin.com/in/bthink/';
+
 /* Contact topics: one per offer. */
 export const topics=O.map(o=>o.n);
 

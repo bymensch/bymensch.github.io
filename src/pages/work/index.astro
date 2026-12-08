@@ -1,0 +1,65 @@
+---
+// The Work page: cases from src/content/work/, with a filter per kind.
+// Until the first case is published it shows a note and points to LinkedIn.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { KINDS, LINKEDIN } from '../../data/site.js';
+
+const cases = (await getCollection('work', c => !c.data.draft)).sort((a, b) => a.data.order - b.data.order || String(b.data.year).localeCompare(String(a.data.year)));
+const name = Object.fromEntries(KINDS.map(k => [k.id, k.n]));
+const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
+---
+<Base theme="b" title="Work | bymensch studio" description="Stories from enterprise innovation, startups, hackathons and programs, mentoring and side projects: what I delivered, how, and what changed." canonical="/work/">
+<section class="band hero">
+  <div class="wrap">
+    <h1>Work</h1>
+    <p class="slead">What I delivered, how, and what changed.</p>
+    <p class="lead mt-14">Stories from enterprise innovation, startups, hackathons and programs, mentoring and side projects.</p>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap">
+    {used.length > 1 && (
+      <div class="wfilter" role="group" aria-label="Show work by kind">
+        <button type="button" aria-pressed="true" data-k="">All</button>
+        {used.map(k => <button type="button" aria-pressed="false" data-k={k.id}>{k.n}</button>)}
+      </div>
+    )}
+    {cases.length > 0 && (
+      <div class="wcards">
+        {cases.map(c => (
+          <a class="pcard" href={`/work/${c.id}/`} data-k={c.data.kinds.join(' ')}>
+            <small class="wkind">{c.data.kinds.map(k => name[k]).join(' · ')}</small>
+            <b>{c.data.title}</b>
+            <span>{c.data.summary}</span>
+            <small>{c.data.org} · {c.data.year}</small>
+          </a>
+        ))}
+      </div>
+    )}
+    <div class="wsoon">
+      <div>
+        <h2>{cases.length ? 'More stories are coming' : 'Stories are coming'}</h2>
+        <p>I’m writing up my cases one by one: what I delivered, how, and what changed. Until they’re all here, LinkedIn has the projects and roles behind them.</p>
+      </div>
+      <a class="pill p-white" href={LINKEDIN + 'details/experience/'} target="_blank" rel="noopener">See my work on LinkedIn <i class="ic ic-ur" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<CtaBand heading="Let's talk about it." />
+</Base>
+{used.length > 1 && (
+<script is:inline>
+(()=>{
+  const bs=[...document.querySelectorAll('.wfilter button')],cs=[...document.querySelectorAll('.wcards .pcard')];
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.k;
+    bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    cs.forEach(c=>{c.hidden=!!k&&!c.dataset.k.split(' ').includes(k)});
+  }));
+})();
+</script>
+)}

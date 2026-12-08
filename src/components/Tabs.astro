@@ -1,9 +1,11 @@
 ---
-// Workspace tabs under the header. Every service page a visitor opens
+// Workspace tabs under the header. Every service and work page a visitor opens
 // becomes a tab that stays while they browse, kept in this browser only (localStorage).
 // The script is inline so the tabs are drawn before the page first paints.
+import { getCollection } from 'astro:content';
 import { O } from '../data/site.js';
-const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n }))];
+const cases = await getCollection('work', c => !c.data.draft);
+const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: '/work/', n: 'Work' }, ...cases.map(c => ({ u: `/work/${c.id}/`, n: c.data.title }))];
 ---
 <nav class="wbar" id="wbar" aria-label="Your open pages" data-pages={JSON.stringify(pages)}>
   <div class="wlist" id="wlist"></div>

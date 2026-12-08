@@ -63,3 +63,9 @@ The site’s own code doesn’t log anything to the browser console. Console lin
 Then in GitHub: **Settings → Pages**, check the custom domain is `bymensch.xyz` and tick **Enforce HTTPS**.
 
 GitHub **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
+
+## Adding a work case
+
+1. Copy `src/content/work/_template.md` to a new file in the same folder, e.g. `etex-ai-hackathon.md` (no `_` at the start). The file name becomes the address: `/work/etex-ai-hackathon/`.
+2. Fill in the facts at the top and write the story below them.
+3. Set `draft: false` and push. The case appears on `/work/`, in the tabs menu and in the sitemap. A filter appears on the Work page once two or more kinds have cases.

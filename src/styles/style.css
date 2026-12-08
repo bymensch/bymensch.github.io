@@ -266,6 +266,35 @@ h1 .w{color:inherit}
 .pcard span{color:var(--dmute);font-size:15px}
 .pcard small{font-size:13px;color:var(--text-faint)}
 .pcard small{margin-top:auto}
+/* Work */
+.wfilter{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.wfilter::-webkit-scrollbar{display:none}
+.wfilter button{flex:none;height:40px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--dline);background:transparent;color:var(--dmute);font:500 15px var(--font-body);cursor:pointer;transition:color var(--t-base),border-color var(--t-base),background-color var(--t-base)}
+.wfilter button:hover{color:var(--white);border-color:var(--line-strong)}
+.wfilter button[aria-pressed=true]{background:var(--white);border-color:var(--white);color:var(--black)}
+.wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.wcards .pcard[hidden]{display:none}
+.wcards .pcard small.wkind{margin-top:0;color:var(--dmute)}
+.wsoon{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;border-radius:var(--r-xl);border:1px solid var(--dline);background:var(--dk3);padding:var(--pad-panel)}
+.wsoon h2{font:600 clamp(26px,3vw,40px)/1.05 var(--font-display);letter-spacing:-.035em}
+.wsoon p{margin-top:10px;color:var(--dmute);max-width:36em}
+.wtitle{max-width:18em}
+.prose{max-width:44em}
+.prose h2{font:600 22px/1.3 var(--font-display);letter-spacing:-.02em;margin:40px 0 12px}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:var(--dmute);font-size:18px;line-height:1.6}
+.prose p+p{margin-top:14px}
+.prose ul,.prose ol{margin:12px 0 0;padding-left:1.2em}
+.prose li+li{margin-top:6px}
+.prose a{color:var(--white)}
+.prose strong{color:var(--white);font-weight:600}
+.prose img{max-width:100%;height:auto;border-radius:var(--r-lg);margin:20px 0}
+.wquote{max-width:44em;margin:44px 0 0;padding-left:20px;border-left:2px solid var(--blue)}
+.wquote blockquote{margin:0;font:500 clamp(20px,2vw,26px)/1.35 var(--font-display);letter-spacing:-.02em}
+.wquote figcaption{margin-top:12px;color:var(--dmute);font-size:15px}
+.wrel{margin-top:36px;color:var(--dmute)}
+@media(max-width:1000px){.wcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wcards{grid-template-columns:minmax(0,1fr)}}
 /* homepage: the five offers as rows */
 .offers{margin-top:32px;border-top:1px solid var(--dline)}
 .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 9em;gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--dline);text-decoration:none}

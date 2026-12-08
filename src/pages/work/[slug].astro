@@ -1,0 +1,38 @@
+---
+// One page per case, e.g. /work/etex-ai-hackathon/. Content: src/content/work/<slug>.md
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { KINDS, O } from '../../data/site.js';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('work', c => !c.data.draft);
+  return cases.map(c => ({ params: { slug: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const d = c.data;
+const { Content } = await render(c);
+const name = Object.fromEntries(KINDS.map(k => [k.id, k.n]));
+const offer = d.offer && O.find(o => o.slug === d.offer);
+const facts = [['Organization', d.org], ['Role', d.role], ['Year', d.year], ['Duration', d.duration], ['Team', d.team]].filter(f => f[1]);
+---
+<Base theme="b" title={`${d.title} | bymensch studio`} description={d.summary} canonical={`/work/${c.id}/`}>
+<section class="band hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span>/</span>{d.kinds.map(k => name[k]).join(' · ')}</nav>
+    <h1 class="wtitle">{d.title}</h1>
+    <p class="slead">{d.summary}</p>
+    <div class="meta">{facts.map(([k, v]) => <span><b>{k}</b>{v}</span>)}</div>
+  </div>
+</section>
+
+<section class="band pt-0">
+  <div class="wrap">
+    <div class="prose"><Content /></div>
+    {d.quote && <figure class="wquote"><blockquote>{d.quote.text}</blockquote><figcaption>{d.quote.by}</figcaption></figure>}
+    {offer && <p class="wrel">Related service: <a class="more" href={offer.u}>{offer.n}</a></p>}
+  </div>
+</section>
+
+<CtaBand heading="Let's talk about it." />
+</Base>
