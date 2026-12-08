@@ -12,12 +12,12 @@ const groups = LENSES.map(l => ({ ...l, cases: cases.filter(c => c.data.lens.inc
 const rest = cases.filter(c => !groups.some(g => c.data.lens.includes(g.id)));
 const used = KINDS.filter(k => cases.some(c => c.data.kinds.includes(k.id)));
 ---
-<Base theme="b" title="Work | bymensch studio" description="Stories from enterprise innovation, startups, hackathons and programs, mentoring and side projects: what I delivered, how, and what changed." canonical="/work/">
+<Base theme="b" title="Work | bymensch studio" description="Stories from enterprise innovation, startups, hackathons and programs, and side projects: what I delivered, how, and what changed." canonical="/work/">
 <section class="band hero">
   <div class="wrap">
     <h1>Work</h1>
     <p class="slead">What I delivered, how, and what changed.</p>
-    <p class="lead mt-14">Stories from enterprise innovation, startups, hackathons and programs, mentoring and side projects.</p>
+    <p class="lead mt-14">Stories from enterprise innovation, startups, hackathons and programs, and side projects.</p>
   </div>
 </section>
 

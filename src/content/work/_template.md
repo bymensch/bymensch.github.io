@@ -6,7 +6,7 @@ summary: "What was delivered, in one line."
 howto: "Optional: the lesson as a How to line. Shown on the Work page card."
 lens: [intrapreneurs]        # Optional: who it is written for, see LENSES in src/data/site.js
 org: "Organization name, or e.g. 'A European industrial group' if under NDA"
-kinds: [enterprise]          # Any of: enterprise, startups, programs, mentoring, side
+kinds: [enterprise]          # Any of: enterprise, startups, programs, side
 year: 2025
 role: "Your role, e.g. Product lead"
 team: "Optional: who you brought in, e.g. 2 developers and a designer"

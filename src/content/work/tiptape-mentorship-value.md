@@ -3,7 +3,7 @@ title: "TipTape: what people value in mentorship"
 howto: "How to find out what people really value in a mentoring service"
 summary: "What we learned from musicians and mentors about what makes mentoring worth paying for."
 org: "TipTape"
-kinds: [startups, mentoring]
+kinds: [startups]
 lens: [startups]
 order: 120
 locked: true

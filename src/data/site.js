@@ -69,7 +69,6 @@ export const KINDS=[
  {id:'enterprise',n:'Enterprise'},
  {id:'startups',n:'Startups'},
  {id:'programs',n:'Hackathons & programs'},
- {id:'mentoring',n:'Mentoring'},
  {id:'side',n:'Side projects'}
 ];
 // Who a case is written for. Cases list these in `lens:`; the Work page groups them.
