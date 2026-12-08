@@ -1,0 +1,65 @@
+---
+// Workspace tabs under the header. Every service page (and the calculator) a visitor opens
+// becomes a tab that stays while they browse, kept in this browser only (localStorage).
+// "Email me about these" turns the open services into a pre-filled email.
+// The script is inline so the tabs are drawn before the page first paints.
+import { O, EMAIL } from '../data/site.js';
+const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: '/ai-time-calculator/', n: 'AI time-savings calculator' }];
+---
+<nav class="wbar" id="wbar" aria-label="Your open pages" data-pages={JSON.stringify(pages)} data-email={EMAIL}>
+  <div class="wlist" id="wlist"></div>
+  <div class="wplus">
+    <button type="button" class="wadd" id="wadd" aria-expanded="false" aria-controls="wmenu" aria-label="Open a page in a new tab"><i class="ic ic-plus" aria-hidden="true"></i></button>
+    <div class="wmenu" id="wmenu" hidden></div>
+  </div>
+  <a class="wbrief" id="wbrief" hidden></a>
+</nav>
+<script is:inline>
+(()=>{
+const bar=document.getElementById('wbar');if(!bar)return;
+const P=JSON.parse(bar.dataset.pages),EMAIL=bar.dataset.email,K='bm-tabs',MAX=6,CALC='/ai-time-calculator/';
+const by=Object.fromEntries(P.map(p=>[p.u,p]));
+const here=location.pathname.replace(/index\.html$/,'');
+const list=document.getElementById('wlist'),add=document.getElementById('wadd'),menu=document.getElementById('wmenu'),brief=document.getElementById('wbrief');
+let t=[];try{t=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+t=t.filter((u,i)=>by[u]&&u!=='/'&&t.indexOf(u)===i);
+if(by[here]&&here!=='/'&&!t.includes(here))t.push(here);
+while(t.length>MAX)t.splice(t.findIndex(u=>u!==here),1);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const mail=names=>{
+  const s='Hello bymensch: '+names.join(', ');
+  const b='Hi Bohdan,\n\nI’m looking at: '+names.join(', ')+'.\n\nWhat we want to move:\n\n\nOrganization:\nTiming:\n\nThanks,\n';
+  return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+};
+const draw=()=>{
+  list.innerHTML=['/',...t].map(u=>{
+    const on=u===here,n=esc(by[u].n);
+    return '<span class="wt'+(on?' on':'')+'"><a href="'+u+'"'+(on?' aria-current="page"':'')+'>'+n+'</a>'+
+      (u==='/'?'':'<button type="button" class="wx" data-u="'+u+'" aria-label="Close '+n+'"><i class="ic ic-x" aria-hidden="true"></i></button>')+'</span>';
+  }).join('');
+  const rest=P.filter(p=>p.u!=='/'&&!t.includes(p.u));
+  menu.innerHTML=rest.map(p=>'<a href="'+p.u+'">'+esc(p.n)+'</a>').join('');
+  add.disabled=!rest.length;
+  const names=t.filter(u=>u!==CALC).map(u=>by[u].n);
+  brief.hidden=!names.length;
+  if(names.length){brief.href=mail(names);brief.textContent=names.length===1?'Email me about this':'Email me about these '+names.length}
+  const cur=list.querySelector('.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+};
+save();draw();
+const open=o=>{menu.hidden=!o;add.setAttribute('aria-expanded',String(o))};
+list.addEventListener('click',e=>{
+  const x=e.target.closest('.wx');if(!x)return;
+  const u=x.dataset.u,i=t.indexOf(u);t.splice(i,1);save();
+  if(u===here){location.href=t[i-1]||t[i]||'/';return}
+  draw();
+});
+add.addEventListener('click',()=>open(menu.hidden));
+document.addEventListener('click',e=>{if(!e.target.closest('.wplus'))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);add.focus()}});
+// The homepage contact form starts with the open services ticked.
+window.bmOpenTabs=t.filter(u=>u!==CALC).map(u=>by[u].n);
+// Only near the top of the page, so the bar never sits on top of content.
+const away=()=>bar.classList.toggle('away',scrollY>60&&!bar.contains(document.activeElement));away();addEventListener('scroll',away,{passive:true});
+})();
+</script>

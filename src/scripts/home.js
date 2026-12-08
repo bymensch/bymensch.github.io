@@ -34,6 +34,8 @@ function mailto(){
   const body=`Hi Bohdan,\n\n${picks.length?'I’m interested in: '+picks.join(', ')+'\n\n':''}What we want to move:\n\n\nOrganization:\nTiming:\n\nThanks,\n`;
   $('mailbtn').href=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+// Services open as workspace tabs start ticked (see src/components/Tabs.astro).
+(window.bmOpenTabs||[]).forEach(n=>{const i=[...document.querySelectorAll('#topics input')].find(x=>x.value===n);if(i)i.checked=true});
 $('topics').addEventListener('change',mailto);mailto();
 $('copybtn').addEventListener('click',async()=>{
   const b=$('copybtn'),h=$('hint');
