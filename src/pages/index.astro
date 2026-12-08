@@ -10,12 +10,13 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
   canonical="/"
   mainId="top"
 >
+  <script slot="head" is:inline>try{if(!sessionStorage.getItem('bm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('bm-intro','1')}}catch(e){}</script>
   <script slot="head" type="application/ld+json" is:inline set:html={jsonld}></script>
 <section class="band hero">
   <div class="wrap">
     <div class="hi"><img src="/assets/img/bohdan.jpg" alt="Bohdan Yeromenko" width="56" height="56"><span>Hey there, I'm <b>Bohdan</b>, founder of bymensch studio.</span></div>
     <div class="hgrid">
-      <h1>Big ideas start small. <span>The hard part is making them matter.</span></h1>
+      <h1>Big ideas start small. <span>The hard part is making them <span class="ulw">matter<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 45 6, 110 4, 197 9" pathLength="1"/></svg></span>.</span></h1>
       <div class="hside">
         <p class="lead">I help organizations decide what’s worth doing, get people behind it and make it happen, from new products and ventures to teams that keep innovating.</p>
         <div class="ctas"><a class="pill p-white" href="#contact">Start a project</a><a class="pill p-ghost" href="#services">See what I do</a></div>

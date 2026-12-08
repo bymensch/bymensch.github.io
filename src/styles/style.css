@@ -114,7 +114,21 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .hgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(32px,4vw,64px);align-items:end}
 /* two sentences: the grey one starts on its own line */
 .hgrid h1{max-width:none;font-size:clamp(40px,5.2vw,76px);line-height:1}
-.hgrid h1 span{display:block}
+.hgrid h1>span{display:block}
+.ulw{position:relative;display:inline-block}
+.ulw svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.24em;overflow:visible}
+.ulw path{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* First visit in a session: the screen starts black, the page comes in, then "matter" gets underlined. */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.intro header{animation:fade .6s ease .25s both}
+.intro .hi{animation:rise .7s cubic-bezier(.2,.7,.2,1) .5s both}
+.intro .hgrid h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) .65s both}
+.intro .hgrid h1>span{animation:fade .8s ease 1s both}
+.intro .hside{animation:rise .8s cubic-bezier(.2,.7,.2,1) 1.1s both}
+.intro .hero~*{animation:fade .8s ease 1.3s both}
+.intro .ulw path{stroke-dasharray:1;animation:draw .8s cubic-bezier(.6,.1,.2,1) 1.7s both}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media(max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}.hside{max-width:40em}}
 .logo span{margin-left:1px;font-weight:500;color:var(--text-faint)}
@@ -272,10 +286,8 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .wmenu{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;padding:6px;border-radius:var(--r-sm);border:1px solid var(--dline);background:var(--glass-solid);box-shadow:0 10px 40px var(--shadow)}
 .wmenu a{display:block;padding:10px 12px;border-radius:10px;font-size:15px;color:var(--text-soft);text-decoration:none}
 .wmenu a:hover{background:var(--fill-hover);color:var(--white)}
-.wbrief{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:12px;background:var(--blue);color:var(--white);font:600 14px var(--font-body);text-decoration:none;white-space:nowrap;transition:background-color var(--t-base)}
-.wbrief:hover{background:var(--blue-hover)}
-.wbrief[hidden],.wmenu[hidden]{display:none}
-@media(max-width:600px){.wbrief{padding:0 12px}.wbar{gap:4px}}
+.wmenu[hidden]{display:none}
+@media(max-width:600px){.wbar{gap:4px}}
 .pcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px;border-radius:var(--r-xl);background:var(--dk3);border:1px solid var(--dline);padding:var(--pad-panel)}
 .pcta h2{font-size:clamp(28px,3.2vw,44px)}
 .pcta p{margin-top:10px;color:var(--dmute);max-width:34em}
