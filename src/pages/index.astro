@@ -13,22 +13,43 @@ const jsonld = "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalSer
   <script slot="head" is:inline>try{if(window.bmSwapped)throw 0;const n=(performance.getEntriesByType('navigation')[0]||{}).type,inside=document.referrer.indexOf(location.origin+'/')===0;if((n==='reload'||(n!=='back_forward'&&!inside))&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('gate');setTimeout(()=>{if(!window.bmGate)d.classList.remove('gate')},4000)}}catch(e){}</script>
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&text=a%20smlide%E2%80%A6&display=block">
   <script slot="head" type="application/ld+json" is:inline set:html={jsonld}></script>
-<div id="gate"><button type="button" class="gbtn" aria-label="Start: open the site"><span class="gnote"><span class="gtext"></span><i class="gcaret" aria-hidden="true"></i></span><span class="gkeys" aria-hidden="true"><span class="gkey">Enter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="m9 10-4 4 4 4"/></svg></span><span class="gcap">Press Enter or click to start</span></span></button></div>
+<div id="gate"><button type="button" class="gbtn" aria-label="Start: open the site"><span class="gnote"><span class="gtext"></span><i class="gcaret" aria-hidden="true"></i></span><span class="gkeys" aria-hidden="true"><span class="gkey">Enter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="m9 10-4 4 4 4"/></svg></span><span class="gcap">Press Enter or click to start</span></span></button><div class="gstage" aria-hidden="true"><i class="gl v v1"></i><i class="gl v v2"></i><i class="gl h h1"></i><i class="gl h h2"></i><span class="glab tl">Bohdan Yeromenko</span><span class="glab tr">bymensch studio</span><span class="glab bl">Product, innovation and AI</span><span class="glab br">For people, with people</span><div class="gword"><span class="gw"></span></div></div></div>
 <script is:inline data-astro-rerun>
 (()=>{
   // Welcome gate (see "Welcome gate" in style.css). The head script adds .gate when the site is opened here.
   const d=document.documentElement,g=document.getElementById('gate');
   if(!d.classList.contains('gate')||!g)return;
   window.bmGate=1;scrollTo(0,0);
-  const t=g.querySelector('.gtext'),b=g.querySelector('button'),W='a small idea…';
+  const t=g.querySelector('.gtext'),b=g.querySelector('button'),w=g.querySelector('.gw'),W='a small idea…';
+  // The quote, one step at a time, coloured as in the hero. The last step gets the blue underline.
+  const STEPS=['Big ideas','start small.','The hard part','is making them','matter.'];
+  const UL='<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 13 C 45 6, 110 4, 197 9" pathLength="1"/></svg>';
   let i=0;const iv=setInterval(()=>{t.textContent=W.slice(0,++i);if(i>=W.length)clearInterval(iv)},95);
   b.focus({preventScroll:true});
-  const key=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();go()}};
-  const go=()=>{
-    if(d.classList.contains('go'))return;
-    clearInterval(iv);t.textContent=W;d.classList.add('go');removeEventListener('keydown',key);
-    setTimeout(()=>d.classList.remove('gate','go'),2400);
+  const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
+  let state=0; // 0 waiting, 1 playing, 2 ending
+  const end=()=>{
+    if(state===2)return;state=2;T.forEach(clearTimeout);
+    removeEventListener('keydown',key);removeEventListener('pointerdown',skip);
+    d.classList.add('end');setTimeout(()=>d.classList.remove('gate','go','end'),1900);
   };
+  const show=(k,last)=>{
+    w.classList.remove('in');
+    at(k?240:0,()=>{w.innerHTML=STEPS[k]+(last?UL:'');w.classList.toggle('dim',k===2||k===3);w.offsetWidth;w.classList.add('in');if(last)at(450,()=>w.classList.add('ul'))});
+  };
+  const go=()=>{
+    if(state)return;state=1;clearInterval(iv);t.textContent=W;
+    d.classList.add('go');
+    at(350,()=>g.classList.add('s1'));
+    at(1050,()=>g.classList.add('s2'));
+    at(1600,()=>g.classList.add('s3'));
+    STEPS.forEach((_,k)=>at(1700+k*780,()=>show(k,k===STEPS.length-1)));
+    at(1700+STEPS.length*780+1300,end);
+    // Once it plays, any key or click skips to the site.
+    setTimeout(()=>addEventListener('pointerdown',skip),50);
+  };
+  const skip=()=>{if(state===1)end()};
+  const key=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();state?skip():go()}};
   b.addEventListener('click',go);addEventListener('keydown',key);
 })();
 </script>

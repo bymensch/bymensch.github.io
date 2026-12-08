@@ -136,29 +136,55 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .ulw svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.24em;overflow:visible}
 .ulw path{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
 /* Welcome gate: opening the site on the homepage (not arriving from another page of the site).
-   A sticky note types "a small idea…"; Enter or a click makes it grow into the page. Script: index.astro */
+   1. A sticky note types "a small idea…" above an Enter key.
+   2. Enter or a click: the note goes, thin lines draw from the centre into a grid with
+      a label at each corner, and the quote plays in the middle cell, ending on "matter."
+   3. The gate fades and the page comes in. Script and markup: index.astro */
 #gate{display:none}
 .gate{overflow:hidden}
-.gate #gate{display:block;position:fixed;inset:0;z-index:100;background:#000}
+.gate #gate{display:block;position:fixed;inset:0;z-index:100;background:#000;--cw:min(620px,88vw);--ch:clamp(120px,15vw,180px)}
 .gate header,.gate main>:not(#gate),.gate footer{opacity:0}
-.gate.go header,.gate.go main>:not(#gate),.gate.go footer{opacity:1;transition:opacity .7s ease 1.05s}
+.gate.end header,.gate.end main>:not(#gate),.gate.end footer{opacity:1;transition:opacity .8s ease .3s}
 .gate .hero .wrap{transform:translateY(24px)}
-.gate.go .hero .wrap{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1) 1.05s}
+.gate.end .hero .wrap{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1) .3s}
 .gate .ulw path{stroke-dasharray:1;stroke-dashoffset:1}
-.gate.go .ulw path{stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.6,.1,.2,1) 1.7s}
-.gbtn{position:absolute;inset:0;width:100%;border:0;padding:0;background:#000;color:var(--white);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;font-family:var(--font-body)}
+.gate.end .ulw path{stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.6,.1,.2,1) .9s}
+.gate.end #gate{opacity:0;pointer-events:none;transition:opacity .6s ease}
+.gbtn{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;color:var(--white);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;font-family:var(--font-body)}
 .gbtn:focus{outline:none}
-.gnote{display:block;width:190px;height:136px;box-sizing:border-box;padding:20px;border-radius:4px;background:#ffd84d;color:#111;text-align:left;font:600 30px/1.05 Caveat,cursive;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(-3deg);transition:transform .95s cubic-bezier(.7,0,.2,1)}
+.gnote{display:block;width:190px;height:136px;box-sizing:border-box;padding:20px;border-radius:4px;background:#ffd84d;color:#111;text-align:left;font:600 30px/1.05 Caveat,cursive;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .35s ease .15s}
 .gcaret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:currentColor;animation:gblink 1s steps(1) infinite}
 @keyframes gblink{50%{opacity:0}}
-.gkeys{display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .3s ease}
+.gkeys{display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .25s ease}
 .gkey{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:10px;background:#1c1e22;border:1px solid var(--dline);border-bottom-width:3px;font:500 15px var(--font-body);transition:background-color var(--t-base),box-shadow var(--t-base)}
 .gbtn:hover .gkey{background:#26292e}
 .gbtn:focus-visible .gkey{box-shadow:0 0 0 3px var(--blue)}
 .gcap{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.go .gnote{transform:scale(16)}
+.go .gnote{transform:scale(.2) rotate(-12deg);opacity:0}
 .go .gkeys{opacity:0}
-.gate.go #gate{opacity:0;pointer-events:none;transition:opacity .4s ease .7s}
+.go .gbtn{pointer-events:none}
+/* The grid: two vertical and two horizontal lines that draw, then move out to frame the middle cell. */
+.gstage{position:absolute;inset:0;pointer-events:none}
+.gl{position:absolute;background:rgba(255,255,255,.16);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.gl.v{top:0;bottom:0;left:50%;width:1px;transform:scaleY(0)}
+.gl.h{left:0;right:0;top:50%;height:1px;transform:scaleX(0)}
+.s1 .gl.v{transform:scaleY(1)}.s1 .gl.h{transform:scaleX(1)}
+.s2 .gl.v1{transform:translateX(calc(var(--cw)/-2))}.s2 .gl.v2{transform:translateX(calc(var(--cw)/2))}
+.s2 .gl.h1{transform:translateY(calc(var(--ch)/-2))}.s2 .gl.h2{transform:translateY(calc(var(--ch)/2))}
+.glab{position:absolute;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;opacity:0;transition:opacity .6s ease}
+.s3 .glab{opacity:1}
+.glab.tl,.glab.bl{right:calc(50% + var(--cw)/2 + 12px)}
+.glab.tr,.glab.br{left:calc(50% + var(--cw)/2 + 12px)}
+.glab.tl,.glab.tr{bottom:calc(50% + var(--ch)/2 + 10px)}
+.glab.bl,.glab.br{top:calc(50% + var(--ch)/2 + 10px)}
+.gword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:600 clamp(36px,5.4vw,72px)/1 var(--font-display);letter-spacing:-.045em;color:var(--white)}
+.gw{display:inline-block;position:relative;opacity:0;filter:blur(8px);transform:translateY(.15em);transition:opacity .35s ease,filter .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.gw.in{opacity:1;filter:none;transform:none}
+.gw svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.24em;overflow:visible}
+.gw path{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.6,.1,.2,1)}
+.gw.ul path{stroke-dashoffset:0}
+.gw.dim{color:rgba(255,255,255,.5)}
+@media(max-width:760px){.glab{display:none}}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media(max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}.hside{max-width:40em}}
 .logo span{margin-left:1px;font-weight:500;color:var(--text-faint)}
