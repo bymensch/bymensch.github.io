@@ -11,7 +11,7 @@ year: 2025
 role: "Your role, e.g. Product lead"
 team: "Optional: who you brought in, e.g. 2 developers and a designer"
 duration: "Optional: e.g. 10 weeks"
-offer: ventures              # Optional: ai-value-scan, ai-product-sprint, build, ventures, team-programs
+offer: ventures              # Optional: ai-value-scan, product-sprint, build, ventures, team-programs
 quote:                       # Optional: remove these 3 lines if there is no quote
   text: "A sentence from someone involved."
   by: "Name, Role, Organization"
