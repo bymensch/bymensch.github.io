@@ -89,7 +89,7 @@ export const topics=O.map(o=>o.n);
 /* HTML for the interactive parts of the homepage. The browser script only adds behaviour. */
 const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
 export const offersHTML=O.map(o=>`<a class="offer" href="${o.u}"><b>${o.n}</b><span>${o.l}</span><small>${o.t}</small></a>`).join('');
-export const recsHTML=recs.map((x,i)=>`<article class="vc"><q>${x.q.replace(/\.$/,'')}</q><details><summary>Read the full recommendation<i class="ic ic-down" aria-hidden="true"></i></summary><div class="vfull">${x.t.map(s=>`<p>${s}</p>`).join('')}</div></details><div class="who"><i aria-hidden="true" class="tone${i%3}">${ini(x.n)}</i><div><b>${x.n}</b><span>${x.r}, <a href="${x.u}" target="_blank" rel="noopener">${x.c}</a></span></div></div></article>`).join('');
+export const recsHTML=recs.map((x,i)=>`<article class="vc"><q>${x.q.replace(/\.$/,'')}</q><details><summary>Read the full recommendation<i class="ic ic-down" aria-hidden="true"></i></summary><div class="vfull">${x.t.map(s=>`<p>${s}</p>`).join('')}</div></details><div class="who"><i aria-hidden="true" class="tone${i%3}">${ini(x.n)}</i><div><b>${x.n}</b><span>${x.r}</span><span><a href="${x.u}" target="_blank" rel="noopener">${x.c}</a></span></div></div></article>`).join('');
 export const topicsHTML=topics.map((t,i)=>`<input type="checkbox" id="t${i}" value="${t}"><label for="t${i}">${t}</label>`).join('');
 
 export const mailFor=name=>`mailto:${EMAIL}?subject=${encodeURIComponent('Hello bymensch: '+name)}&body=${encodeURIComponent(`Hi Bohdan,\n\nI'd like to talk about ${name}.\n\nWhat we want to move:\n\n\nOrganization:\nTiming:\n\nThanks,\n`)}`;

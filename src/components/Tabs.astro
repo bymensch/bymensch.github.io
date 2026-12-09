@@ -5,7 +5,7 @@
 import { getCollection } from 'astro:content';
 import { O } from '../data/site.js';
 const cases = await getCollection('work', c => !c.data.draft);
-const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: '/work/', n: 'Work' }, ...cases.map(c => ({ u: `/work/${c.id}/`, n: c.data.title }))];
+const pages = [{ u: '/', n: 'Home' }, ...O.map(o => ({ u: o.u, n: o.n })), { u: '/work/', n: 'Work' }, ...cases.map(c => ({ u: `/work/${c.id}/`, n: c.data.title, sub: 1 }))];
 ---
 <nav class="wbar" id="wbar" aria-label="Your open pages" data-pages={JSON.stringify(pages)}>
   <div class="wlist" id="wlist"></div>
@@ -32,7 +32,8 @@ const draw=()=>{
     return '<span class="wt'+(on?' on':'')+'"><a href="'+u+'"'+(on?' aria-current="page"':'')+'>'+n+'</a>'+
       (u==='/'?'':'<button type="button" class="wx" data-u="'+u+'" aria-label="Close '+n+'"><i class="ic ic-x" aria-hidden="true"></i></button>')+'</span>';
   }).join('');
-  const rest=P.filter(p=>p.u!=='/'&&!t.includes(p.u));
+  // The + menu offers the main pages only; a case becomes a tab when it is opened.
+  const rest=P.filter(p=>p.u!=='/'&&!p.sub&&!t.includes(p.u));
   menu.innerHTML=rest.map(p=>'<a href="'+p.u+'">'+esc(p.n)+'</a>').join('');
   add.disabled=!rest.length;
   const cur=list.querySelector('.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});

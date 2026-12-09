@@ -40,9 +40,9 @@ function mailto(){
 $('topics').addEventListener('change',mailto);mailto();
 $('copybtn').addEventListener('click',async()=>{
   const b=$('copybtn'),h=$('hint');
-  try{await navigator.clipboard.writeText(EMAIL);b.classList.add('done');h.textContent='Copied.'}
-  catch(_){const r=document.createRange();r.selectNodeContents(b.querySelector('span'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);h.textContent='Press Ctrl+C or ⌘C to copy.'}
-  clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('done');h.textContent=''},2500);
+  try{await navigator.clipboard.writeText(EMAIL);b.classList.add('done');h.classList.add('sr');h.textContent='Copied.'}
+  catch(_){const r=document.createRange();r.selectNodeContents(b.querySelector('span'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);h.classList.remove('sr');h.textContent='Press Ctrl+C or ⌘C to copy.'}
+  clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('done');h.classList.remove('sr');h.textContent=''},2500);
 });
 };
 boot();document.addEventListener('astro:page-load',boot);

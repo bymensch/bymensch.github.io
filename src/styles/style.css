@@ -61,11 +61,12 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .burger span{display:block;width:16px;height:1.5px;background:var(--white);transition:transform var(--t-base)}
 .mopen .burger span:first-child{transform:translateY(3.25px) rotate(45deg)}
 .mopen .burger span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-/* Both menus share one grid cell, so the panel keeps the height of the taller one
-   and switching between Services and Resources is a crossfade, not a resize. */
-.megas{display:none;flex:0 0 100%;margin-top:8px;border-top:1px solid var(--dline)}
-.open .megas{display:grid}
-.mega{grid-area:1/1;padding:22px 12px 8px 0;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .2s ease,visibility 0s .15s}
+/* The open menu sets the panel height, so each menu fits its own content. The one
+   being left lies on top while it fades out, so switching is still a crossfade. */
+.megas{display:none;position:relative;flex:0 0 100%;margin-top:8px;border-top:1px solid var(--dline)}
+.open .megas{display:block}
+.mega:not(.on){position:absolute;inset:0 0 auto}
+.mega{padding:22px 12px 8px 0;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .2s ease,visibility 0s .15s}
 .mega.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease .05s,transform .28s cubic-bezier(.2,.7,.2,1) .05s,visibility 0s}
 .mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:18px;padding:14px 0 6px;border-top:1px solid var(--dline)}
 .mfoot a{font-weight:600;font-size:15px;text-decoration:none}
@@ -85,7 +86,7 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
   .mopen .menu a{font-size:17px;color:var(--white);padding:10px 0}
   .megas{margin:0;border:0}
   .mopen .megas{display:block;order:5}
-  .mega{opacity:1;visibility:visible;transform:none;transition:none;margin-top:8px;border-top:1px solid var(--dline)}
+  .mega,.mega:not(.on){position:static;opacity:1;visibility:visible;transform:none;transition:none;margin-top:8px;border-top:1px solid var(--dline)}
   .mega::before{content:attr(data-title);display:block;font-size:15px;font-weight:600;color:var(--dmute);margin-bottom:12px}
   .mega{padding-top:16px}
 .mres{grid-template-columns:minmax(0,1fr)}
@@ -189,15 +190,15 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .gln.dim .gmark{color:var(--white)}
 .gwd{display:inline-block;white-space:nowrap;position:relative}
 /* each letter fades up out of a soft blur, one after another: a wave, like handwriting */
-.gc{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.28em) rotate(4deg);transform-origin:0 100%;transition:opacity .5s ease,filter .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.write .gc{opacity:1;filter:none;transform:none}
+.gc{display:inline-block;opacity:0;transform:translateY(.28em) rotate(4deg);transform-origin:0 100%;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.write .gc{opacity:1;transform:none}
 .gmark{display:inline-block;position:relative;white-space:nowrap}
 .gmark path{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.5,.1,.3,1)}
 .gmark svg{visibility:hidden}
 .gmark.ul svg{visibility:visible}
 .gmark.ul path{stroke-dashoffset:0}
 /* the way out: the quote lifts away, the grid fades, then the site comes in */
-.gate.end .gword{opacity:0;filter:blur(6px);transform:translate(-50%,-56%);transition:opacity .6s ease,filter .6s ease,transform .8s cubic-bezier(.4,0,.2,1)}
+.gate.end .gword{opacity:0;transform:translate(-50%,-56%);transition:opacity .6s ease,transform .8s cubic-bezier(.4,0,.2,1)}
 .gate.end .gl,.gate.end .glab{opacity:0;transition:opacity .6s ease .15s}
 @media(max-width:760px){.glab{display:none}}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -250,7 +251,7 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .vrow:focus-visible{outline:3px solid var(--blue2);outline-offset:4px;border-radius:var(--r-xl)}
 .vc{flex:0 0 min(400px,86%);min-height:var(--vc-h,0);scroll-snap-align:start;border-radius:var(--r-xl);background:var(--dk3);border:1px solid var(--dline);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:18px}
 .vc q{font:600 clamp(21px,1.9vw,25px)/1.25 var(--font-display);letter-spacing:-.025em;quotes:"“" "”"}
-.vc details{font-size:15px;color:var(--dmute)}
+.vc details{margin-top:auto;font-size:15px;color:var(--dmute)}
 .vc summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--dmute);font-weight:600;font-size:14px;list-style:none;transition:color var(--t-base)}
 .vc summary:hover{color:var(--white)}
 .vc summary .ic{width:16px;height:16px;transition:transform var(--t-slow) ease}
@@ -259,7 +260,7 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .vc summary::-webkit-details-marker{display:none}
 .vfull p:first-child{padding-top:10px}
 .vc details p+p{margin-top:10px}
-.who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--dline)}
+.who{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--dline)}
 .who i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--font-display);font-style:normal;color:var(--white)}
 .who i.tone0{background:var(--blue)}.who i.tone1{background:var(--orange);color:var(--black)}.who i.tone2{background:var(--dk-tone)}
 .who b{display:block;font-weight:600;font-size:16px}
@@ -333,9 +334,10 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .wip b{font:600 18px/1.3 var(--font-display);letter-spacing:-.01em}
 .wip p{margin-top:4px;color:var(--dmute);font-size:15px;line-height:1.5}
 .wipcta{display:flex;flex-wrap:wrap;gap:10px}
-.wipdot{flex:none;width:10px;height:10px;border-radius:50%;background:#ffb547;box-shadow:0 0 0 0 rgba(255,181,71,.6);animation:wip 2s ease-out infinite}
-@keyframes wip{70%{box-shadow:0 0 0 10px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
-@media (prefers-reduced-motion:reduce){.wipdot{animation:none}}
+.wipdot{flex:none;position:relative;width:10px;height:10px;border-radius:50%;background:#ffb547}
+.wipdot::after{content:'';position:absolute;inset:0;border-radius:50%;background:#ffb547;animation:wip 2s ease-out infinite}
+@keyframes wip{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wipdot::after{animation:none;opacity:0}}
 .wcards .pcard small.wkind{margin-top:0;color:var(--dmute)}
 .wsoon{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;border-radius:var(--r-xl);border:1px solid var(--dline);background:var(--dk3);padding:var(--pad-panel)}
 .wsoon h2{font:600 clamp(26px,3vw,40px)/1.05 var(--font-display);letter-spacing:-.035em}
@@ -374,9 +376,9 @@ header{position:sticky;top:0;z-index:20;height:118px;padding:12px max(2vw,10px) 
 .lockask{margin-top:4px;color:var(--dmute);font-size:15px;line-height:1.5}
 .lockask a{color:var(--white)}
 .lockdlg{padding:0;border:0;background:transparent;max-width:min(560px,calc(100vw - 32px));width:100%;margin:auto;color:var(--white)}
-.lockdlg::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.lockdlg::backdrop{background:rgba(0,0,0,.72)}
 .lockdlg[open]{animation:dlg-in .25s cubic-bezier(.2,.7,.2,1)}
-@keyframes dlg-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes dlg-in{from{opacity:0;transform:translateY(8px)}}
 .lockdlg .lockbox{position:relative;max-width:none;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lockcase{margin-top:8px;color:var(--dmute)}
 .lockx{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--dline);background:transparent;color:var(--white);font-size:22px;line-height:1;cursor:pointer}
